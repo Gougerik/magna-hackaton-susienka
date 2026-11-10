@@ -97,6 +97,7 @@ def test_mix_change_scenario_reduces_stacks_and_area(client):
     std = client.get("/api/supermarket").json()
     mix = client.get("/api/supermarket", params={"scenario_id": "mix_change"}).json()
     assert std["positions"] == 138
+    assert 1 / 3 <= std["width_m"] / std["depth_m"] <= 3
     assert mix["positions"] == 92
     assert mix["area_m2"] < std["area_m2"]
     full = sum(
