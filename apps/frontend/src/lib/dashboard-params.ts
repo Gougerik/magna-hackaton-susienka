@@ -6,7 +6,7 @@ import { useOutletContext } from 'react-router'
 export const dashboardDefaults = {
   amr_distance_m: 200,
   amr_load_s: 30,
-  amr_speed_mps: 1.11,
+  amr_speed_mps: 4 / 3.6,
   availability: 0.995,
   jph: 55,
   sigma_lt_ratio: 0.25,

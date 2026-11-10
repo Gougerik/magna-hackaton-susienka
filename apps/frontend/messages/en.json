@@ -142,6 +142,8 @@
     "areaValue": "{area} m²",
     "fleet": "AMR fleet",
     "lineSide": "Line-side positions",
+    "changeoverZone": "Changeover zone",
+    "changeoverCapacity": "{stacks, plural, one {# stack} other {# stacks}}",
     "critical": "Critical materials"
   }
 }

@@ -1,3 +1,5 @@
+import { useState } from 'react'
+
 import {
   type ListMaterialsParams,
   useGetSupermarket,
@@ -14,10 +16,19 @@ import { formatDecimal, formatInteger } from '@/lib/formatters'
 import { useCopilotLocale } from '@/lib/locale'
 import { MaterialsPage } from '@/pages/materials-page'
 
+type Parameter = keyof typeof dashboardDefaults
+
+const isValidParameter = (key: Parameter, value: number) => {
+  if (!Number.isFinite(value) || value < 0) return false
+  if (key === 'availability') return value > 0.5 && value < 1
+
+  return value > 0 || key === 'amr_load_s' || key === 'sigma_lt_ratio'
+}
+
 const Kpis = ({ params }: { params: ListMaterialsParams }) => {
   const { data: materials = [] } = useListMaterials(params)
   const { data: supermarket } = useGetSupermarket(params)
-  const { data: slots = [] } = useListLineSideSlots(params)
+  const { data: slots } = useListLineSideSlots(params)
   const { locale } = useCopilotLocale()
   const t = useTranslations('dashboard')
   const full = materials.reduce(
@@ -28,6 +39,8 @@ const Kpis = ({ params }: { params: ListMaterialsParams }) => {
     (sum, material) => sum + material.stacks_empty,
     0,
   )
+  const familyCount = slots?.filter((slot) => slot.kind === 'family').length
+  const changeover = slots?.find((slot) => slot.kind === 'changeover')
   const values = [
     [t('stacks'), t('stacksValue', { empty, full })],
     [
@@ -40,22 +53,21 @@ const Kpis = ({ params }: { params: ListMaterialsParams }) => {
       t('fleet'),
       supermarket ? formatInteger(supermarket.amr_fleet, locale) : '—',
     ],
-    [t('lineSide'), formatInteger(slots.length, locale)],
     [
-      t('critical'),
-      formatInteger(
-        materials.filter(
-          (material) => material.lead_time_demand >= material.min,
-        ).length,
-        locale,
-      ),
+      t('lineSide'),
+      familyCount === undefined ? '—' : formatInteger(familyCount, locale),
     ],
+    [
+      t('changeoverZone'),
+      changeover ? t('changeoverCapacity', { stacks: changeover.stacks }) : '—',
+    ],
+    [t('critical'), '—'],
   ]
 
   return (
     <section
       aria-label={t('kpis')}
-      className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5"
+      className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6"
     >
       {values.map(([label, value]) => (
         <Card key={label} size="sm">
@@ -71,8 +83,11 @@ const Kpis = ({ params }: { params: ListMaterialsParams }) => {
 
 export const Dashboard = () => {
   const { params, setValues, values } = useDashboardParams()
+  const [draft, setDraft] = useState<{ key: Parameter; value: string } | null>(
+    null,
+  )
   const t = useTranslations('dashboard')
-  const fields: Array<[keyof typeof dashboardDefaults, string, number]> = [
+  const fields: Array<[Parameter, string, number]> = [
     ['jph', t('jph'), 1],
     ['availability', t('availability'), 0.001],
     ['sigma_lt_ratio', t('sigma'), 0.01],
@@ -92,7 +107,10 @@ export const Dashboard = () => {
             {t('title')}
           </h2>
           <Button
-            onClick={() => setValues(dashboardDefaults)}
+            onClick={() => {
+              setDraft(null)
+              setValues(dashboardDefaults)
+            }}
             type="button"
             variant="outline"
           >
@@ -108,15 +126,20 @@ export const Dashboard = () => {
               {label}
               <Input
                 min="0"
-                onChange={(event) =>
-                  setValues((current) => ({
-                    ...current,
-                    [key]: Number(event.target.value),
-                  }))
-                }
+                onBlur={() => setDraft(null)}
+                onChange={({ currentTarget }) => {
+                  const { value, valueAsNumber } = currentTarget
+                  setDraft({ key, value })
+                  if (isValidParameter(key, valueAsNumber)) {
+                    setValues((current) => ({
+                      ...current,
+                      [key]: valueAsNumber,
+                    }))
+                  }
+                }}
                 step={step}
                 type="number"
-                value={values[key]}
+                value={draft?.key === key ? draft.value : values[key]}
               />
             </label>
           ))}

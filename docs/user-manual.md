@@ -8,7 +8,7 @@ Open http://localhost:5173 (how to start the app: [system-manual.md](system-manu
 
 ## 2. Dashboard
 
-_To be written with MAG-33, MAG-34:_ Min/Max table (columns and formulas), KPI cards, parameter panel (JPH, availability, σ_LT, AMR parameters) and reset.
+The dashboard shows Min/Max and safety stock per material. Its KPI cards show the number of material-family positions at the line and the changeover zone capacity separately. The critical materials card shows `—` until simulation data is available. Edit the recalculation parameters to update the results. If you leave a field blank, the dashboard keeps its last valid value and restores it when you leave the field.
 
 ## 3. Supermarket layout and material flow
 
