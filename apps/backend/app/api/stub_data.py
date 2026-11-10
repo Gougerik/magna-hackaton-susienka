@@ -1,18 +1,12 @@
 """Realistic fake responses so the frontend can build against the contract (MAG-10).
 
-Replaced by engine/sim results in MAG-28 and batch 2. Numbers follow the assignment defaults:
+Simulation keeps a stub (final contract, simplified logic) until MAG-53. Numbers follow the assignment defaults:
 55 JPH, AMR loop ≈ 420 s, Min/Max rounded up to full stacks, Q = 2 stacks.
 """
 
 from app.domain.models import (
-    AmrRequest,
     ChatResponse,
     MaterialPolicy,
-    MaterialSeries,
-    ScenarioParams,
-    SimEvent,
-    SimKpis,
-    SimulationResult,
     ToolCallRecord,
 )
 
@@ -50,80 +44,6 @@ MATERIALS: list[MaterialPolicy] = [
     _policy("OS1 (M2)", "OS1", 15, 96),
     _policy("G4 (2_56)", "G4", 30, 48),
 ]
-
-
-def simulation(params: ScenarioParams) -> SimulationResult:
-    sample_s = 3600.0
-    t_s = [i * sample_s for i in range(WEEK_S // int(sample_s) + 1)]
-    series: list[MaterialSeries] = []
-    for m in MATERIALS:
-        # sawtooth between Max and Min: consume, then refill once Min is reached
-        stock, values, ttso = float(m.max), [], []
-        for _ in t_s:
-            values.append(round(stock, 1))
-            ttso.append(min(stock / m.demand_per_h * 3600, WEEK_S))
-            stock -= m.demand_per_h
-            if stock <= m.min:
-                stock += m.max - m.min
-        series.append(
-            MaterialSeries(material=m.id, stock=values, time_to_stockout_s=ttso)
-        )
-    requests = [
-        AmrRequest(
-            id="REQ-0001",
-            material="G4 (2_56)",
-            source="Existing SM",
-            destination="Line-2 SM",
-            stacks=2,
-            reason="replenishment",
-            created_s=5400,
-            due_s=6900,
-            slack_s=1080,
-            priority=1,
-            status="delivered",
-        ),
-        AmrRequest(
-            id="REQ-0002",
-            material="IS2 (2_34)",
-            source="Existing SM",
-            destination="Line-2 SM",
-            stacks=1,
-            reason="changeover",
-            created_s=27000,
-            due_s=28800,
-            slack_s=1380,
-            priority=2,
-            status="open",
-        ),
-    ]
-    events = [
-        SimEvent(t_s=21600, kind="shift_start", message="Day shift starts"),
-        SimEvent(
-            t_s=28800,
-            kind="changeover_start",
-            variant="34M2",
-            message="Changeover 56 H2 → 34M2",
-        ),
-        SimEvent(
-            t_s=30000,
-            kind="changeover_end",
-            variant="34M2",
-            message="Line running 34M2",
-        ),
-    ]
-    kpis = SimKpis(
-        stockouts=0, min_slack_s=1080, max_open_requests=3, amr_utilisation=0.62
-    )
-    return SimulationResult(
-        params=params,
-        horizon_s=WEEK_S,
-        sample_s=sample_s,
-        t_s=t_s,
-        series=series,
-        events=events,
-        requests=requests,
-        kpis=kpis,
-    )
 
 
 def chat(message: str) -> ChatResponse:

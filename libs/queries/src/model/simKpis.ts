@@ -7,7 +7,13 @@
 
 export interface SimKpis {
   stockouts: number;
+  /** Total line-stop time caused by stock-outs */
+  stockout_s: number;
+  requests_total: number;
+  /** Requests created with slack_s < 0 */
+  line_stop_risks: number;
   min_slack_s: number;
   max_open_requests: number;
+  amr_fleet: number;
   amr_utilisation: number;
 }

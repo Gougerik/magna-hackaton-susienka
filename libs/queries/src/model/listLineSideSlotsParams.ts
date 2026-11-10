@@ -53,6 +53,11 @@ export type ListLineSideSlotsParams = {
    */
   tier2_distance_m?: number;
   /**
+   * Vehicles for tier-2 moves Line-2 SM ↔ line (changeovers)
+   * @minimum 1
+   */
+  tier2_fleet?: number;
+  /**
    * Planned AMR utilisation
    * @maximum 1
    * @exclusiveMinimum 0
@@ -109,4 +114,6 @@ export type ListLineSideSlotsParams = {
    * @exclusiveMinimum 0
    */
   basket_height_m?: number;
+  /** Predefined scenario applied before `params` */
+  scenario_id?: string | null;
 };
