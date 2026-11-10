@@ -2,14 +2,15 @@
 
 Every `STEP_S` the line consumes material along the production timeline. When the stock
 position of a material (stock + pieces already requested) falls to Min, an AMR request for one
-batch is created. A free AMR takes the oldest open request, delivers after load + drive +
-unload (+ delay) and is free again after the full loop – it brings empties back on the return
+batch is created. A free AMR takes the open request with the lowest slack (`next_request`),
+delivers after load + drive + unload (+ delay) and is free again after the full loop – it brings empties back on the return
 leg, so empties need no own trip. Stock never goes below zero: a material at zero while the
 line needs it counts as stock-out time (line stop for that material).
 """
 
 import math
 from bisect import bisect_right
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from itertools import accumulate
 
@@ -62,6 +63,17 @@ def delivery_s(params: ScenarioParams) -> float:
         + params.amr_unload_s
         + params.amr_delay_s
     )
+
+
+def next_request(
+    queue: list[AmrRequest], slack_now: Callable[[AmrRequest], float]
+) -> AmrRequest:
+    """Dispatch rule (mandatory calculation 9): lowest current slack first, then oldest.
+
+    slack = time to stock-out − lead time; below zero the line stops unless this request is
+    served now. Changeover and replenishment requests compete in the same queue.
+    """
+    return min(queue, key=lambda r: (slack_now(r), r.created_s))
 
 
 def changeover_windows(
@@ -137,6 +149,11 @@ def simulate(
 
     for step in range(steps + 1):
         t = step * STEP_S
+
+        def slack_now(r: AmrRequest, step: int = step) -> float:
+            m = materials[r.material]
+            return time_to_stockout_s(m, min(step, steps - 1), horizon_s) - lead_time
+
         for mid, pieces in (low_stock or {}).items():
             m = materials.get(mid)
             if m and step < steps and m.used[step] > 0 and m.cum[step] == 0:
@@ -169,7 +186,6 @@ def simulate(
                     priority=1,
                     status="open",
                 )
-                r.priority = 1 + sum(o.slack_s < r.slack_s for o in queue)
                 m.on_order += r.stacks * p.pcs_per_stack
                 requests.append(r)
                 queue.append(r)
@@ -182,10 +198,16 @@ def simulate(
                     )
                 )
 
+        # priority = rank in the open queue when the request is raised (1 = most urgent)
+        ranked = sorted(queue, key=lambda r: (slack_now(r), r.created_s))
+        for rank, r in enumerate(ranked, start=1):
+            if r.created_s == t:
+                r.priority = rank
         for i, free_at in enumerate(amr_free_at):
             if not queue or free_at > t:
                 continue
-            r = queue.pop(0)
+            r = next_request(queue, slack_now)
+            queue.remove(r)
             r.status, r.dispatched_s, r.delivered_s = "in_transit", t, t + to_line
             amr_free_at[i] = t + cycle
             busy_s += cycle

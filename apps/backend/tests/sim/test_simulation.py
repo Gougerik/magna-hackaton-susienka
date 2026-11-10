@@ -4,7 +4,7 @@ from itertools import accumulate
 import pytest
 
 from app.data import load_data
-from app.domain.models import BomLine, ScenarioParams, Variant
+from app.domain.models import AmrRequest, BomLine, ScenarioParams, Variant
 from app.engine import pipeline
 from app.engine.consumption import TimeSlot
 from app.engine.policy import material_policy
@@ -12,6 +12,7 @@ from app.sim.simulation import (
     STEP_S,
     _Material,
     delivery_s,
+    next_request,
     simulate,
     time_to_stockout_s,
 )
@@ -92,3 +93,43 @@ def test_single_amr_serves_requests_one_loop_apart():
     assert a.created_s == b.created_s  # both trigger together
     assert b.dispatched_s - a.dispatched_s == pytest.approx(420)
     assert a.delivered_s - a.dispatched_s == pytest.approx(240)
+
+
+def test_next_request_takes_lowest_slack_then_oldest():
+    def req(rid: str, created: float) -> AmrRequest:
+        return AmrRequest(
+            id=rid,
+            material=rid,
+            source="Existing SM",
+            destination="Line-2 SM",
+            stacks=2,
+            reason="replenishment",
+            created_s=created,
+            due_s=0,
+            slack_s=0,
+            priority=1,
+            status="open",
+        )
+
+    old, new, tie = req("old", 0), req("new", 60), req("tie", 120)
+    slack = {"old": 900.0, "new": -60.0, "tie": -60.0}
+    assert next_request([old, new, tie], lambda r: slack[r.material]) is new
+
+
+def test_lower_slack_is_served_first_when_both_request_together():
+    bom = [
+        BomLine(variant=V, family="A", material="A", qty=1),
+        BomLine(variant=V, family="B", material="B", qty=1),
+    ]
+    policies = [material_policy(m, m, 55, 10, DEFAULT) for m in ("A", "B")]
+    slots = [TimeSlot(0, 3600, "production", V, 55)]
+    r = simulate(slots, bom, policies, 1, DEFAULT, low_stock={"A": 9, "B": 3})
+    a, b = r.requests[0], r.requests[1]
+    assert (a.material, b.material) == ("A", "B")  # A was queued first
+    assert b.slack_s < a.slack_s
+    assert b.priority == 1 and a.priority == 2
+    assert b.dispatched_s < a.dispatched_s
+
+
+def test_slack_priority_prevents_stockout_under_amr_delay():
+    assert run(ScenarioParams(amr_delay_s=600)).kpis.stockouts == 0
