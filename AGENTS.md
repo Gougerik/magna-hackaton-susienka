@@ -76,15 +76,18 @@ Primary demo flow:
 └── .github/workflows/              # CI
 ```
 
-## Commands (planned – update once scaffolded)
+## Commands
 ```bash
-pnpm install && (cd apps/backend && uv sync)   # setup
-pnpm dev                                       # frontend + backend
-pnpm nx test backend                           # pytest + coverage
+pnpm install --frozen-lockfile && (cd apps/backend && uv sync)   # setup (also installs git hooks)
+pnpm dev                                       # frontend :5173 (proxies /api) + backend :8000
+pnpm nx test backend                           # pytest + coverage, fails if app/engine < 80 %
 pnpm nx test frontend                          # vitest
-pnpm nx lint frontend / backend                # ESLint / ruff
-pnpm typecheck
-pnpm definitions                               # regenerate openapi.json + libs/queries (run after API changes)
+pnpm nx lint frontend / backend                # ESLint / ruff check + format check
+pnpm nx format backend                         # ruff fix + format
+pnpm typecheck                                 # tsc for frontend + libs
+pnpm definitions                               # openapi.json + libs/queries (run after API changes, commit both)
+pnpm nx run-many -t lint typecheck test        # what CI runs
+npx gitnexus analyze --skip-agents-md --skip-skills   # refresh GitNexus index (.gitnexus/, ignored)
 ```
 
 ## Domain knowledge (from input documents)
