@@ -1,13 +1,17 @@
-"""`/api` routes. Stubbed until the engine (MAG-28) and simulation (batch 2) are wired in."""
+"""`/api` routes. Engine endpoints use the loaded dataset; simulate and chat are stubs (batch 2)."""
 
 import json
+from dataclasses import replace
 from functools import lru_cache
-from pathlib import Path
 from typing import Annotated
+from xml.etree.ElementTree import ParseError
+from zipfile import BadZipFile
 
-from fastapi import APIRouter, HTTPException, Query, UploadFile
+from fastapi import APIRouter, HTTPException, Query, Request, UploadFile
+from openpyxl.utils.exceptions import InvalidFileException
 
 from app.api import stub_data
+from app.data import DATA_DIR, Dataset, load_data
 from app.domain.models import (
     ChatRequest,
     ChatResponse,
@@ -20,11 +24,21 @@ from app.domain.models import (
     SimulationResult,
     SupermarketSummary,
 )
+from app.engine import pipeline
+from app.engine.consumption import unmapped_variants
+from app.importers.plan import parse_plan
 
-SCENARIOS_FILE = Path(__file__).resolve().parents[2] / "data" / "scenarios.json"
+SCENARIOS_FILE = DATA_DIR / "scenarios.json"
 
 router = APIRouter(prefix="/api")
 Params = Annotated[ScenarioParams, Query()]
+
+
+def get_dataset(request: Request) -> Dataset:
+    """Dataset loaded at startup (lifespan); loaded on first use if startup was skipped."""
+    if not hasattr(request.app.state, "dataset"):
+        request.app.state.dataset = load_data()
+    return request.app.state.dataset
 
 
 @lru_cache
@@ -33,18 +47,21 @@ def load_scenarios() -> list[Scenario]:
 
 
 @router.get("/materials", operation_id="listMaterials", tags=["engine"])
-def list_materials(params: Params) -> list[MaterialPolicy]:
-    return stub_data.MATERIALS
+def list_materials(params: Params, request: Request) -> list[MaterialPolicy]:
+    data = get_dataset(request)
+    return pipeline.material_policies(data.plan, data.bom, data.materials, params)
 
 
 @router.get("/supermarket", operation_id="getSupermarket", tags=["engine"])
-def get_supermarket(params: Params) -> SupermarketSummary:
-    return stub_data.supermarket()
+def get_supermarket(params: Params, request: Request) -> SupermarketSummary:
+    data = get_dataset(request)
+    return pipeline.supermarket(data.plan, data.bom, data.materials, params)
 
 
 @router.get("/line-side", operation_id="listLineSideSlots", tags=["engine"])
-def list_line_side_slots(params: Params) -> list[LineSideSlot]:
-    return stub_data.LINE_SIDE
+def list_line_side_slots(params: Params, request: Request) -> list[LineSideSlot]:
+    data = get_dataset(request)
+    return pipeline.line_side(data.plan, data.bom, params)
 
 
 @router.post("/simulate", operation_id="simulate", tags=["simulation"])
@@ -68,17 +85,41 @@ def list_scenarios() -> list[Scenario]:
 
 
 @router.post("/plan/upload", operation_id="uploadPlan", tags=["plan"])
-def upload_plan(file: UploadFile) -> PlanUploadResult:
-    if not (file.filename or "").lower().endswith(".xlsx"):
+def upload_plan(file: UploadFile, request: Request) -> PlanUploadResult:
+    filename = file.filename or ""
+    if not filename.lower().endswith(".xlsx"):
         raise HTTPException(
             status_code=400, detail="Only .xlsx production plans are supported"
         )
+    warnings: list[str] = []
+    try:
+        plan = parse_plan(file.file, warnings=warnings)
+    except (
+        BadZipFile,
+        InvalidFileException,
+        KeyError,
+        OSError,
+        ParseError,
+        ValueError,
+    ) as exc:
+        raise HTTPException(
+            status_code=400, detail=f"Invalid production plan: {exc}"
+        ) from exc
+    if not plan:
+        raise HTTPException(status_code=400, detail="No Line 2 production slots found")
+
+    dataset = get_dataset(request)
+    warnings.extend(
+        f"No converter mapping for {variant}"
+        for variant in unmapped_variants(plan, dataset.bom)
+    )
+    request.app.state.dataset = replace(dataset, plan=plan)
     return PlanUploadResult(
-        filename=file.filename or "",
-        variants=["56 H2", "34M2", "56 N2"],
-        slots=21,
-        total_qty=6930,
-        warnings=["(stub) plan not parsed yet"],
+        filename=filename,
+        variants=sorted({slot.variant.type for slot in plan}),
+        slots=len(plan),
+        total_qty=sum(slot.qty for slot in plan),
+        warnings=warnings,
     )
 
 

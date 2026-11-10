@@ -54,45 +54,6 @@ class PlanSlot(BaseModel):
     qty: int = Field(gt=0, description="Planned gearboxes")
 
 
-class LogisticsParams(BaseModel):
-    """Canonical logistics defaults used by import, engine and simulation layers."""
-
-    jph: float = Field(55, gt=0, description="Line rate, jobs (gearboxes) per hour")
-    availability: float = Field(
-        0.995, gt=0.5, lt=1, description="Required material availability"
-    )
-    z_score: float = Field(
-        2.576, gt=0, description="One-sided normal quantile for the availability target"
-    )
-    sigma_lt_ratio: float = Field(
-        0.25, ge=0, description="Std dev of lead time as share of mean"
-    )
-    amr_speed_mps: float = Field(
-        4 / 3.6, gt=0, description="AMR speed, metres per second"
-    )
-    amr_load_s: float = Field(30, ge=0, description="AMR loading time per trip")
-    amr_unload_s: float = Field(30, ge=0, description="AMR unloading time per trip")
-    amr_capacity_stacks: int = Field(2, ge=1, description="Stacks carried per AMR trip")
-    amr_distance_m: float = Field(
-        200, gt=0, description="Existing SM to Line-2 SM, one way"
-    )
-    tier2_distance_m: float = Field(
-        200, ge=0, description="Line-2 SM to point of use, one way (mentors)"
-    )
-    amr_utilisation: float = Field(
-        0.85, gt=0, le=1, description="Planned AMR utilisation"
-    )
-    changeover_s: float = Field(20 * 60, ge=0, description="Changeover duration")
-    changeover_reserve_s: float = Field(
-        5 * 60, ge=0, description="Reserve within the changeover window"
-    )
-    shift_duration_s: float = Field(12 * 60 * 60, gt=0, description="Shift duration")
-    shift_break_s: float = Field(30 * 60, ge=0, description="Break duration per shift")
-    basket_width_m: float = Field(0.630, gt=0, description="Basket outer width")
-    basket_depth_m: float = Field(0.430, gt=0, description="Basket outer depth")
-    basket_height_m: float = Field(0.135, gt=0, description="Basket outer height")
-
-
 class ScenarioParams(BaseModel):
     """Logistics parameters; defaults = assignment values (D18–D20), every field overridable."""
 
@@ -113,7 +74,7 @@ class ScenarioParams(BaseModel):
         200, gt=0, description="Existing SM to Line-2 SM, one way"
     )
     tier2_distance_m: float = Field(
-        200, ge=0, description="Line-2 SM to point of use, one way (mentors)"
+        200, ge=0, description="Line-2 SM to point of use, one way (to clarify)"
     )
     amr_utilisation: float = Field(
         0.85, gt=0, le=1, description="Planned AMR utilisation"
@@ -127,6 +88,15 @@ class ScenarioParams(BaseModel):
     day_shift_start_s: float = Field(
         6 * 3600, ge=0, lt=12 * 3600, description="Day shift start after midnight"
     )
+    changeover_reserve_s: float = Field(
+        5 * 60, ge=0, description="Reserve within the changeover window"
+    )
+    line_slot_stacks: int = Field(
+        1, ge=1, description="Stacks held at one point-of-use slot on the line"
+    )
+    basket_width_m: float = Field(0.630, gt=0, description="Basket outer width")
+    basket_depth_m: float = Field(0.430, gt=0, description="Basket outer depth")
+    basket_height_m: float = Field(0.135, gt=0, description="Basket outer height")
 
 
 class MaterialPolicy(BaseModel):
@@ -186,6 +156,12 @@ class LineSideSlot(BaseModel):
     )
     next_material: str | None = Field(
         default=None, description="Material prepared for next variant"
+    )
+    variant: str | None = Field(
+        default=None, description="Running gearbox variant type, e.g. '56 N2'"
+    )
+    next_variant: str | None = Field(
+        default=None, description="Variant prepared by the next changeover"
     )
     stacks: int
     distance_m: float

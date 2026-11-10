@@ -30,7 +30,7 @@ Intelligent Logistic Supermarket – team 9. Why each choice was made: [`decisio
 
 ```
 Existing SM ──AMR (200 m, 4 km/h, 30 s load/unload, ≤ 2 stacks)──► Line-2 SM ─tier-2 hop (200 m)─► point of use
-                                                                                 (11 family slots + changeover zone)
+                                                                                 (13 family slots + changeover zone)
           ◄────────────────────────── empty stacks return ──────────────────────────
 ```
 
@@ -42,17 +42,17 @@ Formulas: [`decisions.md`](decisions.md) D18–D20 and AGENTS.md "Core formulas"
 
 ## API contract (MAG-10)
 
-Models: `apps/backend/app/domain/models.py`. Schema: `apps/backend/openapi.json` (regenerate with `pnpm definitions`). Endpoints marked *stub* return fake data from `app/api/stub_data.py` until the engine/simulation are wired in.
+Models: `apps/backend/app/domain/models.py`. Schema: `apps/backend/openapi.json` (regenerate with `pnpm definitions`). Engine endpoints run `app/engine/pipeline.py` over the dataset loaded from `apps/backend/data/*.csv` (replaced by `POST /api/plan/upload`). Endpoints marked *stub* return fake data from `app/api/stub_data.py` until batch 2.
 
 | Method | Path | operationId | Returns |
 |---|---|---|---|
 | GET | `/health` | `getHealth` | `Health` – status, Ollama reachability |
-| GET | `/api/materials` | `listMaterials` | `MaterialPolicy[]` – demand, LT, LT demand, SS, Min, Max, stacks full/empty (*stub*) |
-| GET | `/api/supermarket` | `getSupermarket` | `SupermarketSummary` – positions, area, AMR fleet, layout positions (*stub*) |
-| GET | `/api/line-side` | `listLineSideSlots` | `LineSideSlot[]` – family slots, changeover zone (*stub*) |
+| GET | `/api/materials` | `listMaterials` | `MaterialPolicy[]` – demand, LT, LT demand, SS, Min, Max, stacks full/empty for every material the plan consumes |
+| GET | `/api/supermarket` | `getSupermarket` | `SupermarketSummary` – positions, area, AMR fleet, layout positions incl. changeover staging |
+| GET | `/api/line-side` | `listLineSideSlots` | `LineSideSlot[]` – 13 family slots + changeover zone at plan start (first variant running, second prepared) |
 | POST | `/api/simulate` | `simulate` | `SimulationResult` – sampled time series, events, AMR requests, KPIs (*stub*) |
 | GET | `/api/scenarios` | `listScenarios` | `Scenario[]` – six mandatory test scenarios from `data/scenarios.json` |
-| POST | `/api/plan/upload` | `uploadPlan` | `PlanUploadResult` – multipart `file` (.xlsx only, *stub*) |
+| POST | `/api/plan/upload` | `uploadPlan` | `PlanUploadResult` – multipart `file` (.xlsx only), imported variants, counts and warnings |
 | POST | `/api/chat` | `chat` | `ChatResponse` – answer + executed tool calls (*stub*) |
 
 GET calculation endpoints take every `ScenarioParams` field as an optional query parameter (defaults = assignment values). `POST /api/simulate` takes `{scenario_id?, params}`: scenario params first, then fields the client explicitly sent override them.
@@ -62,6 +62,10 @@ GET calculation endpoints take every `ScenarioParams` field as an optional query
 `Variant(type, drive)` · `Material(id, family, pcs_per_stack)` · `BomLine(variant, family, material, qty)` · `PlanSlot(line, day, shift, seq, variant, qty)` · `LogisticsParams` · `MaterialPolicy` · `SupermarketPosition(x, y, kind, material)` · `LineSideSlot` · `AmrRequest(id, material, from, to, stacks, created, due, priority, status)` · `SimulationResult`.
 
 Units inside the backend: seconds, pieces, metres.
+
+The converter export `variant_materials.csv` has one row per variant type and mapped family (`variant, family, material, qty`), including the mentor-confirmed mappings for `G1` and `G2/Rev`. Drive is only available in the plan. The storage export `materials.csv` provides the corresponding stack capacity and current count (`material, family, pcs_per_stack, current_stacks`).
+
+`app.data.load_data()` loads the three CSV files into a `Dataset` (`plan`, `bom`, `materials`) at startup. Calculation routes can read the active dataset from `request.app.state.dataset`. A successful upload replaces the active plan in memory for the current backend run and keeps the bundled converter and materials.
 
 ## Cross-cutting
 

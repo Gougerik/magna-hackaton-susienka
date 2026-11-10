@@ -1,15 +1,14 @@
 import pytest
 from pydantic import ValidationError
 
-from app.domain.models import BomLine, LogisticsParams, Material, PlanSlot, Variant
+from app.domain.models import BomLine, Material, PlanSlot, ScenarioParams, Variant
 
 
-def test_logistics_params_use_assignment_defaults():
-    params = LogisticsParams()
+def test_scenario_params_use_assignment_defaults():
+    params = ScenarioParams()
 
     assert params.jph == 55
     assert params.availability == 0.995
-    assert params.z_score == 2.576
     assert params.sigma_lt_ratio == 0.25
     assert params.amr_speed_mps == pytest.approx(4 / 3.6)
     assert params.amr_load_s == params.amr_unload_s == 30
@@ -19,8 +18,9 @@ def test_logistics_params_use_assignment_defaults():
     assert params.amr_utilisation == 0.85
     assert params.changeover_s == 20 * 60
     assert params.changeover_reserve_s == 5 * 60
-    assert params.shift_duration_s == 12 * 60 * 60
-    assert params.shift_break_s == 30 * 60
+    assert params.shift_s == 12 * 60 * 60
+    assert params.break_s == 30 * 60
+    assert params.line_slot_stacks == 1
     assert (params.basket_width_m, params.basket_depth_m, params.basket_height_m) == (
         0.630,
         0.430,

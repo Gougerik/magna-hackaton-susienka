@@ -18,7 +18,7 @@ The material flow diagram shows the AMR route from the existing supermarket to t
 
 ## 4. Plan upload
 
-_To be written with MAG-18 / simulation views:_ supported xlsx format, error messages.
+The backend accepts `.xlsx` files in the same weekly `Plan` sheet format as the bundled workbook. Only the Line 2 block is imported. The upload result lists variants, slot and piece counts, and warnings for excluded rows or variants missing from the converter. Invalid or empty workbooks leave the current plan in place. Restarting the backend reloads the bundled plan.
 
 ## 5. Week simulation, AMR requests, changeover
 

@@ -1,8 +1,15 @@
+from io import BytesIO
+from pathlib import Path
+
 from fastapi.testclient import TestClient
+from openpyxl import load_workbook
 
 from app.main import app
 
 client = TestClient(app)
+PLAN_XLSX = next(
+    Path(__file__).resolve().parents[3].glob("Zadanie 6 - */7DCT_HDT - *.xlsx")
+)
 
 
 def test_materials_match_policy_schema():
@@ -62,13 +69,47 @@ def test_upload_rejects_non_xlsx():
     assert resp.status_code == 400
 
 
-def test_upload_accepts_xlsx():
-    resp = client.post(
-        "/api/plan/upload",
-        files={"file": ("plan.xlsx", b"PK", "application/octet-stream")},
-    )
-    assert resp.status_code == 200
-    assert resp.json()["filename"] == "plan.xlsx"
+def test_upload_replaces_only_the_active_plan():
+    workbook = load_workbook(PLAN_XLSX)
+    with BytesIO() as upload:
+        try:
+            for row in workbook["Plan"].iter_rows(min_row=68, max_row=95, max_col=22):
+                if row[3].value != "Carton NEW" and row[4].value:
+                    cell = next((cell for cell in row[8:21:2] if cell.value), None)
+                    if cell is not None:
+                        cell.value += 1
+                        break
+            workbook.save(upload)
+        finally:
+            workbook.close()
+        payload = upload.getvalue()
+
+    with TestClient(app) as running:
+        original = app.state.dataset
+        assert sum(slot.qty for slot in original.plan) == 3300
+        assert len(original.bom) == 134
+        assert len(original.materials) == 62
+        resp = running.post(
+            "/api/plan/upload",
+            files={"file": ("plan.xlsx", payload, "application/octet-stream")},
+        )
+        assert resp.status_code == 200
+        body = resp.json()
+        assert body["filename"] == "plan.xlsx"
+        assert body["total_qty"] == 3301
+        assert body["slots"] == 16
+        assert "56 H2" in body["variants"]
+        assert any("Carton NEW" in warning for warning in body["warnings"])
+        assert sum(slot.qty for slot in app.state.dataset.plan) == 3301
+        assert app.state.dataset.bom is original.bom
+        assert app.state.dataset.materials is original.materials
+
+        active = app.state.dataset
+        invalid = running.post(
+            "/api/plan/upload", files={"file": ("broken.xlsx", b"PK")}
+        )
+        assert invalid.status_code == 400
+        assert app.state.dataset is active
 
 
 def test_chat_returns_tool_calls():

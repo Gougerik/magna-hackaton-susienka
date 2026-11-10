@@ -1,0 +1,93 @@
+import ast
+import json
+from pathlib import Path
+
+import pytest
+from fastapi.testclient import TestClient
+
+from app.main import app
+
+GOLDEN = json.loads(
+    (Path(__file__).parent / "golden" / "minmax_standard_mix.json").read_text()
+)
+ENGINE_DIR = Path(__file__).resolve().parents[1] / "app" / "engine"
+
+
+@pytest.fixture(scope="module")
+def client():
+    with TestClient(app) as c:
+        yield c
+
+
+def by_id(rows):
+    return {r["id"]: r for r in rows}
+
+
+@pytest.mark.parametrize("row", GOLDEN["materials"], ids=lambda r: r["material"])
+def test_materials_from_bundled_plan_match_golden(client, row):
+    material = by_id(client.get("/api/materials").json())[row["material"]]
+    assert material["demand_per_h"] == pytest.approx(row["demand_per_hour"], rel=1e-6)
+    assert (material["min"], material["max"]) == (row["min"], row["max"])
+    assert material["stacks_full"] == row["full_stacks"]
+
+
+def test_materials_cover_g1_and_g2_rev_but_not_unplanned(client):
+    rows = by_id(client.get("/api/materials").json())
+    assert "G1 (2_XX)" in rows
+    assert "G2/Rev (2_46)" in rows
+    assert "IS2 (2_34)" not in rows  # no 34 variant in the Line 2 plan
+    assert all(r["demand_per_h"] > 0 for r in rows.values())
+
+
+def test_params_override_changes_result(client):
+    base = by_id(client.get("/api/materials").json())["IS2 (2_56)"]
+    delayed = by_id(client.get("/api/materials", params={"amr_delay_s": 3600}).json())[
+        "IS2 (2_56)"
+    ]
+    assert delayed["lead_time_s"] == base["lead_time_s"] + 3600
+    assert delayed["min"] > base["min"]
+
+
+def test_supermarket_from_engine(client):
+    body = client.get("/api/supermarket").json()
+    assert body["positions"] == len(body["layout"])
+    assert body["amr_fleet"] == 1
+    assert body["amr_cycle_s"] == pytest.approx(420)
+    changeover = [p for p in body["layout"] if p["kind"] == "changeover"]
+    assert len(changeover) == 8
+    assert body["area_m2"] == pytest.approx(body["width_m"] * body["depth_m"])
+
+
+def test_higher_jph_never_shrinks_fleet(client):
+    small = client.get("/api/supermarket").json()
+    big = client.get("/api/supermarket", params={"jph": 200}).json()
+    assert big["amr_fleet"] >= small["amr_fleet"]
+
+
+def test_line_side_for_first_variant_of_plan(client):
+    slots = client.get("/api/line-side").json()
+    families = [s for s in slots if s["kind"] == "family"]
+    assert len(families) == 13
+    zone = slots[-1]
+    assert (zone["kind"], zone["variant"], zone["next_variant"]) == (
+        "changeover",
+        "56 N2",
+        "56 C2",
+    )
+    assert zone["stacks"] == 8
+    os1 = next(s for s in families if s["family"] == "OS1")
+    assert (os1["material"], os1["next_material"]) == ("OS1 (N2)", "OS1 (C2)")
+
+
+def test_engine_does_not_import_fastapi():
+    for path in ENGINE_DIR.glob("*.py"):
+        tree = ast.parse(path.read_text())
+        for node in ast.walk(tree):
+            names = []
+            if isinstance(node, ast.Import):
+                names = [a.name for a in node.names]
+            elif isinstance(node, ast.ImportFrom):
+                names = [node.module or ""]
+            assert not any(
+                n.split(".")[0] in {"fastapi", "starlette"} for n in names
+            ), path

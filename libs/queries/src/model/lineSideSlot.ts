@@ -18,6 +18,10 @@ export interface LineSideSlot {
   material?: string | null;
   /** Material prepared for next variant */
   next_material?: string | null;
+  /** Running gearbox variant type, e.g. '56 N2' */
+  variant?: string | null;
+  /** Variant prepared by the next changeover */
+  next_variant?: string | null;
   stacks: number;
   distance_m: number;
 }
