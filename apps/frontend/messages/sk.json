@@ -145,5 +145,60 @@
     "changeoverZone": "Prestavbová zóna",
     "changeoverCapacity": "{stacks, plural, one {# štapeľ} few {# štaple} other {# štapľov}}",
     "critical": "Kritické materiály"
+  },
+  "duration": {
+    "minutes": "{minutes} min",
+    "hours": "{hours} h {minutes} min",
+    "days": "{days} d {hours} h"
+  },
+  "simulation": {
+    "loading": "Prebieha týždenná simulácia…",
+    "error": "Simuláciu sa nepodarilo spustiť.",
+    "retry": "Skúsiť znova",
+    "play": "Prehrať",
+    "pause": "Pozastaviť",
+    "time": "Čas:",
+    "kpis": {
+      "label": "KPI simulácie",
+      "stockouts": "Výpadky zásob doteraz",
+      "stockoutsWeek": "Týždeň: {count, number} ({duration} stoja linky)",
+      "minSlack": "Najnižšia rezerva doteraz",
+      "minSlackWeek": "Týždeň: {duration}",
+      "openRequests": "Otvorené AMR požiadavky",
+      "openRequestsWeek": "Max. za týždeň: {max, number}",
+      "utilisation": "Vyťaženie AMR (týždeň)",
+      "utilisationAt": "Práve na ceste: {busy, number} / flotila {fleet, number}"
+    },
+    "chart": {
+      "stock": "Zásoba (ks)",
+      "min": "Min {min, number}",
+      "label": "Zásoba {material} počas týždňa"
+    },
+    "materials": {
+      "title": "Čas do vyčerpania",
+      "hint": "Materiály vo zvolenom čase, najnaliehavejšie navrchu. Zaškrtnutý materiál sa zobrazí v grafe.",
+      "chart": "Graf",
+      "material": "Materiál",
+      "stock": "Zásoba (ks)",
+      "min": "Min",
+      "timeToStockout": "Čas do vyčerpania",
+      "beyondWeek": "po konci týždňa",
+      "toggle": "Graf pre {material}"
+    },
+    "events": {
+      "title": "Udalosti v tejto hodine",
+      "empty": "V tejto hodine nie je prestavba, dodávka ani výpadok.",
+      "kinds": {
+        "changeover_prep": "Príprava prestavby",
+        "changeover_start": "Začiatok prestavby",
+        "changeover_end": "Koniec prestavby",
+        "request_created": "Požiadavka vytvorená",
+        "request_dispatched": "Požiadavka odoslaná",
+        "delivery": "Dodávka",
+        "stockout": "Výpadok zásoby",
+        "shift_start": "Začiatok zmeny",
+        "shift_end": "Koniec zmeny"
+      }
+    }
   }
 }

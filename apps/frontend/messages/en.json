@@ -145,5 +145,60 @@
     "changeoverZone": "Changeover zone",
     "changeoverCapacity": "{stacks, plural, one {# stack} other {# stacks}}",
     "critical": "Critical materials"
+  },
+  "duration": {
+    "minutes": "{minutes} min",
+    "hours": "{hours} h {minutes} min",
+    "days": "{days} d {hours} h"
+  },
+  "simulation": {
+    "loading": "Running the week simulation…",
+    "error": "The simulation could not be run.",
+    "retry": "Try again",
+    "play": "Play",
+    "pause": "Pause",
+    "time": "Time:",
+    "kpis": {
+      "label": "Simulation KPIs",
+      "stockouts": "Stock-outs so far",
+      "stockoutsWeek": "Week: {count, number} ({duration} line stop)",
+      "minSlack": "Lowest slack so far",
+      "minSlackWeek": "Week: {duration}",
+      "openRequests": "Open AMR requests",
+      "openRequestsWeek": "Week max: {max, number}",
+      "utilisation": "AMR utilisation (week)",
+      "utilisationAt": "In transit now: {busy, number} / fleet {fleet, number}"
+    },
+    "chart": {
+      "stock": "Stock (pcs)",
+      "min": "Min {min, number}",
+      "label": "Stock of {material} over the week"
+    },
+    "materials": {
+      "title": "Time to stock-out",
+      "hint": "Materials at the selected time, most urgent first. Tick a material to chart it.",
+      "chart": "Chart",
+      "material": "Material",
+      "stock": "Stock (pcs)",
+      "min": "Min",
+      "timeToStockout": "Time to stock-out",
+      "beyondWeek": "beyond the week",
+      "toggle": "Chart {material}"
+    },
+    "events": {
+      "title": "Events in this hour",
+      "empty": "No changeover, delivery or stock-out in this hour.",
+      "kinds": {
+        "changeover_prep": "Changeover prep",
+        "changeover_start": "Changeover start",
+        "changeover_end": "Changeover end",
+        "request_created": "Request created",
+        "request_dispatched": "Request dispatched",
+        "delivery": "Delivery",
+        "stockout": "Stock-out",
+        "shift_start": "Shift start",
+        "shift_end": "Shift end"
+      }
+    }
   }
 }

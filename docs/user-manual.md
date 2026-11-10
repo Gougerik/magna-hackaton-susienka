@@ -22,7 +22,14 @@ The backend accepts `.xlsx` files in the same weekly `Plan` sheet format as the 
 
 ## 5. Week simulation, AMR requests, changeover
 
-_Batch 2._ Timeline, stock and time-to-stockout charts, AMR queue and priorities, changeover timeline.
+Open **Simulation** in the navigation. The week is simulated for the standard plan (`?scenario=<id>` in the URL selects another scenario until the scenario select lands). Drag the timeline slider or press **Play** to move through the week hour by hour; the selected day and time are shown next to the button.
+
+- **KPI cards** show the value up to the selected time (stock-outs so far, lowest request slack so far, open AMR requests, AMRs in transit) and the week total below it. Negative slack (line-stop risk) and stock-outs are shown in red.
+- **Stock charts** show the stock of each ticked material over the week, its Min trigger (dashed line) and the selected time (vertical line). The three materials with the lowest time to stock-out are ticked by default.
+- **Time to stock-out** lists every material at the selected time, most urgent first; stock below Min is red. "beyond the week" means the material lasts until the end of the simulated week. Tick a row to add its chart.
+- **Events in this hour** lists changeovers, deliveries, stock-outs and shift changes of the selected hour. AMR request events are in the AMR queue.
+
+_AMR queue and changeover timeline: batch 2._
 
 ## 6. Scenarios
 

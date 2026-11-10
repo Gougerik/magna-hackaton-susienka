@@ -6,6 +6,7 @@
     "@magna/queries": "workspace:*",
     "@magna/ui": "workspace:*",
     "react-router": "^7.18.5",
+    "recharts": "^3.10.1",
     "sonner": "^2.0.8",
     "use-intl": "^4.14.9"
   },
