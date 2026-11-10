@@ -82,7 +82,7 @@ describe('App', () => {
     ).toBeTruthy()
     expect(await screen.findByRole('cell', { name: 'IS2 (2_56)' })).toBeTruthy()
     expect(fetch).toHaveBeenCalledWith(
-      '/api/materials',
+      expect.stringContaining('/api/materials'),
       expect.objectContaining({ method: 'GET' }),
     )
   })

@@ -1,6 +1,10 @@
 import { useMemo, useState } from 'react'
 
-import { type MaterialPolicy, useListMaterials } from '@magna/queries'
+import {
+  type ListMaterialsParams,
+  type MaterialPolicy,
+  useListMaterials,
+} from '@magna/queries'
 import { useTranslations } from 'use-intl'
 
 import { formatDecimal, formatInteger } from '@/lib/formatters'
@@ -32,8 +36,8 @@ const compareMaterials = (
   return String(leftValue).localeCompare(String(rightValue))
 }
 
-export const MaterialsPage = () => {
-  const { data: materials = [], isPending, isError } = useListMaterials()
+export const MaterialsPage = ({ params }: { params?: ListMaterialsParams }) => {
+  const { data: materials = [], isPending, isError } = useListMaterials(params)
   const { locale } = useCopilotLocale()
   const t = useTranslations('materials')
   const [family, setFamily] = useState(ALL_FAMILIES)

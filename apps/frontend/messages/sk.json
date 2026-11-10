@@ -59,5 +59,23 @@
     },
     "hoverHint": "Prejdite myšou nad pozíciu materiálu pre detail zásob.",
     "hoverDetail": "{material}: {stacks} plné štaple, Min {min}, Max {max}."
+  },
+  "dashboard": {
+    "title": "Parametre prepočtu",
+    "reset": "Obnoviť predvolené hodnoty",
+    "jph": "Rýchlosť linky (JPH)",
+    "availability": "Dostupnosť",
+    "sigma": "Pomer variability času doplnenia",
+    "speed": "Rýchlosť AMR (m/s)",
+    "handling": "Čas manipulácie (s)",
+    "distance": "Vzdialenosť AMR (m)",
+    "kpis": "Kľúčové ukazovatele",
+    "stacks": "Pozície štapľov",
+    "stacksValue": "{full} plné / {empty} prázdne",
+    "area": "Plocha supermarketu",
+    "areaValue": "{area} m²",
+    "fleet": "AMR flotila",
+    "lineSide": "Pozície pri linke",
+    "critical": "Kritické materiály"
   }
 }

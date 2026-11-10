@@ -5,9 +5,8 @@ import { IntlProvider, useTranslations } from 'use-intl'
 import enMessages from '../../messages/en.json'
 import skMessages from '../../messages/sk.json'
 
-import { SupermarketLayout } from '@/components/supermarket-layout'
+import { Dashboard } from '@/components/dashboard'
 import { getStoredLocale, type Locale, storeLocale } from '@/lib/locale'
-import { MaterialsPage } from '@/pages/materials-page'
 
 const messages = {
   en: enMessages,
@@ -50,8 +49,7 @@ const AppContent = ({ locale, onLocaleChange }: LanguageSwitcherProps) => {
         <h1 className="text-2xl font-semibold">{t('title')}</h1>
         <LanguageSwitcher locale={locale} onLocaleChange={onLocaleChange} />
       </header>
-      <MaterialsPage />
-      <SupermarketLayout />
+      <Dashboard />
     </main>
   )
 }

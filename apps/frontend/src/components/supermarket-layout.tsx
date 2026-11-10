@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 
 import {
+  type ListMaterialsParams,
   type MaterialPolicy,
   type SupermarketPosition,
   type SupermarketPositionKind,
@@ -130,9 +131,13 @@ export const SupermarketLayoutSvg = ({
   )
 }
 
-export const SupermarketLayout = () => {
-  const { data: summary, isPending, isError } = useGetSupermarket()
-  const { data: materials = [] } = useListMaterials()
+export const SupermarketLayout = ({
+  params,
+}: {
+  params?: ListMaterialsParams
+}) => {
+  const { data: summary, isPending, isError } = useGetSupermarket(params)
+  const { data: materials = [] } = useListMaterials(params)
   const { locale } = useCopilotLocale()
   const t = useTranslations('layout')
 

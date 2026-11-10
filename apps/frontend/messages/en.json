@@ -59,5 +59,23 @@
     },
     "hoverHint": "Hover a material position for stock details.",
     "hoverDetail": "{material}: {stacks} full stacks, Min {min}, Max {max}."
+  },
+  "dashboard": {
+    "title": "Recalculation parameters",
+    "reset": "Reset defaults",
+    "jph": "Line rate (JPH)",
+    "availability": "Availability",
+    "sigma": "Lead-time variation ratio",
+    "speed": "AMR speed (m/s)",
+    "handling": "Handling time (s)",
+    "distance": "AMR distance (m)",
+    "kpis": "Key performance indicators",
+    "stacks": "Stack positions",
+    "stacksValue": "{full} full / {empty} empty",
+    "area": "Supermarket area",
+    "areaValue": "{area} m²",
+    "fleet": "AMR fleet",
+    "lineSide": "Line-side positions",
+    "critical": "Critical materials"
   }
 }
