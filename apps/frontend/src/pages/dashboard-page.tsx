@@ -1,8 +1,7 @@
-import { Card, CardContent } from '@magna/ui/components/card'
 import { useTranslations } from 'use-intl'
 
+import { Dashboard } from '@/components/dashboard'
 import { PageHeader } from '@/components/page-header'
-import { MaterialsPage } from '@/pages/materials-page'
 
 export const DashboardPage = () => {
   const t = useTranslations('pages.dashboard')
@@ -10,11 +9,7 @@ export const DashboardPage = () => {
   return (
     <>
       <PageHeader description={t('description')} title={t('title')} />
-      <Card>
-        <CardContent>
-          <MaterialsPage />
-        </CardContent>
-      </Card>
+      <Dashboard />
     </>
   )
 }

@@ -25,12 +25,19 @@ const renderAt = (path: string) =>
 const mockFetch = (status: number, body: unknown) =>
   vi.stubGlobal(
     'fetch',
-    vi.fn(async () =>
-      Response.json(body, {
-        status,
-        headers: { 'content-type': 'application/json' },
-      }),
-    ),
+    vi.fn(async (input) => {
+      const path = String(input).split('?')[0]
+
+      if (path === '/api/materials') {
+        return Response.json(body, { status })
+      }
+
+      return Response.json(
+        path === '/api/supermarket'
+          ? { area_m2: 0, depth_m: 1, layout: [], positions: 0, width_m: 1 }
+          : [],
+      )
+    }),
   )
 
 describe('routes', () => {

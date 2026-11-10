@@ -1,0 +1,125 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`SupermarketLayoutSvg > matches the small scaled layout snapshot 1`] = `
+<div>
+  <div
+    class="space-y-4"
+  >
+    <div
+      class="flex flex-wrap gap-4 text-sm"
+      role="list"
+    >
+      <div
+        class="flex items-center gap-2"
+        role="listitem"
+      >
+        <span
+          aria-hidden="true"
+          class="h-3 w-3 rounded-sm"
+          style="background-color: var(--primary);"
+        />
+        <span>
+          Full stack
+        </span>
+      </div>
+      <div
+        class="flex items-center gap-2"
+        role="listitem"
+      >
+        <span
+          aria-hidden="true"
+          class="h-3 w-3 rounded-sm"
+          style="background-color: var(--muted-foreground);"
+        />
+        <span>
+          Empty stack
+        </span>
+      </div>
+      <div
+        class="flex items-center gap-2"
+        role="listitem"
+      >
+        <span
+          aria-hidden="true"
+          class="h-3 w-3 rounded-sm"
+          style="background-color: var(--chart-1);"
+        />
+        <span>
+          Changeover zone
+        </span>
+      </div>
+    </div>
+    <svg
+      aria-label="Generated Line 2 supermarket layout"
+      class="h-auto w-full rounded border bg-muted"
+      role="img"
+      viewBox="-1 0 2.26 1.29"
+    >
+      <rect
+        fill="var(--background)"
+        height="1.29"
+        stroke="var(--border)"
+        width="1.26"
+        x="0"
+        y="0"
+      />
+      <text
+        fill="var(--foreground)"
+        font-size="0.16"
+        x="-0.95"
+        y="0.215"
+      >
+        IS2
+      </text>
+      <rect
+        fill="var(--primary)"
+        height="0.43"
+        rx="0.03"
+        stroke="var(--background)"
+        stroke-width="0.02"
+        width="0.63"
+        x="0"
+        y="0"
+      >
+        <title>
+          IS2 (2_56)
+        </title>
+      </rect>
+      <rect
+        fill="var(--muted-foreground)"
+        height="0.43"
+        rx="0.03"
+        stroke="var(--background)"
+        stroke-width="0.02"
+        width="0.63"
+        x="0.63"
+        y="0"
+      >
+        <title>
+          IS2 (2_56)
+        </title>
+      </rect>
+      <rect
+        fill="var(--chart-1)"
+        height="0.43"
+        rx="0.03"
+        stroke="var(--background)"
+        stroke-width="0.02"
+        width="0.63"
+        x="0"
+        y="0.86"
+      >
+        <title>
+          Changeover zone
+        </title>
+      </rect>
+    </svg>
+    <div
+      aria-live="polite"
+      class="min-h-6 text-sm text-muted-foreground"
+    >
+      Hover a material position for stock details.
+    </div>
+  </div>
+</div>
+`;

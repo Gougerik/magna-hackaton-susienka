@@ -1,8 +1,11 @@
+import { useEffect, useState } from 'react'
+
 import { cn } from '@magna/ui/lib/utils'
 import { NavLink, Outlet } from 'react-router'
 import { useTranslations } from 'use-intl'
 
 import { LanguageSwitcher } from '@/components/language-switcher'
+import { dashboardDefaults } from '@/lib/dashboard-params'
 
 export const NAV_ITEMS = [
   { to: '/', key: 'dashboard' },
@@ -15,6 +18,14 @@ export const NAV_ITEMS = [
 
 export const AppLayout = () => {
   const t = useTranslations()
+  const [params, setParams] = useState(dashboardDefaults)
+  const [values, setValues] = useState(dashboardDefaults)
+
+  useEffect(() => {
+    const timeout = window.setTimeout(() => setParams(values), 300)
+
+    return () => window.clearTimeout(timeout)
+  }, [values])
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -48,7 +59,7 @@ export const AppLayout = () => {
         </div>
       </header>
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6">
-        <Outlet />
+        <Outlet context={{ params, setValues, values }} />
       </main>
     </div>
   )
