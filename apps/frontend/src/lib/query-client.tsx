@@ -3,8 +3,22 @@ import { MutationCache, QueryCache, QueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
 import { useTranslations } from 'use-intl'
 
-const ApiErrorToast = ({ error }: { error: unknown }) => {
+const ApiErrorToast = ({
+  error,
+  showServerDetail,
+}: {
+  error: unknown
+  showServerDetail?: boolean
+}) => {
   const t = useTranslations('errors')
+  const body = error instanceof ApiError ? error.body : undefined
+  const detail =
+    body && typeof body === 'object' && 'detail' in body ? body.detail : body
+  const serverMessage = Array.isArray(detail)
+    ? detail
+        .flatMap((item) => (typeof item?.msg === 'string' ? [item.msg] : []))
+        .join(' · ')
+    : typeof detail === 'string' && detail
 
   return (
     <div>
@@ -14,6 +28,7 @@ const ApiErrorToast = ({ error }: { error: unknown }) => {
           ? t('apiStatus', { status: error.status })
           : t('apiNetwork')}
       </p>
+      {showServerDetail && serverMessage && <p>{serverMessage}</p>}
     </div>
   )
 }
@@ -26,7 +41,16 @@ const notifyApiError = (error: unknown) => {
 export const createQueryClient = () =>
   new QueryClient({
     queryCache: new QueryCache({ onError: notifyApiError }),
-    mutationCache: new MutationCache({ onError: notifyApiError }),
+    mutationCache: new MutationCache({
+      onError: (error, _variables, _context, mutation) => {
+        toast.error(
+          <ApiErrorToast
+            error={error}
+            showServerDetail={mutation.meta?.showServerDetail === true}
+          />,
+        )
+      },
+    }),
     defaultOptions: {
       queries: {
         retry: 1,

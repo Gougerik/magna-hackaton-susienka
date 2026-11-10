@@ -227,5 +227,11 @@
       "name": "Multiple critical materials",
       "description": "Handle several urgent materials at once."
     }
+  },
+  "planUpload": {
+    "label": "Weekly plan (.xlsx)",
+    "submit": "Upload plan",
+    "pending": "Uploading…",
+    "success": "Plan uploaded. Variants: {variants}. Slots: {slots, number}. Total pieces: {quantity, number}."
   }
 }

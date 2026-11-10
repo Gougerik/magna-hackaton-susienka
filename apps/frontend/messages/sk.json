@@ -227,5 +227,11 @@
       "name": "Viac kritických materiálov",
       "description": "Riešte viacero urgentných materiálov naraz."
     }
+  },
+  "planUpload": {
+    "label": "Týždenný plán (.xlsx)",
+    "submit": "Nahrať plán",
+    "pending": "Nahrávam…",
+    "success": "Plán nahratý. Varianty: {variants}. Intervaly: {slots, number}. Spolu kusov: {quantity, number}."
   }
 }

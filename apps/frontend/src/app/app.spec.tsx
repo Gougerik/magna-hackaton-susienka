@@ -110,6 +110,13 @@ describe('App', () => {
       vi.fn(async (input) => {
         const path = String(input).split('?')[0]
         const responses = {
+          '/api/plan/upload': {
+            filename: 'plan.xlsx',
+            variants: ['56 H2'],
+            slots: 2,
+            total_qty: 50,
+            warnings: ['Sample warning'],
+          },
           '/api/line-side': slots,
           '/api/materials': materials,
           '/api/supermarket': supermarket,
@@ -152,6 +159,21 @@ describe('App', () => {
 
     expect(screen.getByRole('cell', { name: 'G4 (M2)' })).toBeTruthy()
     expect(screen.queryByRole('cell', { name: 'IS2 (2_56)' })).toBeNull()
+  })
+
+  it('shows the uploaded plan summary and warnings', async () => {
+    renderApp()
+    fireEvent.change(screen.getByLabelText('Týždenný plán (.xlsx)'), {
+      target: { files: [new File(['test'], 'plan.xlsx')] },
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Nahrať plán' }))
+
+    expect(
+      await screen.findByText(
+        'Plán nahratý. Varianty: 56 H2. Intervaly: 2. Spolu kusov: 50.',
+      ),
+    ).toBeTruthy()
+    expect(screen.getByText('Sample warning')).toBeTruthy()
   })
 
   it('shows family positions, changeover capacity and unavailable criticality separately', async () => {
