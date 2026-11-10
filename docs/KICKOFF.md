@@ -58,7 +58,7 @@ I am <NAME>, Linear user <EMAIL>. We have ~16 working hours; prefer the simplest
 4. Finishing a project
    - When all issues of the project meet "Done when": open ONE PR from the project branch to `development` with `gh pr create --base development`.
      Title = Conventional Commit summarising the project; body per commit skill with `Fixes MAG-…` for every issue. Request review from the lead (backend → Jakub, frontend → Hubert, cross-area → both).
-   - Do not merge yourself; the lead squash-merges after CI is green.
+   - Do not merge yourself; the lead merges (merge commit) after CI is green.
 
 Start with steps 1 and 2 now and report back briefly.
 ```

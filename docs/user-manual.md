@@ -1,0 +1,44 @@
+# User manual
+
+For the logistics planner and the jury. **Draft – each FE issue updates the section of its page** (Definition of done, AGENTS.md).
+
+## 1. Start
+
+Open http://localhost:5173 (how to start the app: [system-manual.md](system-manual.md)). The bundled Line 2 weekly plan is loaded automatically. Language switch (SK/EN) is in the header.
+
+## 2. Dashboard
+
+_To be written with MAG-33, MAG-34:_ Min/Max table (columns and formulas), KPI cards, parameter panel (JPH, availability, σ_LT, AMR parameters) and reset.
+
+## 3. Supermarket layout and material flow
+
+_To be written with MAG-35, MAG-36:_ how to read the layout (full / empty / changeover positions, dimensions, area) and the flow view.
+
+## 4. Plan upload
+
+_To be written with MAG-18 / simulation views:_ supported xlsx format, error messages.
+
+## 5. Week simulation, AMR requests, changeover
+
+_Batch 2._ Timeline, stock and time-to-stockout charts, AMR queue and priorities, changeover timeline.
+
+## 6. Scenarios
+
+_Batch 2._ The six mandatory scenarios and what each demonstrates.
+
+## 7. Logistics copilot
+
+_Batch 3._ Example questions, what the "steps" under an answer mean, limits of the local model.
+
+## 8. Glossary
+
+| Term | Meaning |
+|---|---|
+| Štapel (stack) | stack of baskets/trolleys with a fixed number of pieces |
+| SM | supermarket – buffer storage of material |
+| Min / trigger | stock level at which an AMR request is created |
+| Max | stock level after replenishment |
+| SS | safety stock covering lead-time variability (99.5 % availability) |
+| LT | replenishment lead time (AMR transport incl. handling) |
+| JPH | jobs (gearboxes) per hour |
+| Changeover | switch of the line from one gearbox variant to another |

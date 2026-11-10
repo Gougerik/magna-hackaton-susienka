@@ -43,9 +43,16 @@ Primary demo flow:
 ```
 ├── AGENTS.md
 ├── README.md
+├── CHANGELOG.md                    # per milestone release (M1, M2, M3)
 ├── Zadanie 6 - Inteligentný logistický supermarket/   # assignment + input data (read-only)
 ├── docs/
 │   ├── decisions.md                # architecture & technology decisions (source of truth)
+│   ├── architecture.md             # components, data flow, API, data model
+│   ├── product.md                  # problem, users, features, demo flow, scope
+│   ├── plan.md                     # milestones, batches, team, status
+│   ├── user-manual.md              # how to use the app (for jury / logistics planner)
+│   ├── system-manual.md            # install, run, configure, test, troubleshoot
+│   ├── KICKOFF.md                  # prompt + first moves for each member's agent
 │   └── Navrh_riesenia_Tim9.docx    # Slovak summary for mentors/jury
 ├── apps/
 │   ├── backend/                    # FastAPI (uv project, project.json with run-commands)
@@ -133,6 +140,21 @@ Mandatory calculations (each visible in UI and covered by tests):
 Required test scenarios: standard plan at 55 JPH; mix change → stack count impact; changeover between two
 variants; stock below trigger; AMR delay / longer lead time; several critical materials at once.
 
+## Definition of done (every issue)
+1. Acceptance criteria of the Linear issue are met – nothing more (no unrelated files changed).
+2. Code runs: the affected app starts (`pnpm dev`) and the real user flow for the change was clicked/called once.
+3. Tests for the change exist and pass; lint + typecheck pass for the touched project.
+4. The human who owns the issue has read the diff and can explain it (no code nobody can run or explain).
+5. Docs touched where behaviour changed: `docs/architecture.md` (API/data model), `docs/user-manual.md` (UI), `docs/system-manual.md` (commands/config), new assumption → `docs/decisions.md`.
+6. Committed with a detailed conventional message (`.claude/skills/commit/SKILL.md`), pushed, Linear comment written.
+
+## How we work with agents (organizer guidelines)
+- One small, testable issue at a time – never "build the whole app" prompts.
+- Give the agent context: goal (issue), files, technologies, constraints (this file).
+- Ask for a plan before larger changes; implement in small steps; run the app and tests; review the diff.
+- Never commit secrets (`.env`, keys) or unreviewed generated code.
+- The human stays responsible for architecture, review, security and the final version.
+
 ## Working rules for agents
 
 Code:
@@ -166,7 +188,7 @@ Workflow:
 - **Commits, branches and PRs follow [`.claude/skills/commit/SKILL.md`](.claude/skills/commit/SKILL.md) – read it before every commit or PR.** (Claude Code loads it as the `commit` skill; other tools read the file directly.)
 - Summary: Conventional Commits `type(scope): subject` with scopes from the skill table, `Refs: <LINEAR-KEY>` footer, AI-authored commits add a `Co-Authored-By` trailer.
 - **One Linear project = one branch** `feat/<project>` (name in the project description) from `development`; issues = commits with `Refs: MAG-x`; one PR per project to **`development`**.
-- Project PR: CI green + approval of the **lead (master reviewer)** – Lead BE for backend, Lead FE for frontend, both for cross-area projects; **squash merge** (PR title = the commit message, must be Conventional).
-- `development` → `main` only at milestones, **merge commit (never squash)**. Never commit directly to `development` or `main`.
+- Project PR: CI green + approval of the **lead (master reviewer)** – Lead BE for backend, Lead FE for frontend, both for cross-area projects; **merge commit** (squash/rebase disabled – every commit with its time and detailed body stays in history; the jury reads it).
+- `development` → `main` only at milestones, **merge commit**. Never commit directly to `development` or `main`.
 - Before editing code, run GitNexus impact analysis on the symbol; before committing, run `detect_changes`.
 - Agent output in caveman mode (terse) to save tokens; code, commits and docs are written normally.

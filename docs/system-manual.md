@@ -1,0 +1,66 @@
+# System manual
+
+Install, run, configure, test and troubleshoot. **Draft – commands are finalised with MAG-14 after the skeleton exists.**
+
+## 1. Requirements
+
+| Tool | Version | Install (macOS) |
+|---|---|---|
+| Node.js | from `.nvmrc` (24) | `nvm install && nvm use` |
+| pnpm | from `package.json` `packageManager` | `corepack enable` |
+| Python | from `.python-version` (3.12) | installed automatically by `uv` |
+| uv | latest | `brew install uv` |
+| Ollama | latest | `brew install ollama` |
+| LLM model | `qwen3:8b` (~5 GB) | `ollama pull qwen3:8b` |
+
+Windows: `winget install astral-sh.uv Ollama.Ollama`, Node via nvm-windows.
+
+## 2. Install
+
+```bash
+git clone git@github.com:Gougerik/magna-hackaton-susienka.git
+cd magna-hackaton-susienka
+pnpm install --frozen-lockfile
+(cd apps/backend && uv sync --frozen)
+cp .env.example .env
+```
+
+## 3. Configuration (`.env`)
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `LLM_BASE_URL` | `http://localhost:11434/v1` | OpenAI-compatible endpoint (Ollama) |
+| `LLM_MODEL` | `qwen3:8b` | model name |
+| `LLM_API_KEY` | `ollama` | any value for Ollama; real key for a hosted endpoint |
+
+Logistics parameters (JPH, AMR, availability…) are defaults in `LogisticsParams` and can be overridden per request (`ScenarioParams`).
+
+## 4. Run
+
+```bash
+ollama serve            # if not running as a service
+pnpm dev                # frontend http://localhost:5173, API http://localhost:8000/docs
+```
+
+## 5. Test and lint
+
+```bash
+pnpm nx test backend    # pytest + coverage (engine ≥ 80 %)
+pnpm nx test frontend   # vitest
+pnpm nx run-many -t lint typecheck
+pnpm definitions        # regenerate openapi.json + libs/queries after API changes
+```
+
+## 6. Data
+
+- Input xlsx: `Zadanie 6 - Inteligentný logistický supermarket/` (read-only).
+- Normalised CSV: `apps/backend/data/` – regenerate with the importer CLI (MAG-16, MAG-17).
+
+## 7. Troubleshooting
+
+| Symptom | Fix |
+|---|---|
+| `/health` shows `ollama: unreachable` | start `ollama serve`, check `LLM_BASE_URL` |
+| Copilot slow | use smaller model or a free hosted OpenAI-compatible endpoint via `.env` |
+| Frontend types out of date | `pnpm definitions` |
+| `uv sync` fails | `uv python install` then retry |
