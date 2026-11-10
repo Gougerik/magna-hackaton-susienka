@@ -53,7 +53,7 @@ Models: `apps/backend/app/domain/models.py`. Schema: `apps/backend/openapi.json`
 | POST | `/api/simulate` | `simulate` | `SimulationResult` – sampled stock / time-to-stockout series (with Min/Max), events, AMR requests, production + changeover timeline, changeover windows, KPIs – fixed 60 s step simulation (`app/sim/simulation.py`), sampled every 15 min |
 | GET | `/api/scenarios` | `listScenarios` | `Scenario[]` – six mandatory test scenarios from `data/scenarios.json` (params + optional mix shift and low start stock) |
 | POST | `/api/plan/upload` | `uploadPlan` | `PlanUploadResult` – multipart `file` (.xlsx only), imported variants, counts and warnings |
-| POST | `/api/chat` | `chat` | `ChatResponse` – answer + executed tool calls (name, arguments, engine result). Body `{message, history, locale: sk\|en}`; agent loop in `app/ai/` (≤ 4 tool rounds, tools `get_material_policy`, `simulate_scenario`, `what_if`); **503** when the LLM is unreachable or the model is missing, 502 on other LLM errors |
+| POST | `/api/chat` | `chat` | `ChatResponse` – answer + executed tool calls (*stub*) |
 
 GET calculation endpoints take every `ScenarioParams` field as an optional query parameter (defaults = assignment values) plus optional `scenario_id` (scenario params and mix change applied first, explicit query fields override). `POST /api/simulate` takes `{scenario_id?, params}`: scenario params first, then fields the client explicitly sent override them.
 

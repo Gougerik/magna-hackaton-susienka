@@ -1150,26 +1150,6 @@
               }
             }
           },
-          "502": {
-            "description": "LLM answered with an error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorDetail"
-                }
-              }
-            }
-          },
-          "503": {
-            "description": "LLM unreachable or model missing – copilot offline",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorDetail"
-                }
-              }
-            }
-          },
           "422": {
             "description": "Validation Error",
             "content": {
@@ -1408,16 +1388,6 @@
             },
             "type": "array",
             "title": "History"
-          },
-          "locale": {
-            "type": "string",
-            "enum": [
-              "sk",
-              "en"
-            ],
-            "title": "Locale",
-            "description": "UI language the copilot answers in (D7a)",
-            "default": "en"
           }
         },
         "type": "object",
@@ -1446,20 +1416,6 @@
           "tool_calls"
         ],
         "title": "ChatResponse"
-      },
-      "ErrorDetail": {
-        "properties": {
-          "detail": {
-            "type": "string",
-            "title": "Detail"
-          }
-        },
-        "type": "object",
-        "required": [
-          "detail"
-        ],
-        "title": "ErrorDetail",
-        "description": "Body of an HTTP error raised by the API (FastAPI `HTTPException`)."
       },
       "HTTPValidationError": {
         "properties": {
