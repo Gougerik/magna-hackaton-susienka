@@ -1315,6 +1315,30 @@
             "title": "Next Material",
             "description": "Material prepared for next variant"
           },
+          "variant": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Variant",
+            "description": "Running gearbox variant type, e.g. '56 N2'"
+          },
+          "next_variant": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Variant",
+            "description": "Variant prepared by the next changeover"
+          },
           "stacks": {
             "type": "integer",
             "title": "Stacks"

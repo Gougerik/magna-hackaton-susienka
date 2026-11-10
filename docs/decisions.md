@@ -245,6 +245,7 @@ Each decision lists: decision · alternatives considered · why · how it was ve
 10. Shift timing: day shift 06:00–18:00, night shift 18:00–06:00 (next calendar day); the 0.5 h break sits in the middle of each shift. Configurable (`day_shift_start_s`, `shift_s`, `break_s`).
 11. Line changeover (20 min) whenever variant type or drive differs from the previous slot, also across days; packaging change alone (Steel rack ↔ Carton NEW) is no changeover. Production that does not fit the day's shifts spills into the next shift window.
 12. Converter has no drive column, so material demand is matched by variant type only (FWD and AWD of the same type consume the same materials).
+13. Line side: one slot per material family holding `line_slot_stacks` (default 1) stacks of the running variant's material; families unused by the variant stay empty. The shared changeover zone holds stacks for the largest number of families that change between two consecutive variants of the plan (standard plan: 8, at 56 N2 ↔ 46 N2). With G1 and G2/Rev the line has 13 family slots.
 
 ## Decision log
 

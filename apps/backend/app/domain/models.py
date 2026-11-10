@@ -157,6 +157,12 @@ class LineSideSlot(BaseModel):
     next_material: str | None = Field(
         default=None, description="Material prepared for next variant"
     )
+    variant: str | None = Field(
+        default=None, description="Running gearbox variant type, e.g. '56 N2'"
+    )
+    next_variant: str | None = Field(
+        default=None, description="Variant prepared by the next changeover"
+    )
     stacks: int
     distance_m: float
 
