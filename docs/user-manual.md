@@ -12,7 +12,7 @@ _To be written with MAG-33, MAG-34:_ Min/Max table (columns and formulas), KPI c
 
 ## 3. Supermarket layout and material flow
 
-The layout shows full, empty and changeover positions, the footprint dimensions and total area. Hover over a material position to see its stock details.
+Open **Layout** in the navigation. It uses the recalculation parameters set on the dashboard. The layout shows full, empty and changeover positions, the footprint dimensions and total area. Hover over a material position to see its stock details.
 
 The material flow diagram shows the AMR route from the existing supermarket to the Line 2 supermarket. The dashed arrow shows the return trip with empty stacks. Each family arrow shows the short-hop distance and the planned average rate for the material currently assigned to its slot, calculated as pieces per hour divided by pieces per stack. The shared changeover zone shows its stack capacity.
 

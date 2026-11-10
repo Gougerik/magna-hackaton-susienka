@@ -5,7 +5,55 @@
   "header": {
     "languageLabel": "Jazyk",
     "languageSk": "Slovenčina",
-    "languageEn": "Angličtina"
+    "languageEn": "Angličtina",
+    "navLabel": "Hlavná navigácia"
+  },
+  "nav": {
+    "dashboard": "Prehľad",
+    "layout": "Layout",
+    "simulation": "Simulácia",
+    "changeover": "Prestavba",
+    "amr": "AMR",
+    "copilot": "Copilot"
+  },
+  "pages": {
+    "dashboard": {
+      "title": "Prehľad",
+      "description": "Spotreba, Min/Max, bezpečnostná zásoba a počet štapľov pre každý materiál."
+    },
+    "layout": {
+      "title": "Layout supermarketu",
+      "description": "Vygenerovaný layout supermarketu pri linke 2 a materiálový tok na linku."
+    },
+    "simulation": {
+      "title": "Týždenná simulácia",
+      "description": "Stav zásob a čas do vyčerpania počas týždňa."
+    },
+    "changeover": {
+      "title": "Prestavba",
+      "description": "Odvoz pôvodného materiálu, pristavenie nového a rezerva medzi variantmi."
+    },
+    "amr": {
+      "title": "AMR požiadavky",
+      "description": "Transportné požiadavky zoradené podľa času do vyčerpania zásoby."
+    },
+    "copilot": {
+      "title": "Logistický copilot",
+      "description": "Pýtajte sa „čo ak“ otázky, odpovede počíta výpočtový engine."
+    },
+    "placeholder": "Pripravujeme."
+  },
+  "notFound": {
+    "title": "Stránka sa nenašla",
+    "backHome": "Späť na prehľad"
+  },
+  "errors": {
+    "boundaryTitle": "Niečo sa pokazilo",
+    "boundaryDescription": "Stránku sa nepodarilo zobraziť. Obnovte ju alebo sa vráťte na prehľad.",
+    "reload": "Obnoviť",
+    "apiTitle": "Požiadavka na server zlyhala",
+    "apiStatus": "Server odpovedal stavom {status}.",
+    "apiNetwork": "Server nie je dostupný. Beží backend?"
   },
   "materials": {
     "title": "Zásoby materiálu",

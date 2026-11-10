@@ -16,7 +16,7 @@ exports[`SupermarketLayoutSvg > matches the small scaled layout snapshot 1`] = `
         <span
           aria-hidden="true"
           class="h-3 w-3 rounded-sm"
-          style="background-color: hsl(var(--primary, 221 83% 53%));"
+          style="background-color: var(--primary);"
         />
         <span>
           Full stack
@@ -29,7 +29,7 @@ exports[`SupermarketLayoutSvg > matches the small scaled layout snapshot 1`] = `
         <span
           aria-hidden="true"
           class="h-3 w-3 rounded-sm"
-          style="background-color: hsl(var(--muted-foreground, 100 8% 45%));"
+          style="background-color: var(--muted-foreground);"
         />
         <span>
           Empty stack
@@ -42,7 +42,7 @@ exports[`SupermarketLayoutSvg > matches the small scaled layout snapshot 1`] = `
         <span
           aria-hidden="true"
           class="h-3 w-3 rounded-sm"
-          style="background-color: hsl(var(--accent, 38 92% 50%));"
+          style="background-color: var(--chart-1);"
         />
         <span>
           Changeover zone
@@ -51,20 +51,20 @@ exports[`SupermarketLayoutSvg > matches the small scaled layout snapshot 1`] = `
     </div>
     <svg
       aria-label="Generated Line 2 supermarket layout"
-      class="h-auto w-full rounded border border-slate-200 bg-slate-50"
+      class="h-auto w-full rounded border bg-muted"
       role="img"
       viewBox="-1 0 2.26 1.29"
     >
       <rect
-        fill="white"
+        fill="var(--background)"
         height="1.29"
-        stroke="hsl(var(--border, 214 32% 91%))"
+        stroke="var(--border)"
         width="1.26"
         x="0"
         y="0"
       />
       <text
-        fill="hsl(var(--foreground, 222 47% 11%))"
+        fill="var(--foreground)"
         font-size="0.16"
         x="-0.95"
         y="0.215"
@@ -72,10 +72,10 @@ exports[`SupermarketLayoutSvg > matches the small scaled layout snapshot 1`] = `
         IS2
       </text>
       <rect
-        fill="hsl(var(--primary, 221 83% 53%))"
+        fill="var(--primary)"
         height="0.43"
         rx="0.03"
-        stroke="white"
+        stroke="var(--background)"
         stroke-width="0.02"
         width="0.63"
         x="0"
@@ -86,10 +86,10 @@ exports[`SupermarketLayoutSvg > matches the small scaled layout snapshot 1`] = `
         </title>
       </rect>
       <rect
-        fill="hsl(var(--muted-foreground, 100 8% 45%))"
+        fill="var(--muted-foreground)"
         height="0.43"
         rx="0.03"
-        stroke="white"
+        stroke="var(--background)"
         stroke-width="0.02"
         width="0.63"
         x="0.63"
@@ -100,10 +100,10 @@ exports[`SupermarketLayoutSvg > matches the small scaled layout snapshot 1`] = `
         </title>
       </rect>
       <rect
-        fill="hsl(var(--accent, 38 92% 50%))"
+        fill="var(--chart-1)"
         height="0.43"
         rx="0.03"
-        stroke="white"
+        stroke="var(--background)"
         stroke-width="0.02"
         width="0.63"
         x="0"
@@ -116,7 +116,7 @@ exports[`SupermarketLayoutSvg > matches the small scaled layout snapshot 1`] = `
     </svg>
     <div
       aria-live="polite"
-      class="min-h-6 text-sm text-slate-700"
+      class="min-h-6 text-sm text-muted-foreground"
     >
       Hover a material position for stock details.
     </div>

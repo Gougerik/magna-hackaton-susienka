@@ -5,6 +5,14 @@ import {
   type MaterialPolicy,
   useListMaterials,
 } from '@magna/queries'
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@magna/ui/components/table'
 import { useTranslations } from 'use-intl'
 
 import { formatDecimal, formatInteger } from '@/lib/formatters'
@@ -160,7 +168,7 @@ export const MaterialsPage = ({ params }: { params?: ListMaterialsParams }) => {
           <h2 className="text-xl font-semibold" id="materials-heading">
             {t('title')}
           </h2>
-          <p className="text-sm text-slate-600">{t('description')}</p>
+          <p className="text-sm text-muted-foreground">{t('description')}</p>
         </div>
         <label
           className="flex flex-col gap-1 text-sm font-medium"
@@ -168,7 +176,7 @@ export const MaterialsPage = ({ params }: { params?: ListMaterialsParams }) => {
         >
           {t('filterLabel')}
           <select
-            className="rounded border border-slate-300 bg-white px-2 py-1"
+            className="rounded border border-input bg-background px-2 py-1"
             id="family-filter"
             onChange={(event) => setFamily(event.target.value)}
             value={family}
@@ -182,14 +190,13 @@ export const MaterialsPage = ({ params }: { params?: ListMaterialsParams }) => {
           </select>
         </label>
       </div>
-      <div className="overflow-x-auto rounded border border-slate-200">
-        <table className="min-w-full border-collapse text-left text-sm">
-          <thead className="bg-slate-50 text-slate-700">
-            <tr>
+      <div className="rounded border">
+        <Table>
+          <TableHeader>
+            <TableRow>
               {columns.map((column) => (
-                <th
+                <TableHead
                   aria-sort={sortKey === column.id ? sortDirection : 'none'}
-                  className="border-b border-slate-200 p-3 font-semibold"
                   key={column.id}
                   scope="col"
                 >
@@ -201,22 +208,22 @@ export const MaterialsPage = ({ params }: { params?: ListMaterialsParams }) => {
                   >
                     {column.label}
                   </button>
-                </th>
+                </TableHead>
               ))}
-            </tr>
-          </thead>
-          <tbody>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
             {visibleMaterials.map((material) => (
-              <tr className="odd:bg-white even:bg-slate-50" key={material.id}>
+              <TableRow key={material.id}>
                 {columns.map((column) => (
-                  <td className="border-b border-slate-100 p-3" key={column.id}>
+                  <TableCell key={column.id}>
                     {column.format(material[column.id])}
-                  </td>
+                  </TableCell>
                 ))}
-              </tr>
+              </TableRow>
             ))}
-          </tbody>
-        </table>
+          </TableBody>
+        </Table>
       </div>
     </section>
   )

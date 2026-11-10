@@ -24,6 +24,7 @@
     "src/**/*.test.ts",
     "src/**/*.spec.tsx",
     "src/**/*.test.tsx",
+    "src/test-setup.ts",
     "src/**/*.spec.js",
     "src/**/*.test.js",
     "src/**/*.spec.jsx",
@@ -46,6 +47,9 @@
   "references": [
     {
       "path": "../../libs/queries/tsconfig.lib.json"
+    },
+    {
+      "path": "../../libs/ui/tsconfig.lib.json"
     }
   ]
 }

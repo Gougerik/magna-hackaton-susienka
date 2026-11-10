@@ -21,9 +21,9 @@ type SupermarketLayoutSvgProps = {
 }
 
 const kindColor: Record<SupermarketPositionKind, string> = {
-  full: 'hsl(var(--primary, 221 83% 53%))',
-  empty: 'hsl(var(--muted-foreground, 100 8% 45%))',
-  changeover: 'hsl(var(--accent, 38 92% 50%))',
+  full: 'var(--primary)',
+  empty: 'var(--muted-foreground)',
+  changeover: 'var(--chart-1)',
 }
 
 const kindKeys: SupermarketPositionKind[] = ['full', 'empty', 'changeover']
@@ -76,21 +76,21 @@ export const SupermarketLayoutSvg = ({
       </div>
       <svg
         aria-label={t('svgLabel')}
-        className="h-auto w-full rounded border border-slate-200 bg-slate-50"
+        className="h-auto w-full rounded border bg-muted"
         role="img"
         viewBox={`-1 0 ${summary.width_m + 1} ${summary.depth_m}`}
       >
         <rect
-          fill="white"
+          fill="var(--background)"
           height={summary.depth_m}
-          stroke="hsl(var(--border, 214 32% 91%))"
+          stroke="var(--border)"
           width={summary.width_m}
           x="0"
           y="0"
         />
         {familyLabels.map((label) => (
           <text
-            fill="hsl(var(--foreground, 222 47% 11%))"
+            fill="var(--foreground)"
             fontSize="0.16"
             key={`${label.family}-${label.y}`}
             x="-0.95"
@@ -107,7 +107,7 @@ export const SupermarketLayoutSvg = ({
             onMouseEnter={() => setHovered(position)}
             onMouseLeave={() => setHovered(null)}
             rx="0.03"
-            stroke="white"
+            stroke="var(--background)"
             strokeWidth="0.02"
             width={position.width}
             x={position.x}
@@ -117,7 +117,7 @@ export const SupermarketLayoutSvg = ({
           </rect>
         ))}
       </svg>
-      <div aria-live="polite" className="min-h-6 text-sm text-slate-700">
+      <div aria-live="polite" className="min-h-6 text-sm text-muted-foreground">
         {hoveredMaterial
           ? t('hoverDetail', {
               material: hoveredMaterial.id,

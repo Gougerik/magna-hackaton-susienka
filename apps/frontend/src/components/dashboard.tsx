@@ -1,28 +1,18 @@
-import { useEffect, useState } from 'react'
-
 import {
   type ListMaterialsParams,
   useGetSupermarket,
   useListLineSideSlots,
   useListMaterials,
 } from '@magna/queries'
+import { Button } from '@magna/ui/components/button'
+import { Card, CardContent } from '@magna/ui/components/card'
+import { Input } from '@magna/ui/components/input'
 import { useTranslations } from 'use-intl'
 
-import { MaterialFlow } from './material-flow'
-import { SupermarketLayout } from './supermarket-layout'
-
+import { dashboardDefaults, useDashboardParams } from '@/lib/dashboard-params'
 import { formatDecimal, formatInteger } from '@/lib/formatters'
 import { useCopilotLocale } from '@/lib/locale'
 import { MaterialsPage } from '@/pages/materials-page'
-
-const defaults = {
-  amr_distance_m: 200,
-  amr_load_s: 30,
-  amr_speed_mps: 1.11,
-  availability: 0.995,
-  jph: 55,
-  sigma_lt_ratio: 0.25,
-} satisfies ListMaterialsParams
 
 const Kpis = ({ params }: { params: ListMaterialsParams }) => {
   const { data: materials = [] } = useListMaterials(params)
@@ -68,23 +58,21 @@ const Kpis = ({ params }: { params: ListMaterialsParams }) => {
       className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5"
     >
       {values.map(([label, value]) => (
-        <div
-          className="rounded border border-slate-200 bg-white p-3"
-          key={label}
-        >
-          <p className="text-sm text-slate-600">{label}</p>
-          <p className="text-lg font-semibold">{value}</p>
-        </div>
+        <Card key={label} size="sm">
+          <CardContent>
+            <p className="text-sm text-muted-foreground">{label}</p>
+            <p className="text-lg font-semibold">{value}</p>
+          </CardContent>
+        </Card>
       ))}
     </section>
   )
 }
 
 export const Dashboard = () => {
-  const [values, setValues] = useState(defaults)
-  const [params, setParams] = useState(defaults)
+  const { params, setValues, values } = useDashboardParams()
   const t = useTranslations('dashboard')
-  const fields: Array<[keyof typeof defaults, string, number]> = [
+  const fields: Array<[keyof typeof dashboardDefaults, string, number]> = [
     ['jph', t('jph'), 1],
     ['availability', t('availability'), 0.001],
     ['sigma_lt_ratio', t('sigma'), 0.01],
@@ -92,12 +80,6 @@ export const Dashboard = () => {
     ['amr_load_s', t('handling'), 1],
     ['amr_distance_m', t('distance'), 1],
   ]
-
-  useEffect(() => {
-    const timeout = window.setTimeout(() => setParams(values), 300)
-
-    return () => window.clearTimeout(timeout)
-  }, [values])
 
   return (
     <div className="space-y-6">
@@ -109,13 +91,13 @@ export const Dashboard = () => {
           <h2 className="text-xl font-semibold" id="parameters-heading">
             {t('title')}
           </h2>
-          <button
-            className="rounded border border-slate-300 px-3 py-1 text-sm"
-            onClick={() => setValues(defaults)}
+          <Button
+            onClick={() => setValues(dashboardDefaults)}
             type="button"
+            variant="outline"
           >
             {t('reset')}
-          </button>
+          </Button>
         </div>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {fields.map(([key, label, step]) => (
@@ -124,8 +106,7 @@ export const Dashboard = () => {
               key={key}
             >
               {label}
-              <input
-                className="rounded border border-slate-300 px-2 py-1"
+              <Input
                 min="0"
                 onChange={(event) =>
                   setValues((current) => ({
@@ -143,8 +124,6 @@ export const Dashboard = () => {
       </section>
       <Kpis params={params} />
       <MaterialsPage params={params} />
-      <SupermarketLayout params={params} />
-      <MaterialFlow params={params} />
     </div>
   )
 }

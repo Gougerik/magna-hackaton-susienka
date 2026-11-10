@@ -1,7 +1,9 @@
 import { QueryClientProvider } from '@tanstack/react-query'
 import { fireEvent, render, screen, within } from '@testing-library/react'
+import { createMemoryRouter } from 'react-router'
 
 import App from '@/app/app'
+import { routes } from '@/app/routes'
 import { LOCALE_STORAGE_KEY } from '@/lib/locale'
 import { createQueryClient } from '@/lib/query-client'
 
@@ -58,6 +60,13 @@ const slots = [
   { id: 'changeover', kind: 'changeover', stacks: 2, distance_m: 20 },
 ]
 
+const renderApp = () =>
+  render(
+    <QueryClientProvider client={createQueryClient()}>
+      <App router={createMemoryRouter(routes)} />
+    </QueryClientProvider>,
+  )
+
 describe('App', () => {
   beforeEach(() => {
     window.localStorage.clear()
@@ -81,11 +90,7 @@ describe('App', () => {
   })
 
   it('renders the calculation table from the generated client', async () => {
-    render(
-      <QueryClientProvider client={createQueryClient()}>
-        <App />
-      </QueryClientProvider>,
-    )
+    renderApp()
 
     expect(
       screen.getByRole('heading', {
@@ -103,11 +108,7 @@ describe('App', () => {
   })
 
   it('filters materials by family', async () => {
-    render(
-      <QueryClientProvider client={createQueryClient()}>
-        <App />
-      </QueryClientProvider>,
-    )
+    renderApp()
 
     await screen.findByRole('cell', { name: 'IS2 (2_56)' })
     fireEvent.change(screen.getByLabelText('Materiálová rodina'), {
@@ -119,11 +120,7 @@ describe('App', () => {
   })
 
   it('switches the locale and remembers the selection', () => {
-    render(
-      <QueryClientProvider client={createQueryClient()}>
-        <App />
-      </QueryClientProvider>,
-    )
+    renderApp()
 
     fireEvent.change(screen.getByLabelText('Jazyk'), {
       target: { value: 'en' },
@@ -136,19 +133,19 @@ describe('App', () => {
   })
 
   it('shows the active slot material, stack rate, changeover capacity and empty return', async () => {
-    render(
-      <QueryClientProvider client={createQueryClient()}>
-        <App />
-      </QueryClientProvider>,
-    )
+    renderApp()
+    fireEvent.change(screen.getByLabelText('Vzdialenosť AMR (m)'), {
+      target: { value: '250' },
+    })
+    fireEvent.click(screen.getByRole('link', { name: 'Layout' }))
 
+    await screen.findByText('AMR · 250 m')
     const flow = within(
       await screen.findByRole('img', { name: 'Tok materiálu na linku 2' }),
     )
 
     expect(flow.getByText('IS2 (2_56)')).toBeTruthy()
     expect(flow.queryByText('IS2 (2_34)')).toBeNull()
-    expect(flow.getByText('AMR · 200 m')).toBeTruthy()
     expect(flow.getByText('20 m · 2,29 štapľov/h')).toBeTruthy()
     expect(flow.getByText('Kapacita: 2 štapľov')).toBeTruthy()
     expect(flow.getByText('Návrat prázdnych štapľov')).toBeTruthy()

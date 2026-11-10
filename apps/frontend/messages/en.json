@@ -5,7 +5,55 @@
   "header": {
     "languageLabel": "Language",
     "languageSk": "Slovak",
-    "languageEn": "English"
+    "languageEn": "English",
+    "navLabel": "Main navigation"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "layout": "Layout",
+    "simulation": "Simulation",
+    "changeover": "Changeover",
+    "amr": "AMR",
+    "copilot": "Copilot"
+  },
+  "pages": {
+    "dashboard": {
+      "title": "Dashboard",
+      "description": "Consumption, Min/Max, safety stock and stack counts per material."
+    },
+    "layout": {
+      "title": "Supermarket layout",
+      "description": "Generated layout of the Line 2 supermarket and material flow to the line."
+    },
+    "simulation": {
+      "title": "Week simulation",
+      "description": "Stock levels and time to stock-out over the week."
+    },
+    "changeover": {
+      "title": "Changeover",
+      "description": "Removal of old material, delivery of new material and reserve between variants."
+    },
+    "amr": {
+      "title": "AMR requests",
+      "description": "Transport requests prioritised by time to stock-out."
+    },
+    "copilot": {
+      "title": "Logistics copilot",
+      "description": "Ask what-if questions answered by the calculation engine."
+    },
+    "placeholder": "Coming soon."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "backHome": "Back to dashboard"
+  },
+  "errors": {
+    "boundaryTitle": "Something went wrong",
+    "boundaryDescription": "The page could not be displayed. Reload it or go back to the dashboard.",
+    "reload": "Reload",
+    "apiTitle": "Request to the server failed",
+    "apiStatus": "Server responded with status {status}.",
+    "apiNetwork": "The server is not reachable. Is the backend running?"
   },
   "materials": {
     "title": "Material stock policy",

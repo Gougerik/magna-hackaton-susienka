@@ -33,11 +33,11 @@ export const MaterialFlow = ({ params }: { params: FlowParams }) => {
       <h2 className="text-xl font-semibold" id={`${id}-heading`}>
         {t('title')}
       </h2>
-      <p className="text-muted-foreground text-sm">{t('description')}</p>
+      <p className="text-sm text-muted-foreground">{t('description')}</p>
       <div className="overflow-x-auto rounded border">
         <svg
           aria-label={t('title')}
-          className="text-foreground h-auto w-full min-w-[720px]"
+          className="h-auto w-full min-w-[720px] text-foreground"
           role="img"
           viewBox={`0 0 760 ${height}`}
         >
