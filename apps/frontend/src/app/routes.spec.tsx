@@ -74,18 +74,22 @@ describe('routes', () => {
     expect(screen.getByRole('heading', { level: 2, name: title })).toBeTruthy()
   })
 
-  // /copilot stays a placeholder here until feat/ai-copilot lands in development.
-  it.each(['/simulation', '/changeover', '/amr'])(
-    'renders the real page at %s, not the placeholder',
-    async (path) => {
-      renderAt(path)
+  // Every former placeholder route now renders its feature page.
+  it.each([
+    [
+      '/simulation',
+      () => screen.findByRole('region', { name: 'KPI simulácie' }),
+    ],
+    ['/changeover', () => screen.findByText('CO-01: 56 N2 → 56 C2')],
+    ['/amr', () => screen.findByText('Riziko zastavenia linky')],
+    ['/copilot', () => screen.findByText('Opýtajte sa logistického copilota')],
+  ])('renders the feature page at %s', async (path, content) => {
+    renderAt(path)
 
-      // Loading ends with the result rendered, not with an error or placeholder.
-      await waitFor(() => expect(screen.queryByRole('status')).toBeNull())
-      expect(screen.queryByRole('alert')).toBeNull()
-      expect(screen.queryByText('Pripravujeme.')).toBeNull()
-    },
-  )
+    expect(await content()).toBeTruthy()
+    await waitFor(() => expect(screen.queryByRole('status')).toBeNull())
+    expect(screen.queryByRole('alert')).toBeNull()
+  })
 
   it('shows navigation to every page and marks the active one', () => {
     renderAt('/amr')
