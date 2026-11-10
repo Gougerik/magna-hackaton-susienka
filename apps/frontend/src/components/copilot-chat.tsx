@@ -10,6 +10,7 @@ import { Loader2Icon, SendIcon } from 'lucide-react'
 import { useTranslations } from 'use-intl'
 
 import { ToolCallList } from '@/components/tool-call-list'
+import { useCopilotLocale } from '@/lib/locale'
 
 type Message = ChatMessage & { toolCalls?: ToolCallRecord[] }
 
@@ -17,6 +18,7 @@ const SUGGESTIONS = ['g4Critical', 'jph60', 'amrDelay'] as const
 
 export const CopilotChat = () => {
   const t = useTranslations('copilot')
+  const { locale } = useCopilotLocale()
   const [messages, setMessages] = useState<Message[]>([])
   const [draft, setDraft] = useState('')
   const endRef = useRef<HTMLDivElement>(null)
@@ -36,7 +38,7 @@ export const CopilotChat = () => {
     setMessages((current) => [...current, { role: 'user', content: message }])
     setDraft('')
     chat.mutate(
-      { data: { message, history } },
+      { data: { message, history, locale } },
       {
         onSuccess: (response) =>
           setMessages((current) => [
