@@ -74,6 +74,12 @@ Regenerate the Line 2 plan from `apps/backend`:
 uv run python -m app.importers.plan "../../Zadanie 6 - Inteligentný logistický supermarket/7DCT_HDT - production plan weekly example.xlsx" data/plan_line2.csv
 ```
 
+Regenerate the converter and stack capacities from `apps/backend`:
+
+```bash
+uv run python -m app.importers.supermarket "../../Zadanie 6 - Inteligentný logistický supermarket/SM_layout_existujuci.xlsx" data/variant_materials.csv data/materials.csv
+```
+
 ## 7. Troubleshooting
 
 | Symptom | Fix |

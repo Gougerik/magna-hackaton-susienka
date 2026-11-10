@@ -63,6 +63,8 @@ GET calculation endpoints take every `ScenarioParams` field as an optional query
 
 Units inside the backend: seconds, pieces, metres.
 
+The converter export `variant_materials.csv` has one row per variant type and mapped family (`variant, family, material, qty`). Drive is only available in the plan. The storage export `materials.csv` provides the corresponding stack capacity and current count (`material, family, pcs_per_stack, current_stacks`).
+
 ## Cross-cutting
 
 - Configuration: `.env` via pydantic-settings (`LLM_BASE_URL`, `LLM_MODEL`, `LLM_API_KEY`).

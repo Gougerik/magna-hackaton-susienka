@@ -222,7 +222,7 @@ Each decision lists: decision · alternatives considered · why · how it was ve
 ## Assumptions to confirm with Magna mentors
 
 1. Each gearbox consumes **1 piece** of each mapped material family.
-2. `G1` and `G2/Rev` are in storage but missing from the converter – excluded or used by all variants?
+2. Pending mentor confirmation, exclude `G1` and `G2/Rev` from the material catalog because the converter gives no variant mapping for either family. Log the exclusions. Other stored materials with a known capacity can have zero current stacks.
 3. Pending mentor confirmation, keep `Carton NEW` as packaging on mapped production rows. Skip and log rows such as `Inv. D3.6` without a variant type because the converter cannot resolve their material demand.
 4. Stacking height / stacks per floor position in the supermarket (for area calculation).
 5. Tier-2 distance (Line-2 SM → point of use) and whether that hop is AMR or manual.
