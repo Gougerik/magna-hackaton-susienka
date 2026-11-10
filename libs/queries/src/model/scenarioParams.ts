@@ -56,6 +56,11 @@ export interface ScenarioParams {
      */
   tier2_distance_m?: number;
   /**
+     * Vehicles for tier-2 moves Line-2 SM ↔ line (changeovers)
+     * @minimum 1
+     */
+  tier2_fleet?: number;
+  /**
      * Planned AMR utilisation
      * @maximum 1
      * @exclusiveMinimum 0
