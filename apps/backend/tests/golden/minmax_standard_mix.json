@@ -1,0 +1,73 @@
+{
+  "scenario": "standard_line2_mix_55_jph",
+  "units": {
+    "lead_time": "seconds",
+    "demand": "pieces_per_hour",
+    "stock": "pieces",
+    "request_time": "seconds"
+  },
+  "assumptions": {
+    "line_rate_jph": 55,
+    "lead_time_seconds": 420,
+    "lead_time_stddev_ratio": 0.25,
+    "service_level_z": 2.576,
+    "amr_batch_stacks": 2,
+    "empty_stack_reserve": 2
+  },
+  "materials": [
+    {
+      "role": "high_runner",
+      "material": "IS2 (2_56)",
+      "family": "IS2",
+      "weekly_plan_quantity": 2670,
+      "mix_share": 0.8090909091,
+      "demand_per_hour": 44.5,
+      "pieces_per_stack": 64,
+      "lead_time_consumption": 5.1916666667,
+      "safety_stock": 3.3434333333,
+      "raw_min": 8.5351,
+      "min": 64,
+      "amr_batch_quantity": 128,
+      "max": 192,
+      "full_stacks": 3,
+      "empty_stacks": 2,
+      "request_time_seconds": 10355.0561798
+    },
+    {
+      "role": "low_runner",
+      "material": "OS1 (M2)",
+      "family": "OS1",
+      "weekly_plan_quantity": 270,
+      "mix_share": 0.0818181818,
+      "demand_per_hour": 4.5,
+      "pieces_per_stack": 96,
+      "lead_time_consumption": 0.525,
+      "safety_stock": 0.3381,
+      "raw_min": 0.8631,
+      "min": 96,
+      "amr_batch_quantity": 192,
+      "max": 288,
+      "full_stacks": 3,
+      "empty_stacks": 2,
+      "request_time_seconds": 153600
+    },
+    {
+      "role": "changeover",
+      "material": "OS1 (H2)",
+      "family": "OS1",
+      "weekly_plan_quantity": 350,
+      "mix_share": 0.1060606061,
+      "demand_per_hour": 5.8333333333,
+      "pieces_per_stack": 96,
+      "lead_time_consumption": 0.6805555556,
+      "safety_stock": 0.4382777778,
+      "raw_min": 1.1188333333,
+      "min": 96,
+      "amr_batch_quantity": 192,
+      "max": 288,
+      "full_stacks": 3,
+      "empty_stacks": 2,
+      "request_time_seconds": 118491.4285714
+    }
+  ]
+}
