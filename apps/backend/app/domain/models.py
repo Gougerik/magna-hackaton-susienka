@@ -334,6 +334,9 @@ class ChatMessage(BaseModel):
 class ChatRequest(BaseModel):
     message: str = Field(min_length=1)
     history: list[ChatMessage] = Field(default_factory=list)
+    locale: Literal["sk", "en"] = Field(
+        default="en", description="UI language the copilot answers in (D7a)"
+    )
 
 
 class ToolCallRecord(BaseModel):
@@ -347,3 +350,9 @@ class ToolCallRecord(BaseModel):
 class ChatResponse(BaseModel):
     answer: str
     tool_calls: list[ToolCallRecord]
+
+
+class ErrorDetail(BaseModel):
+    """Body of an HTTP error raised by the API (FastAPI `HTTPException`)."""
+
+    detail: str

@@ -5,9 +5,12 @@
  * OpenAPI spec version: 0.1.0
  */
 import type { ChatMessage } from './chatMessage';
+import type { ChatRequestLocale } from './chatRequestLocale';
 
 export interface ChatRequest {
   /** @minLength 1 */
   message: string;
   history?: ChatMessage[];
+  /** UI language the copilot answers in (D7a) */
+  locale?: ChatRequestLocale;
 }

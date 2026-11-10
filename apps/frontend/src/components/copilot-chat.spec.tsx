@@ -58,6 +58,7 @@ describe('CopilotChat', () => {
     expect(sentBody(0)).toEqual({
       message: 'Why is G4 critical?',
       history: [],
+      locale: 'en',
     })
 
     const toggle = screen.getByRole('button', { name: '1 engine call' })
@@ -92,6 +93,7 @@ describe('CopilotChat', () => {
         { role: 'user', content: 'What if 60 JPH?' },
         { role: 'assistant', content: answer.answer },
       ],
+      locale: 'en',
     })
   })
 
