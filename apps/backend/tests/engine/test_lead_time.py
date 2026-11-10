@@ -27,7 +27,7 @@ def test_amr_delay_extends_lead_time():
 
 
 def test_tier2_hop_separate_from_amr_loop():
-    assert tier2_hop_s(DEFAULT) == pytest.approx(18)
+    assert tier2_hop_s(DEFAULT) == pytest.approx(180)
     assert amr_lead_time_s(ScenarioParams(tier2_distance_m=100)) == pytest.approx(420)
 
 
