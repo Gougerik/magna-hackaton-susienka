@@ -204,7 +204,7 @@ export default defineConfig([
         },
       ],
 
-      'import/extensions': ['error', 'never'],
+      'import/extensions': ['error', 'never', { json: 'always' }],
 
       'import/newline-after-import': [
         'error',

@@ -1,12 +1,55 @@
-import { MaterialsPage } from '@/pages/materials-page'
+import { useMemo, useState } from 'react'
 
-const APP_TITLE = 'Intelligent logistic supermarket'
+import { Toaster } from '@magna/ui/components/sonner'
+import { TooltipProvider } from '@magna/ui/components/tooltip'
+import { createBrowserRouter, RouterProvider } from 'react-router'
+import { IntlProvider } from 'use-intl'
 
-export const App = () => (
-  <main className="mx-auto flex min-h-screen max-w-2xl flex-col gap-6 p-8">
-    <h1 className="text-2xl font-semibold">{APP_TITLE}</h1>
-    <MaterialsPage />
-  </main>
-)
+import enMessages from '../../messages/en.json'
+import skMessages from '../../messages/sk.json'
+
+import { routes } from '@/app/routes'
+import { getStoredLocale, type Locale, storeLocale } from '@/lib/locale'
+import { LocaleSwitchContext } from '@/lib/locale-context'
+
+const messages = {
+  en: enMessages,
+  sk: skMessages,
+}
+
+type AppProps = {
+  router?: ReturnType<typeof createBrowserRouter>
+}
+
+export const App = ({ router }: AppProps) => {
+  const [locale, setLocale] = useState<Locale>(getStoredLocale)
+  const [browserRouter] = useState(() => router ?? createBrowserRouter(routes))
+
+  const localeSwitch = useMemo(
+    () => ({
+      locale,
+      setLocale: (nextLocale: Locale) => {
+        setLocale(nextLocale)
+        storeLocale(nextLocale)
+      },
+    }),
+    [locale],
+  )
+
+  return (
+    <IntlProvider
+      locale={locale}
+      messages={messages[locale]}
+      timeZone="Europe/Bratislava"
+    >
+      <LocaleSwitchContext value={localeSwitch}>
+        <TooltipProvider>
+          <RouterProvider router={browserRouter} />
+          <Toaster closeButton position="bottom-right" />
+        </TooltipProvider>
+      </LocaleSwitchContext>
+    </IntlProvider>
+  )
+}
 
 export default App

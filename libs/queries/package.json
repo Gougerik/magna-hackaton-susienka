@@ -11,6 +11,7 @@
       "import": "./src/index.ts",
       "default": "./src/index.ts"
     },
+    "./custom-instance": "./custom-instance.ts",
     "./package.json": "./package.json"
   },
   "nx": {
