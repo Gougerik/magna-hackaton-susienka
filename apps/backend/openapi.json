@@ -1131,7 +1131,44 @@
               "in_transit",
               "delivered"
             ],
-            "title": "Status"
+            "title": "Status",
+            "description": "Status at the end of the horizon"
+          },
+          "dispatched_s": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dispatched S",
+            "description": "AMR picked the request up"
+          },
+          "delivered_s": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Delivered S",
+            "description": "Material arrived at the destination"
+          },
+          "changeover_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Changeover Id",
+            "description": "Changeover window this request prepares or clears"
           }
         },
         "type": "object",
@@ -1164,6 +1201,64 @@
           "file"
         ],
         "title": "Body_uploadPlan"
+      },
+      "ChangeoverWindow": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "from_variant": {
+            "type": "string",
+            "title": "From Variant"
+          },
+          "to_variant": {
+            "type": "string",
+            "title": "To Variant"
+          },
+          "prep_start_s": {
+            "type": "number",
+            "title": "Prep Start S",
+            "description": "New material must be requested by now (start − lead time − reserve)"
+          },
+          "start_s": {
+            "type": "number",
+            "title": "Start S"
+          },
+          "end_s": {
+            "type": "number",
+            "title": "End S"
+          },
+          "changed_families": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Changed Families",
+            "description": "Families whose material changes; staged in the changeover zone"
+          },
+          "request_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Request Ids",
+            "description": "AMR requests delivering new / removing old material"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "from_variant",
+          "to_variant",
+          "prep_start_s",
+          "start_s",
+          "end_s",
+          "changed_families",
+          "request_ids"
+        ],
+        "title": "ChangeoverWindow",
+        "description": "Changeover between two variants (mandatory calculation 8)."
       },
       "ChatMessage": {
         "properties": {
@@ -1438,6 +1533,20 @@
             "type": "string",
             "title": "Material"
           },
+          "family": {
+            "type": "string",
+            "title": "Family"
+          },
+          "min": {
+            "type": "integer",
+            "title": "Min",
+            "description": "Reorder trigger, pieces (chart reference line)"
+          },
+          "max": {
+            "type": "integer",
+            "title": "Max",
+            "description": "Stock after replenishment, pieces"
+          },
           "stock": {
             "items": {
               "type": "number"
@@ -1458,6 +1567,9 @@
         "type": "object",
         "required": [
           "material",
+          "family",
+          "min",
+          "max",
           "stock",
           "time_to_stockout_s"
         ],
@@ -1518,6 +1630,58 @@
           },
           "params": {
             "$ref": "#/components/schemas/ScenarioParams"
+          },
+          "mix_from_variant": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mix From Variant",
+            "description": "Mix change: variant type that loses volume"
+          },
+          "mix_to_variant": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mix To Variant",
+            "description": "Mix change: variant type that gains the volume"
+          },
+          "mix_share": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Mix Share",
+            "description": "Share of `mix_from_variant` volume moved",
+            "default": 0
+          },
+          "low_stock_material": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Low Stock Material",
+            "description": "Below trigger: material starting below Min"
+          },
+          "low_stock_ratio": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Low Stock Ratio",
+            "description": "Start stock of `low_stock_material` as a share of Min",
+            "default": 1
           }
         },
         "type": "object",
@@ -1689,9 +1853,11 @@
           "kind": {
             "type": "string",
             "enum": [
+              "changeover_prep",
               "changeover_start",
               "changeover_end",
               "request_created",
+              "request_dispatched",
               "delivery",
               "stockout",
               "shift_start",
@@ -1740,6 +1906,20 @@
             "type": "integer",
             "title": "Stockouts"
           },
+          "stockout_s": {
+            "type": "number",
+            "title": "Stockout S",
+            "description": "Total line-stop time caused by stock-outs"
+          },
+          "requests_total": {
+            "type": "integer",
+            "title": "Requests Total"
+          },
+          "line_stop_risks": {
+            "type": "integer",
+            "title": "Line Stop Risks",
+            "description": "Requests created with slack_s < 0"
+          },
           "min_slack_s": {
             "type": "number",
             "title": "Min Slack S"
@@ -1747,6 +1927,10 @@
           "max_open_requests": {
             "type": "integer",
             "title": "Max Open Requests"
+          },
+          "amr_fleet": {
+            "type": "integer",
+            "title": "Amr Fleet"
           },
           "amr_utilisation": {
             "type": "number",
@@ -1756,8 +1940,12 @@
         "type": "object",
         "required": [
           "stockouts",
+          "stockout_s",
+          "requests_total",
+          "line_stop_risks",
           "min_slack_s",
           "max_open_requests",
+          "amr_fleet",
           "amr_utilisation"
         ],
         "title": "SimKpis"
@@ -1824,6 +2012,20 @@
             "type": "array",
             "title": "Requests"
           },
+          "timeline": {
+            "items": {
+              "$ref": "#/components/schemas/TimelineSlot"
+            },
+            "type": "array",
+            "title": "Timeline"
+          },
+          "changeovers": {
+            "items": {
+              "$ref": "#/components/schemas/ChangeoverWindow"
+            },
+            "type": "array",
+            "title": "Changeovers"
+          },
           "kpis": {
             "$ref": "#/components/schemas/SimKpis"
           }
@@ -1837,6 +2039,8 @@
           "series",
           "events",
           "requests",
+          "timeline",
+          "changeovers",
           "kpis"
         ],
         "title": "SimulationResult",
@@ -1945,6 +2149,46 @@
         ],
         "title": "SupermarketSummary",
         "description": "Supermarket size, AMR fleet and layout (mandatory calculation 5)."
+      },
+      "TimelineSlot": {
+        "properties": {
+          "start_s": {
+            "type": "number",
+            "title": "Start S"
+          },
+          "end_s": {
+            "type": "number",
+            "title": "End S"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "production",
+              "changeover"
+            ],
+            "title": "Kind"
+          },
+          "variant": {
+            "type": "string",
+            "title": "Variant",
+            "description": "Variant produced, or the target of a changeover"
+          },
+          "qty": {
+            "type": "number",
+            "title": "Qty",
+            "description": "Gearboxes built, 0 for changeover"
+          }
+        },
+        "type": "object",
+        "required": [
+          "start_s",
+          "end_s",
+          "kind",
+          "variant",
+          "qty"
+        ],
+        "title": "TimelineSlot",
+        "description": "Production or changeover block of the line (Gantt rows)."
       },
       "ToolCallRecord": {
         "properties": {

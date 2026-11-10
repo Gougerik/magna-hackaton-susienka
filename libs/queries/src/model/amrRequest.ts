@@ -25,5 +25,12 @@ export interface AmrRequest {
   slack_s: number;
   /** 1 = most urgent */
   priority: number;
+  /** Status at the end of the horizon */
   status: AmrRequestStatus;
+  /** AMR picked the request up */
+  dispatched_s?: number | null;
+  /** Material arrived at the destination */
+  delivered_s?: number | null;
+  /** Changeover window this request prepares or clears */
+  changeover_id?: string | null;
 }

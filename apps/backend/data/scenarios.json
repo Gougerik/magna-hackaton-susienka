@@ -21,18 +21,25 @@
     "id": "below_trigger",
     "name": "Stock below trigger",
     "description": "Initial stock of one material starts below Min; a prioritised AMR request must be created immediately.",
-    "params": {}
+    "params": {},
+    "low_stock_material": "G4 (2_56)",
+    "low_stock_ratio": 0.02
   },
   {
     "id": "amr_delay",
     "name": "AMR delay",
     "description": "Every AMR trip takes 5 minutes longer; lead time, safety stock and Min grow.",
-    "params": { "amr_delay_s": 300 }
+    "params": {
+      "amr_delay_s": 300
+    }
   },
   {
     "id": "multi_critical",
     "name": "Several critical materials",
     "description": "Higher line rate and fewer AMRs available; several materials compete for transport at once.",
-    "params": { "jph": 60, "amr_utilisation": 0.6 }
+    "params": {
+      "jph": 60,
+      "amr_utilisation": 0.6
+    }
   }
 ]
