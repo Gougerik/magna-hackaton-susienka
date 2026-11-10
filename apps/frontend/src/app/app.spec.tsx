@@ -1,5 +1,5 @@
 import { QueryClientProvider } from '@tanstack/react-query'
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 
 import App from '@/app/app'
 import { LOCALE_STORAGE_KEY } from '@/lib/locale'
@@ -45,19 +45,34 @@ const supermarket = {
   layout: [],
 }
 
+const slots = [
+  {
+    id: 'slot-IS2',
+    kind: 'family',
+    family: 'IS2',
+    material: 'IS2 (2_56)',
+    next_material: 'IS2 (2_34)',
+    stacks: 1,
+    distance_m: 20,
+  },
+  { id: 'changeover', kind: 'changeover', stacks: 2, distance_m: 20 },
+]
+
 describe('App', () => {
   beforeEach(() => {
     window.localStorage.clear()
     vi.stubGlobal(
       'fetch',
-      vi.fn(async (input) =>
-        Response.json(
-          String(input).includes('/api/supermarket') ? supermarket : materials,
-          {
-            headers: { 'content-type': 'application/json' },
-          },
-        ),
-      ),
+      vi.fn(async (input) => {
+        const path = String(input).split('?')[0]
+        const responses = {
+          '/api/line-side': slots,
+          '/api/materials': materials,
+          '/api/supermarket': supermarket,
+        }
+
+        return Response.json(responses[path as keyof typeof responses] ?? null)
+      }),
     )
   })
 
@@ -118,5 +133,24 @@ describe('App', () => {
       screen.getByRole('heading', { name: 'Intelligent logistic supermarket' }),
     ).toBeTruthy()
     expect(window.localStorage.getItem(LOCALE_STORAGE_KEY)).toBe('en')
+  })
+
+  it('shows the active slot material, stack rate, changeover capacity and empty return', async () => {
+    render(
+      <QueryClientProvider client={createQueryClient()}>
+        <App />
+      </QueryClientProvider>,
+    )
+
+    const flow = within(
+      await screen.findByRole('img', { name: 'Tok materiálu na linku 2' }),
+    )
+
+    expect(flow.getByText('IS2 (2_56)')).toBeTruthy()
+    expect(flow.queryByText('IS2 (2_34)')).toBeNull()
+    expect(flow.getByText('AMR · 200 m')).toBeTruthy()
+    expect(flow.getByText('20 m · 2,29 štapľov/h')).toBeTruthy()
+    expect(flow.getByText('Kapacita: 2 štapľov')).toBeTruthy()
+    expect(flow.getByText('Návrat prázdnych štapľov')).toBeTruthy()
   })
 })

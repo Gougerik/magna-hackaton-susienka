@@ -60,6 +60,22 @@
     "hoverHint": "Hover a material position for stock details.",
     "hoverDetail": "{material}: {stacks} full stacks, Min {min}, Max {max}."
   },
+  "flow": {
+    "title": "Material flow to Line 2",
+    "description": "Each family slot shows the active variant’s material and its planned average flow.",
+    "loading": "Loading material flow…",
+    "error": "Material flow could not be loaded.",
+    "existing": "Existing supermarket",
+    "lineSupermarket": "Line 2 supermarket",
+    "pointsOfUse": "Line 2 points of use",
+    "route": "AMR · {distance} m",
+    "return": "Empty-stack return",
+    "shortHop": "{distance} m · {rate} stacks/h",
+    "changeover": "Changeover zone",
+    "capacity": "Capacity: {stacks, number} stacks",
+    "unknown": "—",
+    "unassigned": "No active material"
+  },
   "dashboard": {
     "title": "Recalculation parameters",
     "reset": "Reset defaults",

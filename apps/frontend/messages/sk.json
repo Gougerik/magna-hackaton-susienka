@@ -60,6 +60,22 @@
     "hoverHint": "Prejdite myšou nad pozíciu materiálu pre detail zásob.",
     "hoverDetail": "{material}: {stacks} plné štaple, Min {min}, Max {max}."
   },
+  "flow": {
+    "title": "Tok materiálu na linku 2",
+    "description": "Každá pozícia zobrazuje materiál aktívneho variantu a jeho priemerný plánovaný tok.",
+    "loading": "Načítavam tok materiálu…",
+    "error": "Tok materiálu sa nepodarilo načítať.",
+    "existing": "Existujúci supermarket",
+    "lineSupermarket": "Supermarket linky 2",
+    "pointsOfUse": "Miesta spotreby na linke 2",
+    "route": "AMR · {distance} m",
+    "return": "Návrat prázdnych štapľov",
+    "shortHop": "{distance} m · {rate} štapľov/h",
+    "changeover": "Prestavbová zóna",
+    "capacity": "Kapacita: {stacks, number} štapľov",
+    "unknown": "—",
+    "unassigned": "Bez aktívneho materiálu"
+  },
   "dashboard": {
     "title": "Parametre prepočtu",
     "reset": "Obnoviť predvolené hodnoty",

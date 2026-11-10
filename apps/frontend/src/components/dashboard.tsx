@@ -8,20 +8,21 @@ import {
 } from '@magna/queries'
 import { useTranslations } from 'use-intl'
 
+import { MaterialFlow } from './material-flow'
 import { SupermarketLayout } from './supermarket-layout'
 
 import { formatDecimal, formatInteger } from '@/lib/formatters'
 import { useCopilotLocale } from '@/lib/locale'
 import { MaterialsPage } from '@/pages/materials-page'
 
-const defaults: ListMaterialsParams = {
+const defaults = {
   amr_distance_m: 200,
   amr_load_s: 30,
   amr_speed_mps: 1.11,
   availability: 0.995,
   jph: 55,
   sigma_lt_ratio: 0.25,
-}
+} satisfies ListMaterialsParams
 
 const Kpis = ({ params }: { params: ListMaterialsParams }) => {
   const { data: materials = [] } = useListMaterials(params)
@@ -143,6 +144,7 @@ export const Dashboard = () => {
       <Kpis params={params} />
       <MaterialsPage params={params} />
       <SupermarketLayout params={params} />
+      <MaterialFlow params={params} />
     </div>
   )
 }
