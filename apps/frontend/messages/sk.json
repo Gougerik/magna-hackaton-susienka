@@ -252,5 +252,38 @@
         "delivered": "Dodaná"
       }
     }
+  },
+  "scenarios": {
+    "label": "Scenár",
+    "standard": {
+      "name": "Štandardný plán",
+      "description": "Spustite týždenný plán pri 55 JPH."
+    },
+    "mix_change": {
+      "name": "Zmena mixu",
+      "description": "Presuňte objem výroby medzi variantmi."
+    },
+    "changeover": {
+      "name": "Prestavba",
+      "description": "Prejdite na iný variant prevodovky."
+    },
+    "below_trigger": {
+      "name": "Pod hranicou doplnenia",
+      "description": "Začnite so zásobou materiálu pod hranicou doplnenia."
+    },
+    "amr_delay": {
+      "name": "Oneskorenie AMR",
+      "description": "Predĺžte čas prepravy."
+    },
+    "multi_critical": {
+      "name": "Viac kritických materiálov",
+      "description": "Riešte viacero urgentných materiálov naraz."
+    }
+  },
+  "planUpload": {
+    "label": "Týždenný plán (.xlsx)",
+    "submit": "Nahrať plán",
+    "pending": "Nahrávam…",
+    "success": "Plán nahratý. Varianty: {variants}. Intervaly: {slots, number}. Spolu kusov: {quantity, number}."
   }
 }

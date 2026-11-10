@@ -252,5 +252,38 @@
         "delivered": "Delivered"
       }
     }
+  },
+  "scenarios": {
+    "label": "Scenario",
+    "standard": {
+      "name": "Standard plan",
+      "description": "Run the weekly plan at 55 JPH."
+    },
+    "mix_change": {
+      "name": "Mix change",
+      "description": "Shift production volume between variants."
+    },
+    "changeover": {
+      "name": "Changeover",
+      "description": "Switch from one gearbox variant to another."
+    },
+    "below_trigger": {
+      "name": "Below trigger",
+      "description": "Start with a material below its replenishment threshold."
+    },
+    "amr_delay": {
+      "name": "AMR delay",
+      "description": "Increase the transport lead time."
+    },
+    "multi_critical": {
+      "name": "Multiple critical materials",
+      "description": "Handle several urgent materials at once."
+    }
+  },
+  "planUpload": {
+    "label": "Weekly plan (.xlsx)",
+    "submit": "Upload plan",
+    "pending": "Uploading…",
+    "success": "Plan uploaded. Variants: {variants}. Slots: {slots, number}. Total pieces: {quantity, number}."
   }
 }

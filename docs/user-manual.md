@@ -18,6 +18,8 @@ The material flow diagram shows the AMR route from the existing supermarket to t
 
 ## 4. Plan upload
 
+On the dashboard, choose an `.xlsx` file and select **Upload plan**. The confirmation shows the imported totals and warnings. The dashboard and layout reload their data for the new plan.
+
 The backend accepts `.xlsx` files in the same weekly `Plan` sheet format as the bundled workbook. Only the Line 2 block is imported. The upload result lists variants, slot and piece counts, and warnings for excluded rows or variants missing from the converter. Invalid or empty workbooks leave the current plan in place. Restarting the backend reloads the bundled plan.
 
 ## 5. Week simulation, AMR requests, changeover
@@ -48,13 +50,13 @@ _Batch 3._ Example questions, what the "steps" under an answer mean, limits of t
 
 ## 8. Glossary
 
-| Term | Meaning |
-|---|---|
-| Štapel (stack) | stack of baskets/trolleys with a fixed number of pieces |
-| SM | supermarket – buffer storage of material |
-| Min / trigger | stock level at which an AMR request is created |
-| Max | stock level after replenishment |
-| SS | safety stock covering lead-time variability (99.5 % availability) |
-| LT | replenishment lead time (AMR transport incl. handling) |
-| JPH | jobs (gearboxes) per hour |
-| Changeover | switch of the line from one gearbox variant to another |
+| Term           | Meaning                                                           |
+| -------------- | ----------------------------------------------------------------- |
+| Štapel (stack) | stack of baskets/trolleys with a fixed number of pieces           |
+| SM             | supermarket – buffer storage of material                          |
+| Min / trigger  | stock level at which an AMR request is created                    |
+| Max            | stock level after replenishment                                   |
+| SS             | safety stock covering lead-time variability (99.5 % availability) |
+| LT             | replenishment lead time (AMR transport incl. handling)            |
+| JPH            | jobs (gearboxes) per hour                                         |
+| Changeover     | switch of the line from one gearbox variant to another            |
