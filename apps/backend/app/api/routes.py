@@ -113,7 +113,7 @@ def simulate(body: SimulateRequest, request: Request) -> SimulationResult:
         data.bom,
         data.materials,
         params,
-        low_stock_material=scenario.low_stock_material if scenario else None,
+        low_stock_materials=scenario.low_stock_materials if scenario else None,
         low_stock_ratio=scenario.low_stock_ratio if scenario else 1.0,
     )
 

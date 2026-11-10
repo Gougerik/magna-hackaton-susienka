@@ -306,14 +306,15 @@ class Scenario(BaseModel):
     mix_share: float = Field(
         default=0, ge=0, le=1, description="Share of `mix_from_variant` volume moved"
     )
-    low_stock_material: str | None = Field(
-        default=None, description="Below trigger: material starting below Min"
+    low_stock_materials: list[str] = Field(
+        default_factory=list,
+        description="Below trigger: materials found below Min when the line first uses them",
     )
     low_stock_ratio: float = Field(
         default=1,
         ge=0,
         le=1,
-        description="Start stock of `low_stock_material` as a share of Min",
+        description="Stock of each `low_stock_materials` entry as a share of Min",
     )
 
 
