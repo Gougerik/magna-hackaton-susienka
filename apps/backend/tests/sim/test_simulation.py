@@ -45,7 +45,7 @@ def test_long_amr_delay_causes_stockouts():
 
 
 def test_below_trigger_creates_urgent_request_when_line_starts():
-    r = run(low_stock_material="G4 (2_56)", low_stock_ratio=0.02)
+    r = run(low_stock_materials=["G4 (2_56)"], low_stock_ratio=0.02)
     first = next(x for x in r.requests if x.material == "G4 (2_56)")
     assert first.slack_s < 0
     assert first.priority == 1

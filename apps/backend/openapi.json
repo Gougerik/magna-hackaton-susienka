@@ -1756,24 +1756,20 @@
             "description": "Share of `mix_from_variant` volume moved",
             "default": 0
           },
-          "low_stock_material": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Low Stock Material",
-            "description": "Below trigger: material starting below Min"
+          "low_stock_materials": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Low Stock Materials",
+            "description": "Below trigger: materials found below Min when the line first uses them"
           },
           "low_stock_ratio": {
             "type": "number",
             "maximum": 1.0,
             "minimum": 0.0,
             "title": "Low Stock Ratio",
-            "description": "Start stock of `low_stock_material` as a share of Min",
+            "description": "Stock of each `low_stock_materials` entry as a share of Min",
             "default": 1
           }
         },

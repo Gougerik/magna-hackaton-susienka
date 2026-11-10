@@ -59,7 +59,7 @@ GET calculation endpoints take every `ScenarioParams` field as an optional query
 
 ## Data model (main entities)
 
-`Variant(type, drive)` · `Material(id, family, pcs_per_stack)` · `BomLine(variant, family, material, qty)` · `PlanSlot(line, day, shift, seq, variant, qty)` · `ScenarioParams` · `MaterialPolicy` · `SupermarketPosition(x, y, kind, material)` · `LineSideSlot` · `AmrRequest(id, material, source, destination, stacks, reason, created_s, due_s, slack_s, priority, status, dispatched_s, delivered_s, changeover_id)` · `TimelineSlot(start_s, end_s, kind, variant, qty)` · `ChangeoverWindow(id, from_variant, to_variant, prep_start_s, start_s, end_s, changed_families, request_ids)` · `Scenario(id, params, mix_from_variant, mix_to_variant, mix_share, low_stock_material, low_stock_ratio)` · `SimulationResult`.
+`Variant(type, drive)` · `Material(id, family, pcs_per_stack)` · `BomLine(variant, family, material, qty)` · `PlanSlot(line, day, shift, seq, variant, qty)` · `ScenarioParams` · `MaterialPolicy` · `SupermarketPosition(x, y, kind, material)` · `LineSideSlot` · `AmrRequest(id, material, source, destination, stacks, reason, created_s, due_s, slack_s, priority, status, dispatched_s, delivered_s, changeover_id)` · `TimelineSlot(start_s, end_s, kind, variant, qty)` · `ChangeoverWindow(id, from_variant, to_variant, prep_start_s, start_s, end_s, changed_families, request_ids)` · `Scenario(id, params, mix_from_variant, mix_to_variant, mix_share, low_stock_materials, low_stock_ratio)` · `SimulationResult`.
 
 Units inside the backend: seconds, pieces, metres.
 
