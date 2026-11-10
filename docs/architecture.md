@@ -22,7 +22,7 @@ Intelligent Logistic Supermarket – team 9. Why each choice was made: [`decisio
 | Simulation | `apps/backend/app/sim/` | Fixed-step week simulation: consumption, triggers, AMR queue, changeovers |
 | AI | `apps/backend/app/ai/` | Copilot agent loop: LLM chooses engine tools, backend executes, LLM explains |
 | API | `apps/backend/app/api/` | FastAPI routers, explicit `operation_id`, exports `openapi.json` |
-| Generated client | `libs/queries/` | orval → typed TanStack Query hooks (never hand-edited) |
+| Generated client | `libs/queries/` | orval → typed TanStack Query hooks in `src/` (never hand-edited); hand-written `custom-instance.ts` does the `fetch`, returns the parsed body and throws `ApiError(status, body)` on non-2xx |
 | UI primitives | `libs/ui/` | bare shadcn/ui components, app-agnostic |
 | Frontend | `apps/frontend/` | Vite + React SPA: dashboard, layout, simulation, AMR queue, changeover, copilot |
 
