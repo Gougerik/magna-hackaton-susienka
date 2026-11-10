@@ -234,8 +234,8 @@ Each decision lists: decision · alternatives considered · why · how it was ve
 | Normalise variant names (`56_H2` = `56 H2`) | **Yes** | confirmed |
 
 1. ~~Each gearbox consumes **1 piece** of each mapped material family.~~ Confirmed.
-2. ~~`G1` and `G2/Rev` excluded~~ – answered: consumed at the same ratio (see table).
-3. ~~Meaning of `Carton NEW` / `Inv. D3.6` rows~~ – answered: exclude.
+2. ~~`G1` and `G2/Rev` excluded~~ – answered: consumed at the same ratio. Importer adds `G1 (2_XX)` to every variant and `G2/Rev (2_<nn>)` to variants numbered 34, 35 or 46; variants without a `G2/Rev` mapping are logged. Stored materials with known capacity are kept even with zero current stacks.
+3. ~~Meaning of `Carton NEW` / `Inv. D3.6` rows~~ – answered: exclude. Importer drops and logs `Carton NEW` rows and rows without a variant type such as `Inv. D3.6` (MAG-16).
 4. For MAG-25, default to one stack per supermarket floor position until a safe stacking height is confirmed. Allow configuring the count in the layout calculation. Full and empty stacks use separate positions, and rows have a 1.5 m aisle between them, matching the prototype. The reported area is the bounding rectangle including aisles.
 5. Tier-2 distance: mentors said "200 m" – **to clarify** whether that is an extra hop or the same 200 m as tier 1 (then the hop is ~0 m). Default 200 m; transport mode of the hop open (assumed AMR speed).
 6. Variability of AMR lead time (σ_LT) – any real data?
