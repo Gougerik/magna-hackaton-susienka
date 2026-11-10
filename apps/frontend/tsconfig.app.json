@@ -46,6 +46,9 @@
   "references": [
     {
       "path": "../../libs/queries/tsconfig.lib.json"
+    },
+    {
+      "path": "../../libs/ui/tsconfig.lib.json"
     }
   ]
 }

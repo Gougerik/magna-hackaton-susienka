@@ -4,6 +4,7 @@
   "private": true,
   "dependencies": {
     "@magna/queries": "workspace:*",
+    "@magna/ui": "workspace:*",
     "use-intl": "^4.14.9"
   },
   "nx": {
