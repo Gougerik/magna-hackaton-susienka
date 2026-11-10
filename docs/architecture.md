@@ -50,7 +50,7 @@ Models: `apps/backend/app/domain/models.py`. Schema: `apps/backend/openapi.json`
 | GET | `/api/materials` | `listMaterials` | `MaterialPolicy[]` – demand, LT, LT demand, SS, Min, Max, stacks full/empty for every material the plan consumes |
 | GET | `/api/supermarket` | `getSupermarket` | `SupermarketSummary` – positions, area, AMR fleet, layout positions incl. changeover staging |
 | GET | `/api/line-side` | `listLineSideSlots` | `LineSideSlot[]` – 13 family slots + changeover zone at plan start (first variant running, second prepared) |
-| POST | `/api/simulate` | `simulate` | `SimulationResult` – sampled stock / time-to-stockout series (with Min/Max), events, AMR requests, production + changeover timeline, changeover windows, KPIs (*stub on the real plan timeline until MAG-53*) |
+| POST | `/api/simulate` | `simulate` | `SimulationResult` – sampled stock / time-to-stockout series (with Min/Max), events, AMR requests, production + changeover timeline, changeover windows, KPIs – fixed 60 s step simulation (`app/sim/simulation.py`), sampled every 15 min |
 | GET | `/api/scenarios` | `listScenarios` | `Scenario[]` – six mandatory test scenarios from `data/scenarios.json` (params + optional mix shift and low start stock) |
 | POST | `/api/plan/upload` | `uploadPlan` | `PlanUploadResult` – multipart `file` (.xlsx only), imported variants, counts and warnings |
 | POST | `/api/chat` | `chat` | `ChatResponse` – answer + executed tool calls (*stub*) |

@@ -1,4 +1,4 @@
-"""`/api` routes. Engine endpoints use the loaded dataset; simulate and chat are stubs (batch 2)."""
+"""`/api` routes. Engine and simulation endpoints use the loaded dataset; chat is a stub."""
 
 import json
 from dataclasses import replace
@@ -76,7 +76,15 @@ def simulate(body: SimulateRequest, request: Request) -> SimulationResult:
         params = scenario.params.model_copy(
             update=body.params.model_dump(exclude_unset=True)
         )
-    return stub_data.simulation(get_dataset(request), params, scenario)
+    data = get_dataset(request)
+    return pipeline.simulation(
+        data.plan,
+        data.bom,
+        data.materials,
+        params,
+        low_stock_material=scenario.low_stock_material if scenario else None,
+        low_stock_ratio=scenario.low_stock_ratio if scenario else 1.0,
+    )
 
 
 @router.get("/scenarios", operation_id="listScenarios", tags=["simulation"])
