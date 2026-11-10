@@ -121,6 +121,8 @@
     "shortHop": "{distance} m · {rate} stacks/h",
     "changeover": "Changeover zone",
     "capacity": "Capacity: {stacks, number} stacks",
+    "activeVariant": "Active: {variant}",
+    "nextVariant": "Next: {variant}",
     "unknown": "—",
     "unassigned": "No active material"
   },

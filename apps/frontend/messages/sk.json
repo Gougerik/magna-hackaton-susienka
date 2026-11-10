@@ -121,6 +121,8 @@
     "shortHop": "{distance} m · {rate} štapľov/h",
     "changeover": "Prestavbová zóna",
     "capacity": "Kapacita: {stacks, number} štapľov",
+    "activeVariant": "Aktívny: {variant}",
+    "nextVariant": "Nasleduje: {variant}",
     "unknown": "—",
     "unassigned": "Bez aktívneho materiálu"
   },

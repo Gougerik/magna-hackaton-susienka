@@ -1,6 +1,7 @@
 import { useId } from 'react'
 
 import {
+  type LineSideSlot,
   type ListMaterialsParams,
   useListLineSideSlots,
   useListMaterials,
@@ -8,6 +9,14 @@ import {
 import { useFormatter, useTranslations } from 'use-intl'
 
 type FlowParams = ListMaterialsParams & { amr_distance_m: number }
+
+// MAG-28 will add these fields to the generated client.
+type FlowSlot = LineSideSlot & {
+  variant?: string | null
+  next_variant?: string | null
+}
+
+const SLOT_SPACING = 76
 
 export const MaterialFlow = ({ params }: { params: FlowParams }) => {
   const slots = useListLineSideSlots(params)
@@ -25,8 +34,9 @@ export const MaterialFlow = ({ params }: { params: FlowParams }) => {
     return <p role="status">{t('loading')}</p>
   }
 
+  const lineSideSlots: FlowSlot[] = slots.data
   const policies = new Map(materials.data.map((policy) => [policy.id, policy]))
-  const height = Math.max(164, 68 + slots.data.length * 52)
+  const height = Math.max(164, 68 + lineSideSlots.length * SLOT_SPACING)
 
   return (
     <section aria-labelledby={`${id}-heading`} className="space-y-2">
@@ -85,24 +95,25 @@ export const MaterialFlow = ({ params }: { params: FlowParams }) => {
               {t('pointsOfUse')}
             </text>
           </g>
-          {slots.data.map((slot, index) => {
-            const y = 52 + index * 52
+          {lineSideSlots.map((slot, index) => {
+            const y = 52 + index * SLOT_SPACING
             const policy = slot.material
               ? policies.get(slot.material)
               : undefined
+            const fallbackRate = slot.material ? t('unknown') : format.number(0)
             const rate =
               policy && policy.pcs_per_stack > 0
                 ? format.number(policy.demand_per_h / policy.pcs_per_stack, {
                     maximumFractionDigits: 2,
                   })
-                : undefined
+                : fallbackRate
             const changeover = slot.kind === 'changeover'
 
             return (
               <g key={slot.id}>
                 <rect
                   fill="none"
-                  height="44"
+                  height="68"
                   rx="4"
                   stroke="currentColor"
                   width="158"
@@ -128,7 +139,7 @@ export const MaterialFlow = ({ params }: { params: FlowParams }) => {
                     >
                       {t('shortHop', {
                         distance: format.number(slot.distance_m),
-                        rate: rate ?? t('unknown'),
+                        rate,
                       })}
                     </text>
                   </>
@@ -141,6 +152,16 @@ export const MaterialFlow = ({ params }: { params: FlowParams }) => {
                     ? t('capacity', { stacks: slot.stacks })
                     : (slot.material ?? t('unassigned'))}
                 </text>
+                {!changeover && slot.variant && (
+                  <text fill="currentColor" fontSize="11" x="594" y={y + 48}>
+                    {t('activeVariant', { variant: slot.variant })}
+                  </text>
+                )}
+                {slot.next_variant && (
+                  <text fill="currentColor" fontSize="11" x="594" y={y + 61}>
+                    {t('nextVariant', { variant: slot.next_variant })}
+                  </text>
+                )}
               </g>
             )
           })}
