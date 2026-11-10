@@ -228,6 +228,8 @@ Each decision lists: decision · alternatives considered · why · how it was ve
 5. Tier-2 distance (Line-2 SM → point of use) and whether that hop is AMR or manual.
 6. Variability of AMR lead time (σ_LT) – any real data?
 7. Empty-stack reserve is one AMR return batch (two stacks) per material. This keeps return capacity aligned with the two-stack AMR limit until real return-loop data is available.
+8. Lead time = one full AMR loop (≈ 420 s), not only the 240 s delivery leg: a new request usually waits for an AMR that is still returning with empties. Conservative, matches the golden values (MAG-20).
+9. Demand rate `d` for SS/Min = average rate over planned production time of the week (JPH × share of variants using the material). With 64–125 pcs per stack, rounding Min up to a full stack dominates, so peak-rate sizing gives the same stacks for the standard plan; the simulation checks peaks.
 
 ## Decision log
 
