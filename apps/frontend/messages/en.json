@@ -285,5 +285,28 @@
     "submit": "Upload plan",
     "pending": "Uploading…",
     "success": "Plan uploaded. Variants: {variants}. Slots: {slots, number}. Total pieces: {quantity, number}."
+  },
+  "amrQueue": {
+    "title": "Request queue",
+    "material": "Material",
+    "reason": "Reason",
+    "stacks": "Stacks",
+    "created": "Created",
+    "due": "Due",
+    "slack": "Slack",
+    "priority": "Priority",
+    "status": "Status",
+    "risk": "Line-stop risk",
+    "empty": "No requests.",
+    "reasons": {
+      "replenishment": "Replenishment",
+      "changeover": "Changeover",
+      "empty_return": "Empty return"
+    },
+    "statuses": {
+      "open": "Open",
+      "in_transit": "In transit",
+      "delivered": "Delivered"
+    }
   }
 }

@@ -24,6 +24,8 @@ The backend accepts `.xlsx` files in the same weekly `Plan` sheet format as the 
 
 ## 5. Week simulation, AMR requests, changeover
 
+Open **AMR** to see the requests sorted by priority. A red row marks negative slack and a risk of stopping the line. The queue on the simulation page shows only requests open at the selected time.
+
 Open **Simulation** in the navigation. The week is simulated for the standard plan (`?scenario=<id>` in the URL selects another scenario until the scenario select lands). Drag the timeline slider or press **Play** to move through the week hour by hour; the selected day and time are shown next to the button.
 
 - **KPI cards** show the value up to the selected time (stock-outs so far, lowest request slack so far, open AMR requests, AMRs in transit) and the week total below it. Negative slack (line-stop risk) and stock-outs are shown in red.

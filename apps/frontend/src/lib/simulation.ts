@@ -49,7 +49,7 @@ export const sampleIndexAt = (t_s: number[], t: number) => {
 }
 
 // Request lifecycle at time t: created → (dispatched) → delivered.
-const isOpenAt = (request: AmrRequest, t: number) =>
+export const isOpenAt = (request: AmrRequest, t: number) =>
   request.created_s <= t && (request.delivered_s ?? Infinity) > t
 
 const isInTransitAt = (request: AmrRequest, t: number) =>

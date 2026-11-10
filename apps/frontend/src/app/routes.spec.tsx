@@ -6,6 +6,7 @@ import App from '@/app/app'
 import { routes } from '@/app/routes'
 import { createQueryClient } from '@/lib/query-client'
 import { ErrorPage } from '@/pages/error-page'
+import { simulationFixture } from '@/test-fixtures/simulation'
 
 const renderApp = (router: ReturnType<typeof createMemoryRouter>) => {
   const queryClient = createQueryClient()
@@ -28,6 +29,8 @@ const mockFetch = (status: number, body: unknown) =>
     vi.fn(async (input) => {
       const path = String(input).split('?')[0]
 
+      if (path === '/api/simulate') return Response.json(simulationFixture)
+
       if (path === '/api/materials') {
         return Response.json(body, { status })
       }
@@ -41,6 +44,13 @@ const mockFetch = (status: number, body: unknown) =>
   )
 
 describe('routes', () => {
+  it('highlights the AMR request with negative slack', async () => {
+    renderAt('/amr')
+
+    const badge = await screen.findByText('Riziko zastavenia linky')
+    expect(badge.closest('tr')?.className).toContain('bg-destructive/10')
+    expect(badge.closest('tr')?.textContent).toContain('−02:00')
+  })
   beforeEach(() => {
     window.localStorage.clear()
     mockFetch(200, [])
