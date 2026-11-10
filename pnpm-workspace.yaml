@@ -1,0 +1,11 @@
+packages:
+  - apps/*
+  - libs/*
+
+# pnpm blocks install scripts by default; allow the trusted ones that need a
+# native/build step.
+allowBuilds:
+  nx: true
+  esbuild: true
+  '@swc/core': true
+  unrs-resolver: true

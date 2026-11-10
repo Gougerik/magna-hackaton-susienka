@@ -1,0 +1,211 @@
+"""API contract: pydantic models shared by api, engine, sim and ai layers.
+
+Units: seconds, pieces, metres (convert only in the UI). Field names are snake_case and
+become the JSON keys consumed by the orval-generated client in `libs/queries`.
+"""
+
+from typing import Any, Literal
+
+from pydantic import BaseModel, Field
+
+
+class ScenarioParams(BaseModel):
+    """Logistics parameters; defaults = assignment values (D18–D20), every field overridable."""
+
+    jph: float = Field(55, gt=0, description="Line rate, jobs (gearboxes) per hour")
+    availability: float = Field(
+        0.995, gt=0.5, lt=1, description="Required material availability"
+    )
+    sigma_lt_ratio: float = Field(
+        0.25, ge=0, description="Std dev of lead time as share of mean"
+    )
+    amr_speed_mps: float = Field(
+        4 / 3.6, gt=0, description="AMR speed, metres per second"
+    )
+    amr_load_s: float = Field(30, ge=0, description="AMR loading time per trip")
+    amr_unload_s: float = Field(30, ge=0, description="AMR unloading time per trip")
+    amr_capacity_stacks: int = Field(2, ge=1, description="Stacks carried per AMR trip")
+    amr_distance_m: float = Field(
+        200, gt=0, description="Existing SM to Line-2 SM, one way"
+    )
+    tier2_distance_m: float = Field(
+        20, ge=0, description="Line-2 SM to point of use, one way"
+    )
+    amr_utilisation: float = Field(
+        0.85, gt=0, le=1, description="Planned AMR utilisation"
+    )
+    amr_delay_s: float = Field(
+        0, ge=0, description="Extra delay added to every AMR trip"
+    )
+    changeover_s: float = Field(20 * 60, ge=0, description="Changeover duration")
+
+
+class MaterialPolicy(BaseModel):
+    """Stock policy of one material in the Line-2 supermarket (mandatory calculations 1–4)."""
+
+    id: str = Field(description="Material, e.g. 'IS2 (2_56)'")
+    family: str = Field(description="Material family, e.g. 'IS2'")
+    demand_per_h: float = Field(description="Average consumption, pieces per hour")
+    lead_time_s: float = Field(
+        description="Replenishment lead time (AMR loop incl. handling)"
+    )
+    lead_time_demand: float = Field(description="Pieces consumed during the lead time")
+    safety_stock: float = Field(description="z × σ_LT × d, pieces")
+    min: int = Field(description="Reorder trigger, pieces (rounded up to full stacks)")
+    max: int = Field(
+        description="Stock after replenishment, pieces (rounded up to full stacks)"
+    )
+    pcs_per_stack: int
+    stacks_full: int = Field(description="Full stacks needed at Max")
+    stacks_empty: int = Field(description="Positions for returning empty stacks")
+
+
+class SupermarketPosition(BaseModel):
+    """One floor position of the generated Line-2 supermarket layout."""
+
+    x: float = Field(description="Left edge, metres from layout origin")
+    y: float = Field(description="Top edge, metres from layout origin")
+    width: float
+    depth: float
+    kind: Literal["full", "empty", "changeover"]
+    material: str | None = None
+
+
+class SupermarketSummary(BaseModel):
+    """Supermarket size, AMR fleet and layout (mandatory calculation 5)."""
+
+    positions: int
+    area_m2: float
+    width_m: float
+    depth_m: float
+    amr_fleet: int
+    amr_trips_per_h: float
+    amr_cycle_s: float
+    layout: list[SupermarketPosition]
+
+
+class LineSideSlot(BaseModel):
+    """Point-of-use slot at the line (mandatory calculation 7)."""
+
+    id: str
+    kind: Literal["family", "changeover"]
+    family: str | None = Field(
+        default=None, description="None for the shared changeover zone"
+    )
+    material: str | None = Field(
+        default=None, description="Material of the running variant"
+    )
+    next_material: str | None = Field(
+        default=None, description="Material prepared for next variant"
+    )
+    stacks: int
+    distance_m: float
+
+
+class AmrRequest(BaseModel):
+    """Transport request for an AMR (mandatory calculations 6, 8, 9)."""
+
+    id: str
+    material: str
+    source: str
+    destination: str
+    stacks: int
+    reason: Literal["replenishment", "changeover", "empty_return"]
+    created_s: float = Field(description="Seconds from week start")
+    due_s: float = Field(description="Latest delivery time before stock-out")
+    slack_s: float = Field(
+        description="time_to_stockout − lead time; < 0 = line-stop risk"
+    )
+    priority: int = Field(description="1 = most urgent")
+    status: Literal["open", "in_transit", "delivered"]
+
+
+class MaterialSeries(BaseModel):
+    material: str
+    stock: list[float] = Field(description="Pieces at each `t_s` sample")
+    time_to_stockout_s: list[float] = Field(
+        description="Capped at the simulation horizon"
+    )
+
+
+class SimEvent(BaseModel):
+    t_s: float
+    kind: Literal[
+        "changeover_start",
+        "changeover_end",
+        "request_created",
+        "delivery",
+        "stockout",
+        "shift_start",
+        "shift_end",
+    ]
+    material: str | None = None
+    variant: str | None = None
+    message: str
+
+
+class SimKpis(BaseModel):
+    stockouts: int
+    min_slack_s: float
+    max_open_requests: int
+    amr_utilisation: float
+
+
+class SimulateRequest(BaseModel):
+    scenario_id: str | None = Field(
+        default=None, description="Predefined scenario to start from"
+    )
+    params: ScenarioParams = Field(default_factory=ScenarioParams)
+
+
+class SimulationResult(BaseModel):
+    """Precomputed week (fixed 60 s step, D4); series downsampled to `sample_s`."""
+
+    params: ScenarioParams
+    horizon_s: float
+    sample_s: float
+    t_s: list[float]
+    series: list[MaterialSeries]
+    events: list[SimEvent]
+    requests: list[AmrRequest]
+    kpis: SimKpis
+
+
+class Scenario(BaseModel):
+    """One of the mandatory test scenarios; UI translates by `id`."""
+
+    id: str
+    name: str
+    description: str
+    params: ScenarioParams
+
+
+class PlanUploadResult(BaseModel):
+    filename: str
+    variants: list[str]
+    slots: int
+    total_qty: int
+    warnings: list[str]
+
+
+class ChatMessage(BaseModel):
+    role: Literal["user", "assistant"]
+    content: str
+
+
+class ChatRequest(BaseModel):
+    message: str = Field(min_length=1)
+    history: list[ChatMessage] = Field(default_factory=list)
+
+
+class ToolCallRecord(BaseModel):
+    """Engine tool the copilot executed; UI renders numbers from `result`, not from text."""
+
+    name: str
+    arguments: dict[str, Any]
+    result: dict[str, Any]
+
+
+class ChatResponse(BaseModel):
+    answer: str
+    tool_calls: list[ToolCallRecord]
