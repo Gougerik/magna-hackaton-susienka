@@ -9,6 +9,90 @@ from typing import Any, Literal
 from pydantic import BaseModel, Field
 
 
+class Variant(BaseModel):
+    """A gearbox variant and its drive configuration from the production plan."""
+
+    type: str = Field(min_length=1, description="Normalised variant type, e.g. '56 H2'")
+    drive: str = Field(min_length=1, description="Drive configuration, e.g. 'FWD'")
+
+
+class Material(BaseModel):
+    """A material that can be stored in a line-side supermarket stack."""
+
+    id: str = Field(
+        min_length=1, description="Material identifier from the source workbook"
+    )
+    family: str = Field(min_length=1, description="Material family, e.g. 'IS2'")
+    pcs_per_stack: int = Field(gt=0, description="Pieces in one full stack")
+    current_stacks: int | None = Field(
+        default=None,
+        ge=0,
+        description="Current stack count in the existing supermarket when provided",
+    )
+
+
+class BomLine(BaseModel):
+    """One variant-to-material mapping from the converter workbook."""
+
+    variant: Variant
+    family: str = Field(min_length=1)
+    material: str = Field(min_length=1, description="Material identifier")
+    qty: int = Field(default=1, gt=0, description="Pieces consumed per gearbox")
+
+
+class PlanSlot(BaseModel):
+    """One scheduled production quantity for a variant in a line shift."""
+
+    line: str = Field(min_length=1)
+    day: Literal[
+        "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"
+    ]
+    shift: Literal["D", "N", "D+N"]
+    seq: int = Field(gt=0, description="Production order within the day")
+    variant: Variant
+    packaging: str = Field(min_length=1)
+    qty: int = Field(gt=0, description="Planned gearboxes")
+
+
+class LogisticsParams(BaseModel):
+    """Canonical logistics defaults used by import, engine and simulation layers."""
+
+    jph: float = Field(55, gt=0, description="Line rate, jobs (gearboxes) per hour")
+    availability: float = Field(
+        0.995, gt=0.5, lt=1, description="Required material availability"
+    )
+    z_score: float = Field(
+        2.576, gt=0, description="One-sided normal quantile for the availability target"
+    )
+    sigma_lt_ratio: float = Field(
+        0.25, ge=0, description="Std dev of lead time as share of mean"
+    )
+    amr_speed_mps: float = Field(
+        4 / 3.6, gt=0, description="AMR speed, metres per second"
+    )
+    amr_load_s: float = Field(30, ge=0, description="AMR loading time per trip")
+    amr_unload_s: float = Field(30, ge=0, description="AMR unloading time per trip")
+    amr_capacity_stacks: int = Field(2, ge=1, description="Stacks carried per AMR trip")
+    amr_distance_m: float = Field(
+        200, gt=0, description="Existing SM to Line-2 SM, one way"
+    )
+    tier2_distance_m: float = Field(
+        20, ge=0, description="Line-2 SM to point of use, one way"
+    )
+    amr_utilisation: float = Field(
+        0.85, gt=0, le=1, description="Planned AMR utilisation"
+    )
+    changeover_s: float = Field(20 * 60, ge=0, description="Changeover duration")
+    changeover_reserve_s: float = Field(
+        5 * 60, ge=0, description="Reserve within the changeover window"
+    )
+    shift_duration_s: float = Field(12 * 60 * 60, gt=0, description="Shift duration")
+    shift_break_s: float = Field(30 * 60, ge=0, description="Break duration per shift")
+    basket_width_m: float = Field(0.630, gt=0, description="Basket outer width")
+    basket_depth_m: float = Field(0.430, gt=0, description="Basket outer depth")
+    basket_height_m: float = Field(0.135, gt=0, description="Basket outer height")
+
+
 class ScenarioParams(BaseModel):
     """Logistics parameters; defaults = assignment values (D18–D20), every field overridable."""
 
@@ -38,6 +122,11 @@ class ScenarioParams(BaseModel):
         0, ge=0, description="Extra delay added to every AMR trip"
     )
     changeover_s: float = Field(20 * 60, ge=0, description="Changeover duration")
+    shift_s: float = Field(12 * 3600, gt=0, description="Shift length incl. break")
+    break_s: float = Field(30 * 60, ge=0, description="Break per shift, mid-shift")
+    day_shift_start_s: float = Field(
+        6 * 3600, ge=0, lt=12 * 3600, description="Day shift start after midnight"
+    )
 
 
 class MaterialPolicy(BaseModel):

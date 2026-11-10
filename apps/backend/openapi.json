@@ -191,6 +191,46 @@
               "title": "Changeover S"
             },
             "description": "Changeover duration"
+          },
+          {
+            "name": "shift_s",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Shift length incl. break",
+              "default": 43200,
+              "title": "Shift S"
+            },
+            "description": "Shift length incl. break"
+          },
+          {
+            "name": "break_s",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Break per shift, mid-shift",
+              "default": 1800,
+              "title": "Break S"
+            },
+            "description": "Break per shift, mid-shift"
+          },
+          {
+            "name": "day_shift_start_s",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "exclusiveMaximum": 43200,
+              "description": "Day shift start after midnight",
+              "default": 21600,
+              "title": "Day Shift Start S"
+            },
+            "description": "Day shift start after midnight"
           }
         ],
         "responses": {
@@ -386,6 +426,46 @@
               "title": "Changeover S"
             },
             "description": "Changeover duration"
+          },
+          {
+            "name": "shift_s",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Shift length incl. break",
+              "default": 43200,
+              "title": "Shift S"
+            },
+            "description": "Shift length incl. break"
+          },
+          {
+            "name": "break_s",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Break per shift, mid-shift",
+              "default": 1800,
+              "title": "Break S"
+            },
+            "description": "Break per shift, mid-shift"
+          },
+          {
+            "name": "day_shift_start_s",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "exclusiveMaximum": 43200,
+              "description": "Day shift start after midnight",
+              "default": 21600,
+              "title": "Day Shift Start S"
+            },
+            "description": "Day shift start after midnight"
           }
         ],
         "responses": {
@@ -577,6 +657,46 @@
               "title": "Changeover S"
             },
             "description": "Changeover duration"
+          },
+          {
+            "name": "shift_s",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Shift length incl. break",
+              "default": 43200,
+              "title": "Shift S"
+            },
+            "description": "Shift length incl. break"
+          },
+          {
+            "name": "break_s",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Break per shift, mid-shift",
+              "default": 1800,
+              "title": "Break S"
+            },
+            "description": "Break per shift, mid-shift"
+          },
+          {
+            "name": "day_shift_start_s",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "exclusiveMaximum": 43200,
+              "description": "Day shift start after midnight",
+              "default": 21600,
+              "title": "Day Shift Start S"
+            },
+            "description": "Day shift start after midnight"
           }
         ],
         "responses": {
@@ -1278,6 +1398,28 @@
             "title": "Changeover S",
             "description": "Changeover duration",
             "default": 1200
+          },
+          "shift_s": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Shift S",
+            "description": "Shift length incl. break",
+            "default": 43200
+          },
+          "break_s": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Break S",
+            "description": "Break per shift, mid-shift",
+            "default": 1800
+          },
+          "day_shift_start_s": {
+            "type": "number",
+            "exclusiveMaximum": 43200.0,
+            "minimum": 0.0,
+            "title": "Day Shift Start S",
+            "description": "Day shift start after midnight",
+            "default": 21600
           }
         },
         "type": "object",
