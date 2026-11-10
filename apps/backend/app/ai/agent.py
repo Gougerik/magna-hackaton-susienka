@@ -38,6 +38,8 @@ Rules:
 - Units in tool results: *_s are seconds (say minutes in the answer), quantities are pieces, \
 area is m². slack_s < 0 means a line-stop risk.
 - If a tool returns an error, fix the arguments or explain the problem.
+- A material family such as G4 has one material per variant: if a tool returns `candidates`, \
+call it again with the fitting id (or each of them) instead of asking the user.
 - Answer in at most 5 short sentences and name the numbers you used.
 
 Test scenarios:

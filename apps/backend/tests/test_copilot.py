@@ -7,7 +7,7 @@ from typing import Any
 import pytest
 from fastapi.testclient import TestClient
 
-from app.ai import agent
+from app.ai import agent, tools
 from app.ai.agent import MAX_TOOL_ROUNDS, run_chat, system_prompt
 from app.ai.client import (
     AssistantTurn,
@@ -201,6 +201,8 @@ def test_material_lookup_by_family_and_ambiguity():
     )
     ambiguous = execute_tool("get_material_policy", {"material": "G4"}, DATA)
     assert ambiguous["candidates"] == ["G4 (2_56)", "G4 (2_46)"]
+    assert "again with one id" in ambiguous["hint"]
+    assert "`candidates`" in system_prompt("en")
     unknown = execute_tool("get_material_policy", {"material": "XYZ"}, DATA)
     assert unknown["error"] == "Unknown material 'XYZ'"
     assert "G4 (2_56)" in unknown["candidates"]
@@ -247,6 +249,17 @@ def test_what_if_returns_kpis_and_supermarket_size():
     assert result["positions"] == supermarket.positions
     assert result["params"] == {"jph": 60, "availability": 0.995, "amr_delay_s": 0}
     assert "availability" in execute_tool("what_if", {"availability": 2}, DATA)["error"]
+
+
+def test_engine_failure_becomes_a_tool_error(monkeypatch):
+    def broken(*args, **kwargs):
+        raise ZeroDivisionError("division by zero")
+
+    monkeypatch.setattr(tools.pipeline, "simulation", broken)
+
+    result = execute_tool("what_if", {"jph": 60}, DATA)
+
+    assert result == {"error": "what_if failed inside the engine (ZeroDivisionError)"}
 
 
 @pytest.fixture

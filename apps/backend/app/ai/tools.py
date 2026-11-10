@@ -4,6 +4,7 @@ Results are flat dicts with numbers at the top level – the UI renders those nu
 never the model's text. Errors are returned as `{"error": …}` so the model can recover.
 """
 
+import logging
 from typing import Any
 
 from pydantic import ValidationError
@@ -12,6 +13,8 @@ from app.data import Dataset
 from app.domain.models import MaterialPolicy, ScenarioParams, SimulationResult
 from app.engine import pipeline
 from app.scenarios import UnknownScenarioError, apply_scenario, load_scenarios
+
+logger = logging.getLogger(__name__)
 
 CRITICAL_MATERIALS = 3
 
@@ -156,7 +159,12 @@ def get_material_policy(
     if isinstance(found, MaterialPolicy):
         return found.model_dump()
     if found:
-        return {"error": f"'{material}' is ambiguous", "candidates": found}
+        return {
+            "error": f"'{material}' is ambiguous",
+            "candidates": found,
+            "hint": "Call get_material_policy again with one id from candidates "
+            "(or each of them); simulate_scenario shows which one is critical.",
+        }
     return {
         "error": f"Unknown material '{material}'",
         "candidates": [p.id for p in policies],
@@ -228,3 +236,6 @@ def execute_tool(name: str, arguments: dict[str, Any], data: Dataset) -> dict[st
         return {"error": f"Invalid parameter value – {problems}"}
     except (UnknownScenarioError, ValueError) as exc:
         return {"error": str(exc)}
+    except Exception as exc:  # engine bug: let the model answer instead of HTTP 500
+        logger.exception("Copilot tool %s(%s) failed", name, arguments)
+        return {"error": f"{name} failed inside the engine ({type(exc).__name__})"}
