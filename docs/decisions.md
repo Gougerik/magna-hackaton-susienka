@@ -116,12 +116,12 @@ Each decision lists: decision · alternatives considered · why · how it was ve
 ## D12 – Workflow: Linear SCRUM + feature branches
 
 - **Decision:** New Linear team for the hackathon; one cycle = the hackathon; epics: Data import, Engine, Simulation, API, Frontend, AI copilot, Demo & docs. Labels `FE`, `BE`, `AI`, `test`. Branch per issue from `development` using Linear's generated name (auto-links PR ↔ issue); Conventional Commits per `.claude/skills/commit/SKILL.md`.
-- **Branch model:** `feature → development` (integration) `→ main` (stable, demo-ready).
+- **Branch model:** `feat/<project>` (one per Linear project) `→ development` (integration) `→ main` (stable, demo-ready). Linear issues are commits in the project branch (`Refs: MAG-x`), not separate branches.
 - **Merge policy:**
-  - feature → `development`: CI green **and** 1 approval from the other member of the same pair (FE ↔ FE, BE ↔ BE); **squash merge** – one clean conventional commit per issue, PR title = commit message.
+  - `feat/<project>` → `development`: CI green **and** approval of the master reviewer – **Lead BE** (backend projects), **Lead FE** (frontend projects), both for cross-area projects; **squash merge** – one conventional commit per project, PR title = commit message, PR body `Fixes MAG-…` closes all project issues.
   - `development` → `main`: at milestones (end of each time-plan phase, before demo); **merge commit, never squash** – squashing a long-lived branch rewrites hashes and makes `development` diverge from `main` (lesson from navia).
 - **Why:** 4 people in parallel need visible ownership; Linear GitHub integration moves issues automatically; pair review takes ~5 min and catches calculation bugs; `main` always holds a working demo even if `development` is temporarily broken.
-- **Setup:** GitHub default branch = `development`; branch protection on both (`development`: required review + CI, squash only; `main`: PR only, merge commit).
+- **Setup:** GitHub default branch = `development`; rulesets on both (`development`: 1 approval + code owner review + resolved threads, squash only; `main`: PR + 1 approval, merge commit only); CI added as required check once it exists. `.github/CODEOWNERS` lists both leads (@Gougerik, @Fragalisious) everywhere, so a lead's own PR is approved by the other lead.
 
 ## D13 – AI dev tooling
 
@@ -181,6 +181,18 @@ Each decision lists: decision · alternatives considered · why · how it was ve
 - **Changeover sequence:** new material staged in the changeover zone before `t_co − LT`; old material removed after last unit of the old variant; new material moved into the slot; reserve = configurable (default 5 min) inside the 20-min changeover window.
 - **Alternatives:** slot per material variant – contradicts "no capacity for all variants at once".
 
+## D21a – UI design: bare shadcn/ui
+
+- **Decision:** default shadcn/ui theme and components; only the primary colour is changed via CSS variables. Charts use the shadcn `Chart` component (built on Recharts). The SVG supermarket layout reads the same CSS variables.
+- **Alternatives:** custom design system, Figma mock-ups first, another component library.
+- **Why:** zero design time – FE pair builds features from the first hour; consistent look for free.
+
+## D21b – Observability: no Sentry / Prometheus
+
+- **Decision:** no Sentry, no Prometheus. Instead: Python `logging` with one format, global FastAPI exception handler (clean error JSON), `GET /health` (also checks Ollama reachability), React error boundary + toast on API errors.
+- **Alternatives:** Sentry (FE + BE), Prometheus + Grafana (as in navia).
+- **Why:** local demo, no real users or traffic – metrics would have nothing to measure and errors are visible in the terminal. Setup ~45–60 min, not scored. Sentry is listed as a stretch goal for a real deployment.
+
 ## D21 – Final stack (pin current stable versions at scaffold time)
 
 | Area | Packages | Not used (and why) |
@@ -190,7 +202,8 @@ Each decision lists: decision · alternatives considered · why · how it was ve
 | Data | normalised CSV (tables) + JSON (scenario params), validated by pydantic | DB (D5), XML |
 | Backend | Python 3.12 (via `uv python install`), FastAPI, uvicorn, pydantic v2, pydantic-settings, pandas, openpyxl, python-multipart, openai (client for Ollama) | ORM/DB (D5), SimPy (D4), Celery/Redis |
 | Backend QA | pytest, pytest-cov, httpx (TestClient), ruff | mypy (D11) |
-| Frontend | React, Vite, TypeScript, Tailwind CSS, shadcn/ui (Radix), TanStack Query, orval, use-intl, React Router, Recharts, lucide-react | Zustand, TanStack Form (few inputs, server state lives in Query), Sentry/PostHog |
+| Frontend | React, Vite, TypeScript, Tailwind CSS, bare shadcn/ui (Radix) incl. `Chart` (Recharts), TanStack Query, orval, use-intl, React Router, lucide-react | Zustand, TanStack Form (few inputs, server state lives in Query), custom design system |
+| Observability | `logging`, exception handler, `/health`, React error boundary | Sentry, Prometheus, PostHog (D21b) |
 | Frontend QA | vitest, @testing-library/react, jsdom, ESLint + Prettier (navia config) | Playwright (stretch) |
 | AI | Ollama, `qwen3:8b` | paid APIs, LangChain/LiteLLM (a 60-line loop is enough) |
 
@@ -224,14 +237,17 @@ Each decision lists: decision · alternatives considered · why · how it was ve
 | D7a | 2026-11-10 | `use-intl`, navia ESLint/Prettier, no JSX literals | team 9 |
 | D12 | 2026-11-10 | Merge = CI green + 1 pair approval | team 9 |
 | D12 | 2026-11-10 | Feature PRs → `development` with review + squash; `development` → `main` merge commit at milestones | team 9 |
+| D12 | 2026-11-10 | One Linear project = one branch; review by Lead BE / Lead FE (master reviewers) | team 9 |
+| D12 | 2026-11-10 | Lead BE = Jakub (+ MajO on BE), Lead FE = Hubert Holeczy (+ Tana on FE) | team 9 |
 | D14 | 2026-11-10 | Demo on M4 laptop, local Ollama | team 9 |
 | D4, D15–D20 | 2026-11-10 | Precomputed simulation, plan upload, Line 2, two tiers, statistical SS, computed AMR fleet, family slots | team 9 |
 | D5 | 2026-11-10 | Data as CSV + JSON, SQLite only if persistence needed | team 9 |
 | D14 | 2026-11-10 | Docker considered and dropped; reproducibility via pinned interpreters + lockfiles + Linux CI | team 9 |
+| D21a, D21b | 2026-11-10 | Bare shadcn/ui design; no Sentry/Prometheus (logging + health check instead) | team 9 |
 
 ## Stretch goals (only if core is done)
 
-SSE streaming chat · Playwright e2e · SQLite saved scenarios · MCP server exposing engine tools · Excel export of Min/Max table.
+SSE streaming chat · Playwright e2e · SQLite saved scenarios · MCP server exposing engine tools · Excel export of Min/Max table · Sentry for a real deployment.
 
 ## Sources
 
