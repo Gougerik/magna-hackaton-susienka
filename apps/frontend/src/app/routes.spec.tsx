@@ -1,5 +1,5 @@
 import { QueryClientProvider } from '@tanstack/react-query'
-import { render, screen, within } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import { createMemoryRouter, type RouteObject } from 'react-router'
 
 import App from '@/app/app'
@@ -73,6 +73,19 @@ describe('routes', () => {
 
     expect(screen.getByRole('heading', { level: 2, name: title })).toBeTruthy()
   })
+
+  // /copilot stays a placeholder here until feat/ai-copilot lands in development.
+  it.each(['/simulation', '/changeover', '/amr'])(
+    'renders the real page at %s, not the placeholder',
+    async (path) => {
+      renderAt(path)
+
+      // Loading ends with the result rendered, not with an error or placeholder.
+      await waitFor(() => expect(screen.queryByRole('status')).toBeNull())
+      expect(screen.queryByRole('alert')).toBeNull()
+      expect(screen.queryByText('Pripravujeme.')).toBeNull()
+    },
+  )
 
   it('shows navigation to every page and marks the active one', () => {
     renderAt('/amr')

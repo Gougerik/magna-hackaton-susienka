@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import { IntlProvider } from 'use-intl'
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { describe, expect, it } from 'vitest'
 
 import enMessages from '../../messages/en.json'
 
@@ -15,20 +15,6 @@ const renderView = () =>
   )
 
 describe('SimulationView', () => {
-  beforeEach(() => {
-    // Radix slider and Recharts measure their container.
-    vi.stubGlobal(
-      'ResizeObserver',
-      class {
-        observe() {}
-        unobserve() {}
-        disconnect() {}
-      },
-    )
-  })
-
-  afterEach(() => vi.unstubAllGlobals())
-
   it('moves through the week with the slider', () => {
     renderView()
 
