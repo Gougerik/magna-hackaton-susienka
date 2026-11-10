@@ -25,10 +25,908 @@
           }
         }
       }
+    },
+    "/api/materials": {
+      "get": {
+        "tags": [
+          "engine"
+        ],
+        "summary": "List Materials",
+        "operationId": "listMaterials",
+        "parameters": [
+          {
+            "name": "jph",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Line rate, jobs (gearboxes) per hour",
+              "default": 55,
+              "title": "Jph"
+            },
+            "description": "Line rate, jobs (gearboxes) per hour"
+          },
+          {
+            "name": "availability",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "exclusiveMaximum": 1,
+              "exclusiveMinimum": 0.5,
+              "description": "Required material availability",
+              "default": 0.995,
+              "title": "Availability"
+            },
+            "description": "Required material availability"
+          },
+          {
+            "name": "sigma_lt_ratio",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Std dev of lead time as share of mean",
+              "default": 0.25,
+              "title": "Sigma Lt Ratio"
+            },
+            "description": "Std dev of lead time as share of mean"
+          },
+          {
+            "name": "amr_speed_mps",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "AMR speed, metres per second",
+              "default": 1.1111111111111112,
+              "title": "Amr Speed Mps"
+            },
+            "description": "AMR speed, metres per second"
+          },
+          {
+            "name": "amr_load_s",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "description": "AMR loading time per trip",
+              "default": 30,
+              "title": "Amr Load S"
+            },
+            "description": "AMR loading time per trip"
+          },
+          {
+            "name": "amr_unload_s",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "description": "AMR unloading time per trip",
+              "default": 30,
+              "title": "Amr Unload S"
+            },
+            "description": "AMR unloading time per trip"
+          },
+          {
+            "name": "amr_capacity_stacks",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Stacks carried per AMR trip",
+              "default": 2,
+              "title": "Amr Capacity Stacks"
+            },
+            "description": "Stacks carried per AMR trip"
+          },
+          {
+            "name": "amr_distance_m",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Existing SM to Line-2 SM, one way",
+              "default": 200,
+              "title": "Amr Distance M"
+            },
+            "description": "Existing SM to Line-2 SM, one way"
+          },
+          {
+            "name": "tier2_distance_m",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Line-2 SM to point of use, one way",
+              "default": 20,
+              "title": "Tier2 Distance M"
+            },
+            "description": "Line-2 SM to point of use, one way"
+          },
+          {
+            "name": "amr_utilisation",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "maximum": 1,
+              "exclusiveMinimum": 0,
+              "description": "Planned AMR utilisation",
+              "default": 0.85,
+              "title": "Amr Utilisation"
+            },
+            "description": "Planned AMR utilisation"
+          },
+          {
+            "name": "amr_delay_s",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Extra delay added to every AMR trip",
+              "default": 0,
+              "title": "Amr Delay S"
+            },
+            "description": "Extra delay added to every AMR trip"
+          },
+          {
+            "name": "changeover_s",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Changeover duration",
+              "default": 1200,
+              "title": "Changeover S"
+            },
+            "description": "Changeover duration"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/MaterialPolicy"
+                  },
+                  "title": "Response Listmaterials"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/supermarket": {
+      "get": {
+        "tags": [
+          "engine"
+        ],
+        "summary": "Get Supermarket",
+        "operationId": "getSupermarket",
+        "parameters": [
+          {
+            "name": "jph",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Line rate, jobs (gearboxes) per hour",
+              "default": 55,
+              "title": "Jph"
+            },
+            "description": "Line rate, jobs (gearboxes) per hour"
+          },
+          {
+            "name": "availability",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "exclusiveMaximum": 1,
+              "exclusiveMinimum": 0.5,
+              "description": "Required material availability",
+              "default": 0.995,
+              "title": "Availability"
+            },
+            "description": "Required material availability"
+          },
+          {
+            "name": "sigma_lt_ratio",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Std dev of lead time as share of mean",
+              "default": 0.25,
+              "title": "Sigma Lt Ratio"
+            },
+            "description": "Std dev of lead time as share of mean"
+          },
+          {
+            "name": "amr_speed_mps",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "AMR speed, metres per second",
+              "default": 1.1111111111111112,
+              "title": "Amr Speed Mps"
+            },
+            "description": "AMR speed, metres per second"
+          },
+          {
+            "name": "amr_load_s",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "description": "AMR loading time per trip",
+              "default": 30,
+              "title": "Amr Load S"
+            },
+            "description": "AMR loading time per trip"
+          },
+          {
+            "name": "amr_unload_s",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "description": "AMR unloading time per trip",
+              "default": 30,
+              "title": "Amr Unload S"
+            },
+            "description": "AMR unloading time per trip"
+          },
+          {
+            "name": "amr_capacity_stacks",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Stacks carried per AMR trip",
+              "default": 2,
+              "title": "Amr Capacity Stacks"
+            },
+            "description": "Stacks carried per AMR trip"
+          },
+          {
+            "name": "amr_distance_m",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Existing SM to Line-2 SM, one way",
+              "default": 200,
+              "title": "Amr Distance M"
+            },
+            "description": "Existing SM to Line-2 SM, one way"
+          },
+          {
+            "name": "tier2_distance_m",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Line-2 SM to point of use, one way",
+              "default": 20,
+              "title": "Tier2 Distance M"
+            },
+            "description": "Line-2 SM to point of use, one way"
+          },
+          {
+            "name": "amr_utilisation",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "maximum": 1,
+              "exclusiveMinimum": 0,
+              "description": "Planned AMR utilisation",
+              "default": 0.85,
+              "title": "Amr Utilisation"
+            },
+            "description": "Planned AMR utilisation"
+          },
+          {
+            "name": "amr_delay_s",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Extra delay added to every AMR trip",
+              "default": 0,
+              "title": "Amr Delay S"
+            },
+            "description": "Extra delay added to every AMR trip"
+          },
+          {
+            "name": "changeover_s",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Changeover duration",
+              "default": 1200,
+              "title": "Changeover S"
+            },
+            "description": "Changeover duration"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SupermarketSummary"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/line-side": {
+      "get": {
+        "tags": [
+          "engine"
+        ],
+        "summary": "List Line Side Slots",
+        "operationId": "listLineSideSlots",
+        "parameters": [
+          {
+            "name": "jph",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Line rate, jobs (gearboxes) per hour",
+              "default": 55,
+              "title": "Jph"
+            },
+            "description": "Line rate, jobs (gearboxes) per hour"
+          },
+          {
+            "name": "availability",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "exclusiveMaximum": 1,
+              "exclusiveMinimum": 0.5,
+              "description": "Required material availability",
+              "default": 0.995,
+              "title": "Availability"
+            },
+            "description": "Required material availability"
+          },
+          {
+            "name": "sigma_lt_ratio",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Std dev of lead time as share of mean",
+              "default": 0.25,
+              "title": "Sigma Lt Ratio"
+            },
+            "description": "Std dev of lead time as share of mean"
+          },
+          {
+            "name": "amr_speed_mps",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "AMR speed, metres per second",
+              "default": 1.1111111111111112,
+              "title": "Amr Speed Mps"
+            },
+            "description": "AMR speed, metres per second"
+          },
+          {
+            "name": "amr_load_s",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "description": "AMR loading time per trip",
+              "default": 30,
+              "title": "Amr Load S"
+            },
+            "description": "AMR loading time per trip"
+          },
+          {
+            "name": "amr_unload_s",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "description": "AMR unloading time per trip",
+              "default": 30,
+              "title": "Amr Unload S"
+            },
+            "description": "AMR unloading time per trip"
+          },
+          {
+            "name": "amr_capacity_stacks",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Stacks carried per AMR trip",
+              "default": 2,
+              "title": "Amr Capacity Stacks"
+            },
+            "description": "Stacks carried per AMR trip"
+          },
+          {
+            "name": "amr_distance_m",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Existing SM to Line-2 SM, one way",
+              "default": 200,
+              "title": "Amr Distance M"
+            },
+            "description": "Existing SM to Line-2 SM, one way"
+          },
+          {
+            "name": "tier2_distance_m",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Line-2 SM to point of use, one way",
+              "default": 20,
+              "title": "Tier2 Distance M"
+            },
+            "description": "Line-2 SM to point of use, one way"
+          },
+          {
+            "name": "amr_utilisation",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "maximum": 1,
+              "exclusiveMinimum": 0,
+              "description": "Planned AMR utilisation",
+              "default": 0.85,
+              "title": "Amr Utilisation"
+            },
+            "description": "Planned AMR utilisation"
+          },
+          {
+            "name": "amr_delay_s",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Extra delay added to every AMR trip",
+              "default": 0,
+              "title": "Amr Delay S"
+            },
+            "description": "Extra delay added to every AMR trip"
+          },
+          {
+            "name": "changeover_s",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Changeover duration",
+              "default": 1200,
+              "title": "Changeover S"
+            },
+            "description": "Changeover duration"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/LineSideSlot"
+                  },
+                  "title": "Response Listlinesideslots"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/simulate": {
+      "post": {
+        "tags": [
+          "simulation"
+        ],
+        "summary": "Simulate",
+        "operationId": "simulate",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SimulateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SimulationResult"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/scenarios": {
+      "get": {
+        "tags": [
+          "simulation"
+        ],
+        "summary": "List Scenarios",
+        "operationId": "listScenarios",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Scenario"
+                  },
+                  "type": "array",
+                  "title": "Response Listscenarios"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/plan/upload": {
+      "post": {
+        "tags": [
+          "plan"
+        ],
+        "summary": "Upload Plan",
+        "operationId": "uploadPlan",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_uploadPlan"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanUploadResult"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/chat": {
+      "post": {
+        "tags": [
+          "copilot"
+        ],
+        "summary": "Chat",
+        "operationId": "chat",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChatResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
     "schemas": {
+      "AmrRequest": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "material": {
+            "type": "string",
+            "title": "Material"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "destination": {
+            "type": "string",
+            "title": "Destination"
+          },
+          "stacks": {
+            "type": "integer",
+            "title": "Stacks"
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "replenishment",
+              "changeover",
+              "empty_return"
+            ],
+            "title": "Reason"
+          },
+          "created_s": {
+            "type": "number",
+            "title": "Created S",
+            "description": "Seconds from week start"
+          },
+          "due_s": {
+            "type": "number",
+            "title": "Due S",
+            "description": "Latest delivery time before stock-out"
+          },
+          "slack_s": {
+            "type": "number",
+            "title": "Slack S",
+            "description": "time_to_stockout − lead time; < 0 = line-stop risk"
+          },
+          "priority": {
+            "type": "integer",
+            "title": "Priority",
+            "description": "1 = most urgent"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "in_transit",
+              "delivered"
+            ],
+            "title": "Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "material",
+          "source",
+          "destination",
+          "stacks",
+          "reason",
+          "created_s",
+          "due_s",
+          "slack_s",
+          "priority",
+          "status"
+        ],
+        "title": "AmrRequest",
+        "description": "Transport request for an AMR (mandatory calculations 6, 8, 9)."
+      },
+      "Body_uploadPlan": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_uploadPlan"
+      },
+      "ChatMessage": {
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "user",
+              "assistant"
+            ],
+            "title": "Role"
+          },
+          "content": {
+            "type": "string",
+            "title": "Content"
+          }
+        },
+        "type": "object",
+        "required": [
+          "role",
+          "content"
+        ],
+        "title": "ChatMessage"
+      },
+      "ChatRequest": {
+        "properties": {
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Message"
+          },
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/ChatMessage"
+            },
+            "type": "array",
+            "title": "History"
+          }
+        },
+        "type": "object",
+        "required": [
+          "message"
+        ],
+        "title": "ChatRequest"
+      },
+      "ChatResponse": {
+        "properties": {
+          "answer": {
+            "type": "string",
+            "title": "Answer"
+          },
+          "tool_calls": {
+            "items": {
+              "$ref": "#/components/schemas/ToolCallRecord"
+            },
+            "type": "array",
+            "title": "Tool Calls"
+          }
+        },
+        "type": "object",
+        "required": [
+          "answer",
+          "tool_calls"
+        ],
+        "title": "ChatResponse"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
       "Health": {
         "properties": {
           "status": {
@@ -51,6 +949,672 @@
           "ollama"
         ],
         "title": "Health"
+      },
+      "LineSideSlot": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "family",
+              "changeover"
+            ],
+            "title": "Kind"
+          },
+          "family": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Family",
+            "description": "None for the shared changeover zone"
+          },
+          "material": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Material",
+            "description": "Material of the running variant"
+          },
+          "next_material": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Material",
+            "description": "Material prepared for next variant"
+          },
+          "stacks": {
+            "type": "integer",
+            "title": "Stacks"
+          },
+          "distance_m": {
+            "type": "number",
+            "title": "Distance M"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "stacks",
+          "distance_m"
+        ],
+        "title": "LineSideSlot",
+        "description": "Point-of-use slot at the line (mandatory calculation 7)."
+      },
+      "MaterialPolicy": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id",
+            "description": "Material, e.g. 'IS2 (2_56)'"
+          },
+          "family": {
+            "type": "string",
+            "title": "Family",
+            "description": "Material family, e.g. 'IS2'"
+          },
+          "demand_per_h": {
+            "type": "number",
+            "title": "Demand Per H",
+            "description": "Average consumption, pieces per hour"
+          },
+          "lead_time_s": {
+            "type": "number",
+            "title": "Lead Time S",
+            "description": "Replenishment lead time (AMR loop incl. handling)"
+          },
+          "lead_time_demand": {
+            "type": "number",
+            "title": "Lead Time Demand",
+            "description": "Pieces consumed during the lead time"
+          },
+          "safety_stock": {
+            "type": "number",
+            "title": "Safety Stock",
+            "description": "z × σ_LT × d, pieces"
+          },
+          "min": {
+            "type": "integer",
+            "title": "Min",
+            "description": "Reorder trigger, pieces (rounded up to full stacks)"
+          },
+          "max": {
+            "type": "integer",
+            "title": "Max",
+            "description": "Stock after replenishment, pieces (rounded up to full stacks)"
+          },
+          "pcs_per_stack": {
+            "type": "integer",
+            "title": "Pcs Per Stack"
+          },
+          "stacks_full": {
+            "type": "integer",
+            "title": "Stacks Full",
+            "description": "Full stacks needed at Max"
+          },
+          "stacks_empty": {
+            "type": "integer",
+            "title": "Stacks Empty",
+            "description": "Positions for returning empty stacks"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "family",
+          "demand_per_h",
+          "lead_time_s",
+          "lead_time_demand",
+          "safety_stock",
+          "min",
+          "max",
+          "pcs_per_stack",
+          "stacks_full",
+          "stacks_empty"
+        ],
+        "title": "MaterialPolicy",
+        "description": "Stock policy of one material in the Line-2 supermarket (mandatory calculations 1–4)."
+      },
+      "MaterialSeries": {
+        "properties": {
+          "material": {
+            "type": "string",
+            "title": "Material"
+          },
+          "stock": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Stock",
+            "description": "Pieces at each `t_s` sample"
+          },
+          "time_to_stockout_s": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Time To Stockout S",
+            "description": "Capped at the simulation horizon"
+          }
+        },
+        "type": "object",
+        "required": [
+          "material",
+          "stock",
+          "time_to_stockout_s"
+        ],
+        "title": "MaterialSeries"
+      },
+      "PlanUploadResult": {
+        "properties": {
+          "filename": {
+            "type": "string",
+            "title": "Filename"
+          },
+          "variants": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Variants"
+          },
+          "slots": {
+            "type": "integer",
+            "title": "Slots"
+          },
+          "total_qty": {
+            "type": "integer",
+            "title": "Total Qty"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings"
+          }
+        },
+        "type": "object",
+        "required": [
+          "filename",
+          "variants",
+          "slots",
+          "total_qty",
+          "warnings"
+        ],
+        "title": "PlanUploadResult"
+      },
+      "Scenario": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "params": {
+            "$ref": "#/components/schemas/ScenarioParams"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "description",
+          "params"
+        ],
+        "title": "Scenario",
+        "description": "One of the mandatory test scenarios; UI translates by `id`."
+      },
+      "ScenarioParams": {
+        "properties": {
+          "jph": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Jph",
+            "description": "Line rate, jobs (gearboxes) per hour",
+            "default": 55
+          },
+          "availability": {
+            "type": "number",
+            "exclusiveMaximum": 1.0,
+            "exclusiveMinimum": 0.5,
+            "title": "Availability",
+            "description": "Required material availability",
+            "default": 0.995
+          },
+          "sigma_lt_ratio": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Sigma Lt Ratio",
+            "description": "Std dev of lead time as share of mean",
+            "default": 0.25
+          },
+          "amr_speed_mps": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Amr Speed Mps",
+            "description": "AMR speed, metres per second",
+            "default": 1.1111111111111112
+          },
+          "amr_load_s": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Amr Load S",
+            "description": "AMR loading time per trip",
+            "default": 30
+          },
+          "amr_unload_s": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Amr Unload S",
+            "description": "AMR unloading time per trip",
+            "default": 30
+          },
+          "amr_capacity_stacks": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Amr Capacity Stacks",
+            "description": "Stacks carried per AMR trip",
+            "default": 2
+          },
+          "amr_distance_m": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Amr Distance M",
+            "description": "Existing SM to Line-2 SM, one way",
+            "default": 200
+          },
+          "tier2_distance_m": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Tier2 Distance M",
+            "description": "Line-2 SM to point of use, one way",
+            "default": 20
+          },
+          "amr_utilisation": {
+            "type": "number",
+            "maximum": 1.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Amr Utilisation",
+            "description": "Planned AMR utilisation",
+            "default": 0.85
+          },
+          "amr_delay_s": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Amr Delay S",
+            "description": "Extra delay added to every AMR trip",
+            "default": 0
+          },
+          "changeover_s": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Changeover S",
+            "description": "Changeover duration",
+            "default": 1200
+          }
+        },
+        "type": "object",
+        "title": "ScenarioParams",
+        "description": "Logistics parameters; defaults = assignment values (D18–D20), every field overridable."
+      },
+      "SimEvent": {
+        "properties": {
+          "t_s": {
+            "type": "number",
+            "title": "T S"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "changeover_start",
+              "changeover_end",
+              "request_created",
+              "delivery",
+              "stockout",
+              "shift_start",
+              "shift_end"
+            ],
+            "title": "Kind"
+          },
+          "material": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Material"
+          },
+          "variant": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Variant"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "t_s",
+          "kind",
+          "message"
+        ],
+        "title": "SimEvent"
+      },
+      "SimKpis": {
+        "properties": {
+          "stockouts": {
+            "type": "integer",
+            "title": "Stockouts"
+          },
+          "min_slack_s": {
+            "type": "number",
+            "title": "Min Slack S"
+          },
+          "max_open_requests": {
+            "type": "integer",
+            "title": "Max Open Requests"
+          },
+          "amr_utilisation": {
+            "type": "number",
+            "title": "Amr Utilisation"
+          }
+        },
+        "type": "object",
+        "required": [
+          "stockouts",
+          "min_slack_s",
+          "max_open_requests",
+          "amr_utilisation"
+        ],
+        "title": "SimKpis"
+      },
+      "SimulateRequest": {
+        "properties": {
+          "scenario_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scenario Id",
+            "description": "Predefined scenario to start from"
+          },
+          "params": {
+            "$ref": "#/components/schemas/ScenarioParams"
+          }
+        },
+        "type": "object",
+        "title": "SimulateRequest"
+      },
+      "SimulationResult": {
+        "properties": {
+          "params": {
+            "$ref": "#/components/schemas/ScenarioParams"
+          },
+          "horizon_s": {
+            "type": "number",
+            "title": "Horizon S"
+          },
+          "sample_s": {
+            "type": "number",
+            "title": "Sample S"
+          },
+          "t_s": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "T S"
+          },
+          "series": {
+            "items": {
+              "$ref": "#/components/schemas/MaterialSeries"
+            },
+            "type": "array",
+            "title": "Series"
+          },
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/SimEvent"
+            },
+            "type": "array",
+            "title": "Events"
+          },
+          "requests": {
+            "items": {
+              "$ref": "#/components/schemas/AmrRequest"
+            },
+            "type": "array",
+            "title": "Requests"
+          },
+          "kpis": {
+            "$ref": "#/components/schemas/SimKpis"
+          }
+        },
+        "type": "object",
+        "required": [
+          "params",
+          "horizon_s",
+          "sample_s",
+          "t_s",
+          "series",
+          "events",
+          "requests",
+          "kpis"
+        ],
+        "title": "SimulationResult",
+        "description": "Precomputed week (fixed 60 s step, D4); series downsampled to `sample_s`."
+      },
+      "SupermarketPosition": {
+        "properties": {
+          "x": {
+            "type": "number",
+            "title": "X",
+            "description": "Left edge, metres from layout origin"
+          },
+          "y": {
+            "type": "number",
+            "title": "Y",
+            "description": "Top edge, metres from layout origin"
+          },
+          "width": {
+            "type": "number",
+            "title": "Width"
+          },
+          "depth": {
+            "type": "number",
+            "title": "Depth"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "full",
+              "empty",
+              "changeover"
+            ],
+            "title": "Kind"
+          },
+          "material": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Material"
+          }
+        },
+        "type": "object",
+        "required": [
+          "x",
+          "y",
+          "width",
+          "depth",
+          "kind"
+        ],
+        "title": "SupermarketPosition",
+        "description": "One floor position of the generated Line-2 supermarket layout."
+      },
+      "SupermarketSummary": {
+        "properties": {
+          "positions": {
+            "type": "integer",
+            "title": "Positions"
+          },
+          "area_m2": {
+            "type": "number",
+            "title": "Area M2"
+          },
+          "width_m": {
+            "type": "number",
+            "title": "Width M"
+          },
+          "depth_m": {
+            "type": "number",
+            "title": "Depth M"
+          },
+          "amr_fleet": {
+            "type": "integer",
+            "title": "Amr Fleet"
+          },
+          "amr_trips_per_h": {
+            "type": "number",
+            "title": "Amr Trips Per H"
+          },
+          "amr_cycle_s": {
+            "type": "number",
+            "title": "Amr Cycle S"
+          },
+          "layout": {
+            "items": {
+              "$ref": "#/components/schemas/SupermarketPosition"
+            },
+            "type": "array",
+            "title": "Layout"
+          }
+        },
+        "type": "object",
+        "required": [
+          "positions",
+          "area_m2",
+          "width_m",
+          "depth_m",
+          "amr_fleet",
+          "amr_trips_per_h",
+          "amr_cycle_s",
+          "layout"
+        ],
+        "title": "SupermarketSummary",
+        "description": "Supermarket size, AMR fleet and layout (mandatory calculation 5)."
+      },
+      "ToolCallRecord": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "arguments": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Arguments"
+          },
+          "result": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Result"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "arguments",
+          "result"
+        ],
+        "title": "ToolCallRecord",
+        "description": "Engine tool the copilot executed; UI renders numbers from `result`, not from text."
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
       }
     }
   }

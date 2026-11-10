@@ -13,7 +13,7 @@
     "lint": "nx run-many -t lint",
     "typecheck": "nx run-many -t typecheck",
     "test": "nx run-many -t test",
-    "definitions": "echo \"definitions: wired in MAG-10 (openapi export + orval)\""
+    "definitions": "nx openapi backend"
   },
   "devDependencies": {
     "@nx/eslint": "23.3.0",

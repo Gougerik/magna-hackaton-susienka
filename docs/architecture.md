@@ -40,20 +40,22 @@ production plan → variant → material consumption → required stock → Min/
 
 Formulas: [`decisions.md`](decisions.md) D18–D20 and AGENTS.md "Core formulas".
 
-## API (planned contract – MAG-10)
+## API contract (MAG-10)
 
-| Method | Path | Returns |
-|---|---|---|
-| GET | `/health` | status, Ollama reachability |
-| GET | `/api/materials` | `MaterialPolicy[]` – demand, LT, SS, Min, Max, stacks per material |
-| GET | `/api/supermarket` | `SupermarketSummary` – positions, area, AMR fleet, layout positions |
-| GET | `/api/line-side` | `LineSideSlot[]` – family slots, changeover zone |
-| POST | `/api/simulate` | `SimulationResult` – time series, AMR requests, events |
-| GET | `/api/scenarios` | predefined test scenarios |
-| POST | `/api/plan/upload` | replaces in-memory plan from xlsx |
-| POST | `/api/chat` | copilot answer + executed tool calls |
+Models: `apps/backend/app/domain/models.py`. Schema: `apps/backend/openapi.json` (regenerate with `pnpm definitions`). Endpoints marked *stub* return fake data from `app/api/stub_data.py` until the engine/simulation are wired in.
 
-All calculation endpoints accept `ScenarioParams` overrides (JPH, availability, σ_LT ratio, AMR parameters).
+| Method | Path | operationId | Returns |
+|---|---|---|---|
+| GET | `/health` | `getHealth` | `Health` – status, Ollama reachability |
+| GET | `/api/materials` | `listMaterials` | `MaterialPolicy[]` – demand, LT, LT demand, SS, Min, Max, stacks full/empty (*stub*) |
+| GET | `/api/supermarket` | `getSupermarket` | `SupermarketSummary` – positions, area, AMR fleet, layout positions (*stub*) |
+| GET | `/api/line-side` | `listLineSideSlots` | `LineSideSlot[]` – family slots, changeover zone (*stub*) |
+| POST | `/api/simulate` | `simulate` | `SimulationResult` – sampled time series, events, AMR requests, KPIs (*stub*) |
+| GET | `/api/scenarios` | `listScenarios` | `Scenario[]` – six mandatory test scenarios from `data/scenarios.json` |
+| POST | `/api/plan/upload` | `uploadPlan` | `PlanUploadResult` – multipart `file` (.xlsx only, *stub*) |
+| POST | `/api/chat` | `chat` | `ChatResponse` – answer + executed tool calls (*stub*) |
+
+GET calculation endpoints take every `ScenarioParams` field as an optional query parameter (defaults = assignment values). `POST /api/simulate` takes `{scenario_id?, params}`: scenario params first, then fields the client explicitly sent override them.
 
 ## Data model (main entities)
 
