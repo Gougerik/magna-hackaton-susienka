@@ -44,7 +44,16 @@ _AMR queue: batch 2._
 
 ## 6. Scenarios
 
-_Batch 2._ The six mandatory scenarios and what each demonstrates.
+Pick a scenario in the scenario select on the simulation page (the choice is kept in the URL as `?scenario=<id>`). Each one shows one of the required test cases with the bundled plan:
+
+| Scenario | What changes | What to look at |
+| --- | --- | --- |
+| Standard plan (`standard`) | defaults, 55 JPH | 0 stock-outs, lowest slack 3 min, 12 changeovers staged in time |
+| Mix change (`mix_change`) | all of variant 46 N2 is produced as 56 N2 | fewer stacks and positions (138 → 92), area 104 → 65 m² |
+| Changeover (`changeover`) | 10 min reserve before each changeover | longer preparation band, every stack in the changeover zone before the start |
+| Stock below trigger (`below_trigger`) | G4 (2_56) at 2 % of Min when the line first needs it | priority-1 request with negative slack (red), one short stock-out |
+| AMR delay (`amr_delay`) | +5 min on every AMR trip | longer lead time and larger safety stock, still 0 stock-outs |
+| Several critical materials (`multi_critical`) | 60 JPH and G3–G6 (2_56) at 2 % of Min at once | four red requests served in slack order one AMR loop apart, the last ones stock out |
 
 ## 7. Logistics copilot
 
