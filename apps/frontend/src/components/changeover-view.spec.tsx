@@ -58,11 +58,9 @@ describe('ChangeoverView', () => {
 
     const rows = within(screen.getByRole('table')).getAllByRole('row')
 
-    expect(rows.map((row) => row.cells[1]?.textContent)).toEqual([
-      'Reason',
-      'New material',
-      'Old material / empties',
-    ])
+    expect(
+      rows.map((row) => (row as HTMLTableRowElement).cells[1]?.textContent),
+    ).toEqual(['Reason', 'New material', 'Old material / empties'])
   })
 
   it('says when the plan has no changeover', () => {
