@@ -76,6 +76,9 @@ class ScenarioParams(BaseModel):
     tier2_distance_m: float = Field(
         200, ge=0, description="Line-2 SM to point of use, one way (to clarify)"
     )
+    tier2_fleet: int = Field(
+        1, ge=1, description="Vehicles for tier-2 moves Line-2 SM ↔ line (changeovers)"
+    )
     amr_utilisation: float = Field(
         0.85, gt=0, le=1, description="Planned AMR utilisation"
     )
@@ -253,7 +256,7 @@ class ChangeoverWindow(BaseModel):
     from_variant: str
     to_variant: str
     prep_start_s: float = Field(
-        description="New material must be requested by now (start − lead time − reserve)"
+        description="Staging starts: start − reserve − ceil(families / AMRs) × tier-2 cycle"
     )
     start_s: float
     end_s: float

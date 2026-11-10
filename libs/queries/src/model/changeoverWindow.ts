@@ -12,7 +12,7 @@ export interface ChangeoverWindow {
   id: string;
   from_variant: string;
   to_variant: string;
-  /** New material must be requested by now (start − lead time − reserve) */
+  /** Staging starts: start − reserve − ceil(families / AMRs) × tier-2 cycle */
   prep_start_s: number;
   start_s: number;
   end_s: number;
