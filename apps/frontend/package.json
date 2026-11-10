@@ -1,0 +1,30 @@
+{
+  "name": "@magna/frontend",
+  "version": "0.0.1",
+  "private": true,
+  "dependencies": {
+    "@magna/queries": "workspace:*"
+  },
+  "nx": {
+    "name": "frontend",
+    "tags": [
+      "type:app",
+      "scope:frontend"
+    ],
+    "targets": {
+      "lint": {
+        "executor": "nx:run-commands",
+        "cache": true,
+        "inputs": [
+          "default",
+          "{workspaceRoot}/eslint.config.mjs",
+          "{workspaceRoot}/.prettierrc"
+        ],
+        "options": {
+          "command": "eslint apps/frontend",
+          "cwd": "{workspaceRoot}"
+        }
+      }
+    }
+  }
+}
