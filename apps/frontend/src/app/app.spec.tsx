@@ -1,5 +1,12 @@
 import { QueryClientProvider } from '@tanstack/react-query'
-import { act, fireEvent, render, screen, within } from '@testing-library/react'
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react'
 import { createMemoryRouter } from 'react-router'
 
 import App from '@/app/app'
@@ -195,6 +202,30 @@ describe('App', () => {
     expect(fetch).toHaveBeenCalledWith(
       expect.stringContaining(`amr_speed_mps=${4 / 3.6}`),
       expect.objectContaining({ method: 'GET' }),
+    )
+  })
+
+  it('sets AMR load and unload time from the handling field', async () => {
+    renderApp()
+    await screen.findByRole('cell', { name: 'IS2 (2_56)' })
+
+    const speed = screen.getByRole<HTMLInputElement>('spinbutton', {
+      name: 'Rýchlosť AMR (m/s)',
+    })
+
+    // 4 km/h is shown rounded; the request still carries the full value.
+    expect(speed.value).toBe('1.111')
+
+    fireEvent.change(
+      screen.getByRole('spinbutton', { name: 'Čas manipulácie (s)' }),
+      { target: { value: '45' } },
+    )
+
+    await waitFor(() =>
+      expect(fetch).toHaveBeenCalledWith(
+        expect.stringMatching(/amr_load_s=45.*amr_unload_s=45/),
+        expect.objectContaining({ method: 'GET' }),
+      ),
     )
   })
 

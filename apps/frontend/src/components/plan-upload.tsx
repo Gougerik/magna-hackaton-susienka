@@ -38,7 +38,7 @@ export const PlanUpload = () => {
   })
 
   return (
-    <div className="mb-6 flex flex-wrap items-end gap-2">
+    <div className="flex flex-wrap items-end gap-2">
       <label className="space-y-1 text-sm">
         <span>{t('label')}</span>
         <Input

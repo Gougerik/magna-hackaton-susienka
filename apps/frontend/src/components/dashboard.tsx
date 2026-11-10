@@ -25,6 +25,9 @@ const isValidParameter = (key: Parameter, value: number) => {
   return value > 0 || key === 'amr_load_s' || key === 'sigma_lt_ratio'
 }
 
+// 4 km/h = 1.111… m/s – show a readable value; the state keeps full precision.
+const displayValue = (value: number) => Number(value.toFixed(3))
+
 const Kpis = ({ params }: { params: ListMaterialsParams }) => {
   const { data: materials = [] } = useListMaterials(params)
   const { data: supermarket } = useGetSupermarket(params)
@@ -97,15 +100,12 @@ export const Dashboard = () => {
   ]
 
   return (
-    <div className="space-y-6">
-      <section
-        aria-labelledby="parameters-heading"
-        className="rounded border border-slate-200 p-4"
-      >
-        <div className="mb-3 flex items-center justify-between gap-4">
-          <h2 className="text-xl font-semibold" id="parameters-heading">
+    <div className="space-y-4">
+      <Card aria-labelledby="parameters-heading" className="px-4" role="region">
+        <div className="flex items-center justify-between gap-4">
+          <h3 className="text-lg font-semibold" id="parameters-heading">
             {t('title')}
-          </h2>
+          </h3>
           <Button
             onClick={() => {
               setDraft(null)
@@ -134,17 +134,22 @@ export const Dashboard = () => {
                     setValues((current) => ({
                       ...current,
                       [key]: valueAsNumber,
+                      ...(key === 'amr_load_s' && {
+                        amr_unload_s: valueAsNumber,
+                      }),
                     }))
                   }
                 }}
                 step={step}
                 type="number"
-                value={draft?.key === key ? draft.value : values[key]}
+                value={
+                  draft?.key === key ? draft.value : displayValue(values[key])
+                }
               />
             </label>
           ))}
         </div>
-      </section>
+      </Card>
       <Kpis params={params} />
       <MaterialsPage params={params} />
     </div>

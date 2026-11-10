@@ -48,7 +48,7 @@ export const AmrQueue = ({
 
   return (
     <section aria-label={t('title')}>
-      <h3 className="mb-2 font-semibold">{t('title')}</h3>
+      <h3 className="mb-2 text-lg font-semibold">{t('title')}</h3>
       {sorted.length ? (
         <Table>
           <TableHeader>
