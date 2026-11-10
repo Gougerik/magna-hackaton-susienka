@@ -1,4 +1,5 @@
 import csv
+import logging
 from pathlib import Path
 
 from app.importers.plan import parse_plan
@@ -10,11 +11,12 @@ SOURCE = INPUTS / "SM_layout_existujuci.xlsx"
 
 
 def test_converter_materials_all_have_storage_capacity(caplog):
+    caplog.set_level(logging.INFO, logger="app.importers.supermarket")
     mappings, materials = parse_supermarket(SOURCE)
     storage = {material.id: material for material in materials}
 
-    assert len(mappings) == 117
-    assert len(storage) == 56
+    assert len(mappings) == 134
+    assert len(storage) == 62
     assert all(storage[m.material].pcs_per_stack > 0 for m in mappings)
     assert {m.family for m in mappings if m.variant == "55 N2"} == {
         "IS1",
@@ -24,6 +26,7 @@ def test_converter_materials_all_have_storage_capacity(caplog):
         "GRev",
         "G4",
         "G6",
+        "G1",
     }
     assert any(m.variant == "34 M2" for m in mappings)
     slots = parse_plan(next(INPUTS.glob("7DCT_HDT - *.xlsx")))
@@ -33,8 +36,23 @@ def test_converter_materials_all_have_storage_capacity(caplog):
     )  # not 96 from the shifted A–D table
     assert storage["IS2 (2_56)"].current_stacks == 41
     assert storage["IS2 (2_34)"].current_stacks == 0
-    assert "G1 is absent from the converter" in caplog.text
-    assert "G2/Rev is absent from the converter" in caplog.text
+    variants = {m.variant for m in mappings}
+    assert {
+        m.variant: (m.material, m.qty) for m in mappings if m.family == "G1"
+    } == dict.fromkeys(variants, ("G1 (2_XX)", 1))
+    assert {
+        m.variant: (m.material, m.qty) for m in mappings if m.family == "G2/Rev"
+    } == {
+        "34 M2": ("G2/Rev (2_34)", 1),
+        "34 C2": ("G2/Rev (2_34)", 1),
+        "34 H2": ("G2/Rev (2_34)", 1),
+        "34 N2": ("G2/Rev (2_34)", 1),
+        "35 N2": ("G2/Rev (2_35)", 1),
+        "46 N2": ("G2/Rev (2_46)", 1),
+    }
+    assert storage["G1 (2_XX)"].pcs_per_stack == 108
+    assert storage["G2/Rev (2_46)"].pcs_per_stack == 112
+    assert "No G2/Rev mapping for variant 56 H2" in caplog.text
 
     with (BACKEND / "data/variant_materials.csv").open(
         encoding="utf-8", newline=""

@@ -87,8 +87,8 @@ def test_upload_replaces_only_the_active_plan():
     with TestClient(app) as running:
         original = app.state.dataset
         assert sum(slot.qty for slot in original.plan) == 3300
-        assert len(original.bom) == 117
-        assert len(original.materials) == 56
+        assert len(original.bom) == 134
+        assert len(original.materials) == 62
         resp = running.post(
             "/api/plan/upload",
             files={"file": ("plan.xlsx", payload, "application/octet-stream")},

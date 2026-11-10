@@ -15,8 +15,21 @@ from app.importers.names import normalise_variant
 
 logger = logging.getLogger(__name__)
 
-FAMILIES = ("IS1", "IS2", "OS1", "OS2", "GRev", "G3", "G3-5/7", "G4", "G5", "G6", "G7")
-EXCLUDED_FAMILIES = {"G1", "G2/Rev"}
+CONVERTER_FAMILIES = (
+    "IS1",
+    "IS2",
+    "OS1",
+    "OS2",
+    "GRev",
+    "G3",
+    "G3-5/7",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+)
+STORAGE_FAMILIES = (*CONVERTER_FAMILIES, "G1", "G2/Rev")
+G2_VARIANT_NUMBERS = {"34", "35", "46"}
 LAYOUT_ZONES = {"PRESTAVBOVA ZONA", "PRAZDNE KOSIKY"}
 
 
@@ -47,7 +60,10 @@ def parse_supermarket(source: Path) -> tuple[list[VariantMaterial], list[Materia
             min_col=7, max_col=18, values_only=True
         )
         header = next(converter, ())
-        if tuple(normalise_material(str(cell)) for cell in header[1:]) != FAMILIES:
+        if (
+            tuple(normalise_material(str(cell)) for cell in header[1:])
+            != CONVERTER_FAMILIES
+        ):
             raise ValueError("Expected the material families in Prevodník columns H–R")
 
         mappings = []
@@ -61,9 +77,16 @@ def parse_supermarket(source: Path) -> tuple[list[VariantMaterial], list[Materia
             variants.add(name)
             mappings.extend(
                 VariantMaterial(name, family, normalise_material(material))
-                for family, material in zip(FAMILIES, cells, strict=True)
+                for family, material in zip(CONVERTER_FAMILIES, cells, strict=True)
                 if material is not None and material.strip()
             )
+            # These two families are absent from the workbook converter (mentor answers).
+            mappings.append(VariantMaterial(name, "G1", "G1 (2_XX)"))
+            number = name.partition(" ")[0]
+            if number in G2_VARIANT_NUMBERS:
+                mappings.append(VariantMaterial(name, "G2/Rev", f"G2/Rev (2_{number})"))
+            else:
+                logger.info("No G2/Rev mapping for variant %s", name)
 
         storage = workbook["Skladované materiály"].iter_rows(
             min_row=2, min_col=2, max_col=5, values_only=True
@@ -74,14 +97,7 @@ def parse_supermarket(source: Path) -> tuple[list[VariantMaterial], list[Materia
                 continue
             material_id = normalise_material(raw_name)
             family = material_id.partition(" (")[0]
-            if family in EXCLUDED_FAMILIES:
-                logger.warning(
-                    "Excluded %s because %s is absent from the converter",
-                    material_id,
-                    family,
-                )
-                continue
-            if family not in FAMILIES or material_id in materials:
+            if family not in STORAGE_FAMILIES or material_id in materials:
                 raise ValueError(
                     f"Unknown family or duplicate material {material_id!r}"
                 )
