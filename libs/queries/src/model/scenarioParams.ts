@@ -71,4 +71,20 @@ export interface ScenarioParams {
      * @minimum 0
      */
   changeover_s?: number;
+  /**
+     * Shift length incl. break
+     * @exclusiveMinimum 0
+     */
+  shift_s?: number;
+  /**
+     * Break per shift, mid-shift
+     * @minimum 0
+     */
+  break_s?: number;
+  /**
+     * Day shift start after midnight
+     * @minimum 0
+     * @exclusiveMaximum 43200
+     */
+  day_shift_start_s?: number;
 }
