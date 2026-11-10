@@ -231,6 +231,71 @@
               "title": "Day Shift Start S"
             },
             "description": "Day shift start after midnight"
+          },
+          {
+            "name": "changeover_reserve_s",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Reserve within the changeover window",
+              "default": 300,
+              "title": "Changeover Reserve S"
+            },
+            "description": "Reserve within the changeover window"
+          },
+          {
+            "name": "line_slot_stacks",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Stacks held at one point-of-use slot on the line",
+              "default": 1,
+              "title": "Line Slot Stacks"
+            },
+            "description": "Stacks held at one point-of-use slot on the line"
+          },
+          {
+            "name": "basket_width_m",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Basket outer width",
+              "default": 0.63,
+              "title": "Basket Width M"
+            },
+            "description": "Basket outer width"
+          },
+          {
+            "name": "basket_depth_m",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Basket outer depth",
+              "default": 0.43,
+              "title": "Basket Depth M"
+            },
+            "description": "Basket outer depth"
+          },
+          {
+            "name": "basket_height_m",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Basket outer height",
+              "default": 0.135,
+              "title": "Basket Height M"
+            },
+            "description": "Basket outer height"
           }
         ],
         "responses": {
@@ -466,6 +531,71 @@
               "title": "Day Shift Start S"
             },
             "description": "Day shift start after midnight"
+          },
+          {
+            "name": "changeover_reserve_s",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Reserve within the changeover window",
+              "default": 300,
+              "title": "Changeover Reserve S"
+            },
+            "description": "Reserve within the changeover window"
+          },
+          {
+            "name": "line_slot_stacks",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Stacks held at one point-of-use slot on the line",
+              "default": 1,
+              "title": "Line Slot Stacks"
+            },
+            "description": "Stacks held at one point-of-use slot on the line"
+          },
+          {
+            "name": "basket_width_m",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Basket outer width",
+              "default": 0.63,
+              "title": "Basket Width M"
+            },
+            "description": "Basket outer width"
+          },
+          {
+            "name": "basket_depth_m",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Basket outer depth",
+              "default": 0.43,
+              "title": "Basket Depth M"
+            },
+            "description": "Basket outer depth"
+          },
+          {
+            "name": "basket_height_m",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Basket outer height",
+              "default": 0.135,
+              "title": "Basket Height M"
+            },
+            "description": "Basket outer height"
           }
         ],
         "responses": {
@@ -697,6 +827,71 @@
               "title": "Day Shift Start S"
             },
             "description": "Day shift start after midnight"
+          },
+          {
+            "name": "changeover_reserve_s",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Reserve within the changeover window",
+              "default": 300,
+              "title": "Changeover Reserve S"
+            },
+            "description": "Reserve within the changeover window"
+          },
+          {
+            "name": "line_slot_stacks",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Stacks held at one point-of-use slot on the line",
+              "default": 1,
+              "title": "Line Slot Stacks"
+            },
+            "description": "Stacks held at one point-of-use slot on the line"
+          },
+          {
+            "name": "basket_width_m",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Basket outer width",
+              "default": 0.63,
+              "title": "Basket Width M"
+            },
+            "description": "Basket outer width"
+          },
+          {
+            "name": "basket_depth_m",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Basket outer depth",
+              "default": 0.43,
+              "title": "Basket Depth M"
+            },
+            "description": "Basket outer depth"
+          },
+          {
+            "name": "basket_height_m",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Basket outer height",
+              "default": 0.135,
+              "title": "Basket Height M"
+            },
+            "description": "Basket outer height"
           }
         ],
         "responses": {
@@ -1420,6 +1615,41 @@
             "title": "Day Shift Start S",
             "description": "Day shift start after midnight",
             "default": 21600
+          },
+          "changeover_reserve_s": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Changeover Reserve S",
+            "description": "Reserve within the changeover window",
+            "default": 300
+          },
+          "line_slot_stacks": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Line Slot Stacks",
+            "description": "Stacks held at one point-of-use slot on the line",
+            "default": 1
+          },
+          "basket_width_m": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Basket Width M",
+            "description": "Basket outer width",
+            "default": 0.63
+          },
+          "basket_depth_m": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Basket Depth M",
+            "description": "Basket outer depth",
+            "default": 0.43
+          },
+          "basket_height_m": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Basket Height M",
+            "description": "Basket outer height",
+            "default": 0.135
           }
         },
         "type": "object",

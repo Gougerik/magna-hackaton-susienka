@@ -87,4 +87,29 @@ export interface ScenarioParams {
      * @exclusiveMaximum 43200
      */
   day_shift_start_s?: number;
+  /**
+     * Reserve within the changeover window
+     * @minimum 0
+     */
+  changeover_reserve_s?: number;
+  /**
+     * Stacks held at one point-of-use slot on the line
+     * @minimum 1
+     */
+  line_slot_stacks?: number;
+  /**
+     * Basket outer width
+     * @exclusiveMinimum 0
+     */
+  basket_width_m?: number;
+  /**
+     * Basket outer depth
+     * @exclusiveMinimum 0
+     */
+  basket_depth_m?: number;
+  /**
+     * Basket outer height
+     * @exclusiveMinimum 0
+     */
+  basket_height_m?: number;
 }
