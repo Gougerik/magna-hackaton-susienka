@@ -4,6 +4,28 @@ All notable changes, grouped by milestone release (`development → main`). Form
 
 ## [Unreleased]
 
+## [M2 – Simulation & AMR] – 2026-11-11
+
+Full MVP: the week is simulated in 60 s steps with AMR requests, slack priority and changeover staging; the six mandatory scenarios run end to end and are visible in the UI. Calculations 6, 8 and 9 are now covered. Smoke test: [`docs/smoke-test-m2.md`](docs/smoke-test-m2.md).
+
+### Added
+- Simulation contract frozen: timeline slots, changeover windows, requests with dispatch / delivery times, KPIs (#14).
+- Week simulation: request at stock position ≤ Min (one AMR batch), minimum AMR fleet from the engine, time-to-stock-out from planned consumption, stock-out time, low stock injected at first use (#15).
+- AMR dispatch by lowest current slack; priority = rank in the open queue at creation (#15).
+- Mix change scenario shifts variant volume in the plan; finding: only the set of variants changes the stack count (#15, assumption 17).
+- Changeover staging: per changed family one stack to the changeover zone before the start and the old one back after, own tier-2 vehicles, prep time scales with families / vehicles (#15).
+- Six mandatory scenarios in `data/scenarios.json` with end-to-end tests; `scenario_id` on simulate, materials, supermarket and line-side (#15, #16).
+- Copilot chat page with tool-call details and offline message, on the stub endpoint (#17).
+- Simulation, changeover and AMR views: timeline with play, stock charts, time-to-stock-out list, day timeline with before / during / after, AMR queue, scenario select, render tests (#19).
+
+### Changed
+- Compact supermarket layout: one two-row block per material family, AMR aisles between lanes – standard plan 104 m² instead of 255 m² (#18).
+- Simulation runtime test bound relaxed for shared CI runners (#20).
+
+### Known limitations
+- Copilot answers come from the stub; the agent loop (MAG-51) was merged early and reverted (#22), it returns in M3.
+- Tier-2 distance (200 m) still to be clarified with the mentors.
+
 ## [M1 – Core calculations] – 2026-11-10
 
 All nine mandatory calculations except the time-based ones (6, 8, 9 come with the simulation in M2) run on the bundled Line 2 data and are visible in the UI. Smoke test: [`docs/smoke-test-m1.md`](docs/smoke-test-m1.md).
@@ -31,5 +53,4 @@ All nine mandatory calculations except the time-based ones (6, 8, 9 come with th
 
 ## Planned releases
 
-- **M2 – Simulation & AMR** (~h10)
 - **M3 – AI copilot** (~h17)

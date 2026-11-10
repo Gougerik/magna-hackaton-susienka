@@ -145,5 +145,189 @@
     "changeoverZone": "Changeover zone",
     "changeoverCapacity": "{stacks, plural, one {# stack} other {# stacks}}",
     "critical": "Critical materials"
+  },
+  "duration": {
+    "minutes": "{minutes} min",
+    "hours": "{hours} h {minutes} min",
+    "days": "{days} d {hours} h"
+  },
+  "simulation": {
+    "loading": "Running the week simulation…",
+    "error": "The simulation could not be run.",
+    "retry": "Try again",
+    "play": "Play",
+    "pause": "Pause",
+    "time": "Time:",
+    "kpis": {
+      "label": "Simulation KPIs",
+      "stockouts": "Stock-outs so far",
+      "stockoutsWeek": "Week: {count, number} ({duration} line stop)",
+      "minSlack": "Lowest slack so far",
+      "minSlackWeek": "Week: {duration}",
+      "openRequests": "Open AMR requests",
+      "openRequestsWeek": "Week max: {max, number}",
+      "utilisation": "AMR utilisation (week)",
+      "utilisationAt": "In transit now: {busy, number} / fleet {fleet, number}"
+    },
+    "chart": {
+      "stock": "Stock (pcs)",
+      "min": "Min {min, number}",
+      "label": "Stock of {material} over the week"
+    },
+    "materials": {
+      "title": "Time to stock-out",
+      "hint": "Materials at the selected time, most urgent first. Tick a material to chart it.",
+      "chart": "Chart",
+      "material": "Material",
+      "stock": "Stock (pcs)",
+      "min": "Min",
+      "timeToStockout": "Time to stock-out",
+      "beyondWeek": "beyond the week",
+      "toggle": "Chart {material}"
+    },
+    "events": {
+      "title": "Events in this hour",
+      "empty": "No changeover, delivery or stock-out in this hour.",
+      "kinds": {
+        "changeover_prep": "Changeover prep",
+        "changeover_start": "Changeover start",
+        "changeover_end": "Changeover end",
+        "request_created": "Request created",
+        "request_dispatched": "Request dispatched",
+        "delivery": "Delivery",
+        "stockout": "Stock-out",
+        "shift_start": "Shift start",
+        "shift_end": "Shift end"
+      }
+    }
+  },
+  "changeover": {
+    "chip": "{time} · {from} → {to}",
+    "empty": "The plan has no changeover in this week.",
+    "gantt": {
+      "label": "Week timeline of production slots and changeovers",
+      "slot": "{variant}: {qty, number} pcs, {start} – {end}",
+      "window": "Changeover {from} → {to} at {time}",
+      "legendProduction": "Production slot (shade = variant)",
+      "legendChangeover": "Changeover window (click for detail)",
+      "legendPrep": "Preparation: new material requested and staged"
+    },
+    "detail": {
+      "title": "{id}: {from} → {to}",
+      "before": "Before",
+      "during": "During",
+      "after": "After",
+      "prepStart": "Preparation start",
+      "prepStartValue": "{time} ({lead} before the changeover)",
+      "newDelivered": "New material in the changeover zone",
+      "deliveredValue": "{time} ({count, plural, one {# request} other {# requests}})",
+      "notYet": "not delivered yet ({count, plural, one {# request} other {# requests}})",
+      "window": "Changeover window",
+      "windowValue": "{start} – {end} ({duration})",
+      "families": "Changed families",
+      "reserve": "Reserve",
+      "oldRemoved": "Old material removed",
+      "running": "Line runs",
+      "requests": "Related AMR requests ({count, number})",
+      "route": "{from} → {to}",
+      "columns": {
+        "id": "Request",
+        "reason": "Reason",
+        "material": "Material",
+        "route": "Route",
+        "created": "Created",
+        "due": "Due",
+        "delivered": "Delivered",
+        "slack": "Slack",
+        "status": "Status"
+      },
+      "reasons": {
+        "replenishment": "Replenishment",
+        "changeover": "New material",
+        "empty_return": "Old material / empties"
+      },
+      "statuses": {
+        "open": "Open",
+        "in_transit": "In transit",
+        "delivered": "Delivered"
+      }
+    }
+  },
+  "scenarios": {
+    "label": "Scenario",
+    "standard": {
+      "name": "Standard plan",
+      "description": "Run the weekly plan at 55 JPH."
+    },
+    "mix_change": {
+      "name": "Mix change",
+      "description": "Shift production volume between variants."
+    },
+    "changeover": {
+      "name": "Changeover",
+      "description": "Switch from one gearbox variant to another."
+    },
+    "below_trigger": {
+      "name": "Below trigger",
+      "description": "Start with a material below its replenishment threshold."
+    },
+    "amr_delay": {
+      "name": "AMR delay",
+      "description": "Increase the transport lead time."
+    },
+    "multi_critical": {
+      "name": "Multiple critical materials",
+      "description": "Handle several urgent materials at once."
+    }
+  },
+  "planUpload": {
+    "label": "Weekly plan (.xlsx)",
+    "submit": "Upload plan",
+    "pending": "Uploading…",
+    "success": "Plan uploaded. Variants: {variants}. Slots: {slots, number}. Total pieces: {quantity, number}."
+  },
+  "amrQueue": {
+    "title": "Request queue",
+    "material": "Material",
+    "reason": "Reason",
+    "stacks": "Stacks",
+    "created": "Created",
+    "due": "Due",
+    "slack": "Slack",
+    "priority": "Priority",
+    "status": "Status",
+    "risk": "Line-stop risk",
+    "empty": "No requests.",
+    "reasons": {
+      "replenishment": "Replenishment",
+      "changeover": "Changeover",
+      "empty_return": "Empty return"
+    },
+    "statuses": {
+      "open": "Open",
+      "in_transit": "In transit",
+      "delivered": "Delivered"
+    }
+  },
+  "copilot": {
+    "emptyTitle": "Ask the logistics copilot",
+    "emptyHint": "It answers with numbers from the calculation engine – pick a question below or type your own.",
+    "suggestionsLabel": "Suggested questions",
+    "suggestions": {
+      "g4Critical": "Why is G4 critical?",
+      "jph60": "What if 60 JPH?",
+      "amrDelay": "What if AMR delay 5 min?"
+    },
+    "inputLabel": "Message to the copilot",
+    "inputPlaceholder": "Ask a what-if question…",
+    "send": "Send",
+    "thinking": "Copilot is thinking…",
+    "you": "You:",
+    "assistant": "Copilot:",
+    "toolCalls": "{count, plural, =1 {# engine call} other {# engine calls}}",
+    "offlineTitle": "Copilot is offline",
+    "offlineDescription": "The local language model is not running. Start Ollama and try again – the calculations on the other pages still work.",
+    "errorTitle": "The copilot could not answer",
+    "errorDescription": "Please try again in a moment."
   }
 }

@@ -12,9 +12,11 @@ from app.domain.models import (
     MaterialPolicy,
     PlanSlot,
     ScenarioParams,
+    SimulationResult,
     SupermarketSummary,
 )
-from app.engine.consumption import average_demand_per_h
+from app.engine.consumption import average_demand_per_h, expand_plan
+from app.engine.fleet import amr_fleet, amr_trips_per_h
 from app.engine.layout import supermarket_layout
 from app.engine.line_side import (
     changeover_zone_families,
@@ -79,3 +81,27 @@ def line_side(
         return []
     upcoming = sequence[1] if len(sequence) > 1 else None
     return line_side_slots(sequence[0], upcoming, plan, bom, params)
+
+
+def simulation(
+    plan: list[PlanSlot],
+    bom: list[BomLine],
+    materials: list[Material],
+    params: ScenarioParams,
+    *,
+    low_stock_materials: list[str] | None = None,
+    low_stock_ratio: float = 1.0,
+) -> SimulationResult:
+    """Week simulation with the minimum AMR fleet; some materials may start below Min."""
+    from app.sim.simulation import simulate
+
+    policies = material_policies(plan, bom, materials, params)
+    fleet = max(1, amr_fleet(amr_trips_per_h(policies, params), params))
+    low = {
+        p.id: p.min * low_stock_ratio
+        for p in policies
+        if p.id in (low_stock_materials or [])
+    }
+    return simulate(
+        expand_plan(plan, params), bom, policies, fleet, params, low_stock=low
+    )

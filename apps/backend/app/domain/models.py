@@ -76,6 +76,9 @@ class ScenarioParams(BaseModel):
     tier2_distance_m: float = Field(
         200, ge=0, description="Line-2 SM to point of use, one way (to clarify)"
     )
+    tier2_fleet: int = Field(
+        1, ge=1, description="Vehicles for tier-2 moves Line-2 SM ↔ line (changeovers)"
+    )
     amr_utilisation: float = Field(
         0.85, gt=0, le=1, description="Planned AMR utilisation"
     )
@@ -182,11 +185,25 @@ class AmrRequest(BaseModel):
         description="time_to_stockout − lead time; < 0 = line-stop risk"
     )
     priority: int = Field(description="1 = most urgent")
-    status: Literal["open", "in_transit", "delivered"]
+    status: Literal["open", "in_transit", "delivered"] = Field(
+        description="Status at the end of the horizon"
+    )
+    dispatched_s: float | None = Field(
+        default=None, description="AMR picked the request up"
+    )
+    delivered_s: float | None = Field(
+        default=None, description="Material arrived at the destination"
+    )
+    changeover_id: str | None = Field(
+        default=None, description="Changeover window this request prepares or clears"
+    )
 
 
 class MaterialSeries(BaseModel):
     material: str
+    family: str
+    min: int = Field(description="Reorder trigger, pieces (chart reference line)")
+    max: int = Field(description="Stock after replenishment, pieces")
     stock: list[float] = Field(description="Pieces at each `t_s` sample")
     time_to_stockout_s: list[float] = Field(
         description="Capped at the simulation horizon"
@@ -196,9 +213,11 @@ class MaterialSeries(BaseModel):
 class SimEvent(BaseModel):
     t_s: float
     kind: Literal[
+        "changeover_prep",
         "changeover_start",
         "changeover_end",
         "request_created",
+        "request_dispatched",
         "delivery",
         "stockout",
         "shift_start",
@@ -211,9 +230,42 @@ class SimEvent(BaseModel):
 
 class SimKpis(BaseModel):
     stockouts: int
+    stockout_s: float = Field(description="Total line-stop time caused by stock-outs")
+    requests_total: int
+    line_stop_risks: int = Field(description="Requests created with slack_s < 0")
     min_slack_s: float
     max_open_requests: int
+    amr_fleet: int
     amr_utilisation: float
+
+
+class TimelineSlot(BaseModel):
+    """Production or changeover block of the line (Gantt rows)."""
+
+    start_s: float
+    end_s: float
+    kind: Literal["production", "changeover"]
+    variant: str = Field(description="Variant produced, or the target of a changeover")
+    qty: float = Field(description="Gearboxes built, 0 for changeover")
+
+
+class ChangeoverWindow(BaseModel):
+    """Changeover between two variants (mandatory calculation 8)."""
+
+    id: str
+    from_variant: str
+    to_variant: str
+    prep_start_s: float = Field(
+        description="Staging starts: start − reserve − ceil(families / AMRs) × tier-2 cycle"
+    )
+    start_s: float
+    end_s: float
+    changed_families: list[str] = Field(
+        description="Families whose material changes; staged in the changeover zone"
+    )
+    request_ids: list[str] = Field(
+        description="AMR requests delivering new / removing old material"
+    )
 
 
 class SimulateRequest(BaseModel):
@@ -233,6 +285,8 @@ class SimulationResult(BaseModel):
     series: list[MaterialSeries]
     events: list[SimEvent]
     requests: list[AmrRequest]
+    timeline: list[TimelineSlot]
+    changeovers: list[ChangeoverWindow]
     kpis: SimKpis
 
 
@@ -243,6 +297,25 @@ class Scenario(BaseModel):
     name: str
     description: str
     params: ScenarioParams
+    mix_from_variant: str | None = Field(
+        default=None, description="Mix change: variant type that loses volume"
+    )
+    mix_to_variant: str | None = Field(
+        default=None, description="Mix change: variant type that gains the volume"
+    )
+    mix_share: float = Field(
+        default=0, ge=0, le=1, description="Share of `mix_from_variant` volume moved"
+    )
+    low_stock_materials: list[str] = Field(
+        default_factory=list,
+        description="Below trigger: materials found below Min when the line first uses them",
+    )
+    low_stock_ratio: float = Field(
+        default=1,
+        ge=0,
+        le=1,
+        description="Stock of each `low_stock_materials` entry as a share of Min",
+    )
 
 
 class PlanUploadResult(BaseModel):

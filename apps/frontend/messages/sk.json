@@ -145,5 +145,189 @@
     "changeoverZone": "Prestavbová zóna",
     "changeoverCapacity": "{stacks, plural, one {# štapeľ} few {# štaple} other {# štapľov}}",
     "critical": "Kritické materiály"
+  },
+  "duration": {
+    "minutes": "{minutes} min",
+    "hours": "{hours} h {minutes} min",
+    "days": "{days} d {hours} h"
+  },
+  "simulation": {
+    "loading": "Prebieha týždenná simulácia…",
+    "error": "Simuláciu sa nepodarilo spustiť.",
+    "retry": "Skúsiť znova",
+    "play": "Prehrať",
+    "pause": "Pozastaviť",
+    "time": "Čas:",
+    "kpis": {
+      "label": "KPI simulácie",
+      "stockouts": "Výpadky zásob doteraz",
+      "stockoutsWeek": "Týždeň: {count, number} ({duration} stoja linky)",
+      "minSlack": "Najnižšia rezerva doteraz",
+      "minSlackWeek": "Týždeň: {duration}",
+      "openRequests": "Otvorené AMR požiadavky",
+      "openRequestsWeek": "Max. za týždeň: {max, number}",
+      "utilisation": "Vyťaženie AMR (týždeň)",
+      "utilisationAt": "Práve na ceste: {busy, number} / flotila {fleet, number}"
+    },
+    "chart": {
+      "stock": "Zásoba (ks)",
+      "min": "Min {min, number}",
+      "label": "Zásoba {material} počas týždňa"
+    },
+    "materials": {
+      "title": "Čas do vyčerpania",
+      "hint": "Materiály vo zvolenom čase, najnaliehavejšie navrchu. Zaškrtnutý materiál sa zobrazí v grafe.",
+      "chart": "Graf",
+      "material": "Materiál",
+      "stock": "Zásoba (ks)",
+      "min": "Min",
+      "timeToStockout": "Čas do vyčerpania",
+      "beyondWeek": "po konci týždňa",
+      "toggle": "Graf pre {material}"
+    },
+    "events": {
+      "title": "Udalosti v tejto hodine",
+      "empty": "V tejto hodine nie je prestavba, dodávka ani výpadok.",
+      "kinds": {
+        "changeover_prep": "Príprava prestavby",
+        "changeover_start": "Začiatok prestavby",
+        "changeover_end": "Koniec prestavby",
+        "request_created": "Požiadavka vytvorená",
+        "request_dispatched": "Požiadavka odoslaná",
+        "delivery": "Dodávka",
+        "stockout": "Výpadok zásoby",
+        "shift_start": "Začiatok zmeny",
+        "shift_end": "Koniec zmeny"
+      }
+    }
+  },
+  "changeover": {
+    "chip": "{time} · {from} → {to}",
+    "empty": "Plán v tomto týždni nemá žiadnu prestavbu.",
+    "gantt": {
+      "label": "Týždenná časová os výroby a prestavieb",
+      "slot": "{variant}: {qty, number} ks, {start} – {end}",
+      "window": "Prestavba {from} → {to} o {time}",
+      "legendProduction": "Výroba (odtieň = variant)",
+      "legendChangeover": "Okno prestavby (kliknutím detail)",
+      "legendPrep": "Príprava: nový materiál objednaný a pripravený"
+    },
+    "detail": {
+      "title": "{id}: {from} → {to}",
+      "before": "Pred",
+      "during": "Počas",
+      "after": "Po",
+      "prepStart": "Začiatok prípravy",
+      "prepStartValue": "{time} ({lead} pred prestavbou)",
+      "newDelivered": "Nový materiál v prestavbovej zóne",
+      "deliveredValue": "{time} ({count, plural, one {# požiadavka} few {# požiadavky} other {# požiadaviek}})",
+      "notYet": "zatiaľ nedodaný ({count, plural, one {# požiadavka} few {# požiadavky} other {# požiadaviek}})",
+      "window": "Okno prestavby",
+      "windowValue": "{start} – {end} ({duration})",
+      "families": "Menené rodiny",
+      "reserve": "Rezerva",
+      "oldRemoved": "Starý materiál odvezený",
+      "running": "Linka vyrába",
+      "requests": "Súvisiace AMR požiadavky ({count, number})",
+      "route": "{from} → {to}",
+      "columns": {
+        "id": "Požiadavka",
+        "reason": "Dôvod",
+        "material": "Materiál",
+        "route": "Trasa",
+        "created": "Vytvorená",
+        "due": "Termín",
+        "delivered": "Dodaná",
+        "slack": "Rezerva",
+        "status": "Stav"
+      },
+      "reasons": {
+        "replenishment": "Doplnenie",
+        "changeover": "Nový materiál",
+        "empty_return": "Starý materiál / prázdne"
+      },
+      "statuses": {
+        "open": "Otvorená",
+        "in_transit": "Na ceste",
+        "delivered": "Dodaná"
+      }
+    }
+  },
+  "scenarios": {
+    "label": "Scenár",
+    "standard": {
+      "name": "Štandardný plán",
+      "description": "Spustite týždenný plán pri 55 JPH."
+    },
+    "mix_change": {
+      "name": "Zmena mixu",
+      "description": "Presuňte objem výroby medzi variantmi."
+    },
+    "changeover": {
+      "name": "Prestavba",
+      "description": "Prejdite na iný variant prevodovky."
+    },
+    "below_trigger": {
+      "name": "Pod hranicou doplnenia",
+      "description": "Začnite so zásobou materiálu pod hranicou doplnenia."
+    },
+    "amr_delay": {
+      "name": "Oneskorenie AMR",
+      "description": "Predĺžte čas prepravy."
+    },
+    "multi_critical": {
+      "name": "Viac kritických materiálov",
+      "description": "Riešte viacero urgentných materiálov naraz."
+    }
+  },
+  "planUpload": {
+    "label": "Týždenný plán (.xlsx)",
+    "submit": "Nahrať plán",
+    "pending": "Nahrávam…",
+    "success": "Plán nahratý. Varianty: {variants}. Intervaly: {slots, number}. Spolu kusov: {quantity, number}."
+  },
+  "amrQueue": {
+    "title": "Front požiadaviek",
+    "material": "Materiál",
+    "reason": "Dôvod",
+    "stacks": "Štaple",
+    "created": "Vytvorené",
+    "due": "Termín",
+    "slack": "Časová rezerva",
+    "priority": "Priorita",
+    "status": "Stav",
+    "risk": "Riziko zastavenia linky",
+    "empty": "Žiadne požiadavky.",
+    "reasons": {
+      "replenishment": "Doplnenie",
+      "changeover": "Prestavba",
+      "empty_return": "Návrat prázdnych štapľov"
+    },
+    "statuses": {
+      "open": "Otvorená",
+      "in_transit": "Na ceste",
+      "delivered": "Doručená"
+    }
+  },
+  "copilot": {
+    "emptyTitle": "Opýtajte sa logistického copilota",
+    "emptyHint": "Odpovedá číslami z výpočtového enginu – vyberte otázku nižšie alebo napíšte vlastnú.",
+    "suggestionsLabel": "Navrhované otázky",
+    "suggestions": {
+      "g4Critical": "Prečo je G4 kritický?",
+      "jph60": "Čo ak bude 60 JPH?",
+      "amrDelay": "Čo ak bude meškanie AMR 5 min?"
+    },
+    "inputLabel": "Správa pre copilota",
+    "inputPlaceholder": "Položte otázku „čo ak“…",
+    "send": "Odoslať",
+    "thinking": "Copilot premýšľa…",
+    "you": "Vy:",
+    "assistant": "Copilot:",
+    "toolCalls": "{count, plural, one {# volanie enginu} few {# volania enginu} other {# volaní enginu}}",
+    "offlineTitle": "Copilot je offline",
+    "offlineDescription": "Lokálny jazykový model nebeží. Spustite Ollamu a skúste znova – výpočty na ostatných stránkach fungujú.",
+    "errorTitle": "Copilot nevedel odpovedať",
+    "errorDescription": "Skúste to o chvíľu znova."
   }
 }

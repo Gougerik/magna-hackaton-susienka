@@ -26,6 +26,9 @@ const kindColor: Record<SupermarketPositionKind, string> = {
   changeover: 'var(--chart-1)',
 }
 
+// Room above the first lane for its family labels (font 0.16 m).
+const LABEL_MARGIN_M = 0.25
+
 const kindKeys: SupermarketPositionKind[] = ['full', 'empty', 'changeover']
 
 export const SupermarketLayoutSvg = ({
@@ -40,22 +43,25 @@ export const SupermarketLayoutSvg = ({
     () => new Map(materials.map((material) => [material.id, material])),
     [materials],
   )
-  const familyLabels = useMemo(
-    () =>
-      layout
-        .filter((position) => position.material)
-        .filter(
-          (position, index, positions) =>
-            positions.findIndex(
-              (candidate) => candidate.material === position.material,
-            ) === index,
-        )
-        .map((position) => ({
-          family: materialById.get(position.material ?? '')?.family,
-          y: position.y + position.depth / 2,
-        })),
-    [layout, materialById],
-  )
+  // One label per family block (MAG-44 grid): above its top-left position.
+  const familyLabels = useMemo(() => {
+    const blocks = new Map<string, { x: number; y: number }>()
+
+    for (const position of layout) {
+      const family = materialById.get(position.material ?? '')?.family
+
+      if (!family) continue
+
+      const block = blocks.get(family)
+
+      blocks.set(family, {
+        x: Math.min(block?.x ?? Infinity, position.x),
+        y: Math.min(block?.y ?? Infinity, position.y),
+      })
+    }
+
+    return [...blocks].map(([family, { x, y }]) => ({ family, x, y: y - 0.05 }))
+  }, [layout, materialById])
   const hoveredMaterial = hovered?.material
     ? materialById.get(hovered.material)
     : undefined
@@ -78,7 +84,7 @@ export const SupermarketLayoutSvg = ({
         aria-label={t('svgLabel')}
         className="h-auto w-full rounded border bg-muted"
         role="img"
-        viewBox={`-1 0 ${summary.width_m + 1} ${summary.depth_m}`}
+        viewBox={`0 ${-LABEL_MARGIN_M} ${summary.width_m} ${summary.depth_m + LABEL_MARGIN_M}`}
       >
         <rect
           fill="var(--background)"
@@ -92,8 +98,8 @@ export const SupermarketLayoutSvg = ({
           <text
             fill="var(--foreground)"
             fontSize="0.16"
-            key={`${label.family}-${label.y}`}
-            x="-0.95"
+            key={label.family}
+            x={label.x}
             y={label.y}
           >
             {label.family}
@@ -152,20 +158,20 @@ export const SupermarketLayout = ({
   return (
     <section aria-labelledby="layout-heading" className="space-y-4">
       <div>
-        <h2 className="text-xl font-semibold" id="layout-heading">
+        <h3 className="text-lg font-semibold" id="layout-heading">
           {t('title')}
-        </h2>
-        <p className="text-sm text-slate-600">{t('description')}</p>
+        </h3>
+        <p className="text-sm text-muted-foreground">{t('description')}</p>
       </div>
       <dl className="grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
         <div>
-          <dt className="text-slate-600">{t('positions')}</dt>
+          <dt className="text-muted-foreground">{t('positions')}</dt>
           <dd className="font-semibold">
             {formatInteger(summary.positions, locale)}
           </dd>
         </div>
         <div>
-          <dt className="text-slate-600">{t('dimensions')}</dt>
+          <dt className="text-muted-foreground">{t('dimensions')}</dt>
           <dd className="font-semibold">
             {t('dimensionValue', {
               depth: formatDecimal(summary.depth_m, locale),
@@ -174,7 +180,7 @@ export const SupermarketLayout = ({
           </dd>
         </div>
         <div>
-          <dt className="text-slate-600">{t('area')}</dt>
+          <dt className="text-muted-foreground">{t('area')}</dt>
           <dd className="font-semibold">
             {t('areaValue', { area: formatDecimal(summary.area_m2, locale) })}
           </dd>

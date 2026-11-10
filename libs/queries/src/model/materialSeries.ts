@@ -7,6 +7,11 @@
 
 export interface MaterialSeries {
   material: string;
+  family: string;
+  /** Reorder trigger, pieces (chart reference line) */
+  min: number;
+  /** Stock after replenishment, pieces */
+  max: number;
   /** Pieces at each `t_s` sample */
   stock: number[];
   /** Capped at the simulation horizon */

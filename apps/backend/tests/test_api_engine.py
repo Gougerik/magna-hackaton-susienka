@@ -91,3 +91,46 @@ def test_engine_does_not_import_fastapi():
             assert not any(
                 n.split(".")[0] in {"fastapi", "starlette"} for n in names
             ), path
+
+
+def test_mix_change_scenario_reduces_stacks_and_area(client):
+    std = client.get("/api/supermarket").json()
+    mix = client.get("/api/supermarket", params={"scenario_id": "mix_change"}).json()
+    assert std["positions"] == 138
+    assert 1 / 3 <= std["width_m"] / std["depth_m"] <= 3
+    assert mix["positions"] == 92
+    assert mix["area_m2"] < std["area_m2"]
+    full = sum(
+        m["stacks_full"]
+        for m in client.get(
+            "/api/materials", params={"scenario_id": "mix_change"}
+        ).json()
+    )
+    assert full == 54
+    ids = {
+        m["id"]
+        for m in client.get(
+            "/api/materials", params={"scenario_id": "mix_change"}
+        ).json()
+    }
+    assert "IS2 (2_46)" not in ids
+
+
+def test_scenario_id_then_explicit_params_on_engine_routes(client):
+    body = client.get(
+        "/api/supermarket", params={"scenario_id": "amr_delay", "jph": 200}
+    ).json()
+    assert body["amr_cycle_s"] == 420 + 300
+    assert body["amr_fleet"] >= 2
+
+
+def test_unknown_scenario_on_engine_route_404(client):
+    assert (
+        client.get("/api/materials", params={"scenario_id": "nope"}).status_code == 404
+    )
+
+
+def test_simulate_mix_change_runs_on_shifted_plan(client):
+    body = client.post("/api/simulate", json={"scenario_id": "mix_change"}).json()
+    assert "46 N2" not in {s["variant"] for s in body["timeline"]}
+    assert body["kpis"]["stockouts"] == 0

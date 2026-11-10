@@ -50,16 +50,16 @@ Models: `apps/backend/app/domain/models.py`. Schema: `apps/backend/openapi.json`
 | GET | `/api/materials` | `listMaterials` | `MaterialPolicy[]` – demand, LT, LT demand, SS, Min, Max, stacks full/empty for every material the plan consumes |
 | GET | `/api/supermarket` | `getSupermarket` | `SupermarketSummary` – positions, area, AMR fleet, layout positions incl. changeover staging |
 | GET | `/api/line-side` | `listLineSideSlots` | `LineSideSlot[]` – 13 family slots + changeover zone at plan start (first variant running, second prepared) |
-| POST | `/api/simulate` | `simulate` | `SimulationResult` – sampled time series, events, AMR requests, KPIs (*stub*) |
-| GET | `/api/scenarios` | `listScenarios` | `Scenario[]` – six mandatory test scenarios from `data/scenarios.json` |
+| POST | `/api/simulate` | `simulate` | `SimulationResult` – sampled stock / time-to-stockout series (with Min/Max), events, AMR requests, production + changeover timeline, changeover windows, KPIs – fixed 60 s step simulation (`app/sim/simulation.py`), sampled every 15 min |
+| GET | `/api/scenarios` | `listScenarios` | `Scenario[]` – six mandatory test scenarios from `data/scenarios.json` (params + optional mix shift and low start stock) |
 | POST | `/api/plan/upload` | `uploadPlan` | `PlanUploadResult` – multipart `file` (.xlsx only), imported variants, counts and warnings |
 | POST | `/api/chat` | `chat` | `ChatResponse` – answer + executed tool calls (*stub*) |
 
-GET calculation endpoints take every `ScenarioParams` field as an optional query parameter (defaults = assignment values). `POST /api/simulate` takes `{scenario_id?, params}`: scenario params first, then fields the client explicitly sent override them.
+GET calculation endpoints take every `ScenarioParams` field as an optional query parameter (defaults = assignment values) plus optional `scenario_id` (scenario params and mix change applied first, explicit query fields override). `POST /api/simulate` takes `{scenario_id?, params}`: scenario params first, then fields the client explicitly sent override them.
 
 ## Data model (main entities)
 
-`Variant(type, drive)` · `Material(id, family, pcs_per_stack)` · `BomLine(variant, family, material, qty)` · `PlanSlot(line, day, shift, seq, variant, qty)` · `LogisticsParams` · `MaterialPolicy` · `SupermarketPosition(x, y, kind, material)` · `LineSideSlot` · `AmrRequest(id, material, from, to, stacks, created, due, priority, status)` · `SimulationResult`.
+`Variant(type, drive)` · `Material(id, family, pcs_per_stack)` · `BomLine(variant, family, material, qty)` · `PlanSlot(line, day, shift, seq, variant, qty)` · `ScenarioParams` · `MaterialPolicy` · `SupermarketPosition(x, y, kind, material)` · `LineSideSlot` · `AmrRequest(id, material, source, destination, stacks, reason, created_s, due_s, slack_s, priority, status, dispatched_s, delivered_s, changeover_id)` · `TimelineSlot(start_s, end_s, kind, variant, qty)` · `ChangeoverWindow(id, from_variant, to_variant, prep_start_s, start_s, end_s, changed_families, request_ids)` · `Scenario(id, params, mix_from_variant, mix_to_variant, mix_share, low_stock_materials, low_stock_ratio)` · `SimulationResult`.
 
 Units inside the backend: seconds, pieces, metres.
 

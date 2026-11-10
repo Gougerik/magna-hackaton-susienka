@@ -126,7 +126,30 @@ def test_every_route_has_explicit_operation_id():
 
 def test_simulate_explicit_default_overrides_scenario():
     body = client.post(
-        "/api/simulate", json={"scenario_id": "multi_critical", "params": {"jph": 55}}
+        "/api/simulate", json={"scenario_id": "changeover", "params": {"jph": 55}}
     ).json()
     assert body["params"]["jph"] == 55
-    assert body["params"]["amr_utilisation"] == 0.6
+    assert body["params"]["changeover_reserve_s"] == 600
+
+
+def test_simulate_returns_timeline_and_changeovers():
+    body = client.post("/api/simulate", json={}).json()
+    assert {"timeline", "changeovers", "requests", "kpis"} <= body.keys()
+    assert {s["kind"] for s in body["timeline"]} == {"production", "changeover"}
+    first = body["changeovers"][0]
+    assert (first["from_variant"], first["to_variant"]) == ("56 N2", "56 C2")
+    assert first["prep_start_s"] < first["start_s"] < first["end_s"]
+    assert first["changed_families"] == ["OS1", "OS2"]
+    ids = {r["id"] for r in body["requests"]}
+    assert set(first["request_ids"]) <= ids
+    series = body["series"][0]
+    assert series["min"] <= series["max"]
+
+
+def test_simulate_below_trigger_creates_line_stop_risk():
+    body = client.post("/api/simulate", json={"scenario_id": "below_trigger"}).json()
+    risky = [r for r in body["requests"] if r["slack_s"] < 0]
+    assert risky
+    assert risky[0]["material"] == "G4 (2_56)"
+    assert risky[0]["priority"] == 1
+    assert body["kpis"]["line_stop_risks"] == len(risky)

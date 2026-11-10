@@ -5,6 +5,9 @@
  * OpenAPI spec version: 0.1.0
  */
 
+/**
+ * Status at the end of the horizon
+ */
 export type AmrRequestStatus = typeof AmrRequestStatus[keyof typeof AmrRequestStatus];
 
 

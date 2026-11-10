@@ -14,4 +14,22 @@ export interface Scenario {
   name: string;
   description: string;
   params: ScenarioParams;
+  /** Mix change: variant type that loses volume */
+  mix_from_variant?: string | null;
+  /** Mix change: variant type that gains the volume */
+  mix_to_variant?: string | null;
+  /**
+     * Share of `mix_from_variant` volume moved
+     * @minimum 0
+     * @maximum 1
+     */
+  mix_share?: number;
+  /** Below trigger: materials found below Min when the line first uses them */
+  low_stock_materials?: string[];
+  /**
+     * Stock of each `low_stock_materials` entry as a share of Min
+     * @minimum 0
+     * @maximum 1
+     */
+  low_stock_ratio?: number;
 }
