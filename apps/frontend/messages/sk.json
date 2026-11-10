@@ -1,0 +1,10 @@
+{
+  "app": {
+    "title": "Inteligentný logistický supermarket"
+  },
+  "header": {
+    "languageLabel": "Jazyk",
+    "languageSk": "Slovenčina",
+    "languageEn": "Angličtina"
+  }
+}

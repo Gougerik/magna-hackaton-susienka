@@ -1,0 +1,10 @@
+{
+  "app": {
+    "title": "Intelligent logistic supermarket"
+  },
+  "header": {
+    "languageLabel": "Language",
+    "languageSk": "Slovak",
+    "languageEn": "English"
+  }
+}

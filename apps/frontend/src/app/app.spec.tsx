@@ -1,7 +1,8 @@
 import { QueryClientProvider } from '@tanstack/react-query'
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 
 import App from '@/app/app'
+import { LOCALE_STORAGE_KEY } from '@/lib/locale'
 import { createQueryClient } from '@/lib/query-client'
 
 const materials = [
@@ -22,6 +23,7 @@ const materials = [
 
 describe('App', () => {
   beforeEach(() => {
+    window.localStorage.clear()
     vi.stubGlobal(
       'fetch',
       vi.fn(async () =>
@@ -44,7 +46,9 @@ describe('App', () => {
     )
 
     expect(
-      screen.getByRole('heading', { name: 'Intelligent logistic supermarket' }),
+      screen.getByRole('heading', {
+        name: 'Inteligentný logistický supermarket',
+      }),
     ).toBeTruthy()
     expect(
       await screen.findByText(/IS2 \(2_56\) · min 24 · max 72/),
@@ -53,5 +57,22 @@ describe('App', () => {
       '/api/materials',
       expect.objectContaining({ method: 'GET' }),
     )
+  })
+
+  it('switches the locale and remembers the selection', () => {
+    render(
+      <QueryClientProvider client={createQueryClient()}>
+        <App />
+      </QueryClientProvider>,
+    )
+
+    fireEvent.change(screen.getByLabelText('Jazyk'), {
+      target: { value: 'en' },
+    })
+
+    expect(
+      screen.getByRole('heading', { name: 'Intelligent logistic supermarket' }),
+    ).toBeTruthy()
+    expect(window.localStorage.getItem(LOCALE_STORAGE_KEY)).toBe('en')
   })
 })

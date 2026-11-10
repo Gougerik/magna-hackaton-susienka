@@ -3,7 +3,8 @@
   "version": "0.0.1",
   "private": true,
   "dependencies": {
-    "@magna/queries": "workspace:*"
+    "@magna/queries": "workspace:*",
+    "use-intl": "^4.14.9"
   },
   "nx": {
     "name": "frontend",
