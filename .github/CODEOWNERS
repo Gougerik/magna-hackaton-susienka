@@ -1,0 +1,8 @@
+# Master reviewers (see .claude/skills/commit/SKILL.md, docs/decisions.md D12).
+# Both leads own everything so a lead's own PR can be approved by the other lead.
+# Preferred reviewer: backend → @Gougerik (Lead BE), frontend → @Fragalisious (Lead FE).
+*                   @Gougerik @Fragalisious
+
+/apps/backend/      @Gougerik @Fragalisious
+/apps/frontend/     @Fragalisious @Gougerik
+/libs/              @Fragalisious @Gougerik

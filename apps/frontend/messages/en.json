@@ -1,0 +1,149 @@
+{
+  "app": {
+    "title": "Intelligent logistic supermarket"
+  },
+  "header": {
+    "languageLabel": "Language",
+    "languageSk": "Slovak",
+    "languageEn": "English",
+    "navLabel": "Main navigation"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "layout": "Layout",
+    "simulation": "Simulation",
+    "changeover": "Changeover",
+    "amr": "AMR",
+    "copilot": "Copilot"
+  },
+  "pages": {
+    "dashboard": {
+      "title": "Dashboard",
+      "description": "Consumption, Min/Max, safety stock and stack counts per material."
+    },
+    "layout": {
+      "title": "Supermarket layout",
+      "description": "Generated layout of the Line 2 supermarket and material flow to the line."
+    },
+    "simulation": {
+      "title": "Week simulation",
+      "description": "Stock levels and time to stock-out over the week."
+    },
+    "changeover": {
+      "title": "Changeover",
+      "description": "Removal of old material, delivery of new material and reserve between variants."
+    },
+    "amr": {
+      "title": "AMR requests",
+      "description": "Transport requests prioritised by time to stock-out."
+    },
+    "copilot": {
+      "title": "Logistics copilot",
+      "description": "Ask what-if questions answered by the calculation engine."
+    },
+    "placeholder": "Coming soon."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "backHome": "Back to dashboard"
+  },
+  "errors": {
+    "boundaryTitle": "Something went wrong",
+    "boundaryDescription": "The page could not be displayed. Reload it or go back to the dashboard.",
+    "reload": "Reload",
+    "apiTitle": "Request to the server failed",
+    "apiStatus": "Server responded with status {status}.",
+    "apiNetwork": "The server is not reachable. Is the backend running?"
+  },
+  "materials": {
+    "title": "Material stock policy",
+    "description": "Consumption, replenishment trigger, and stack capacity for Line 2.",
+    "loading": "Loading material stock policy…",
+    "error": "Material stock policy could not be loaded.",
+    "filterLabel": "Material family",
+    "allFamilies": "All families",
+    "columns": {
+      "material": "Material",
+      "family": "Family",
+      "demandPerHour": "Demand/h",
+      "leadTime": "LT (s)",
+      "leadTimeDemand": "LT consumption",
+      "safetyStock": "Safety stock",
+      "min": "Min trigger",
+      "max": "Max",
+      "piecesPerStack": "Pieces/stack",
+      "fullStacks": "Full stacks",
+      "emptyStacks": "Empty stacks"
+    },
+    "formulas": {
+      "material": "Mapped material identifier.",
+      "family": "Material family from the variant-material mapping.",
+      "demandPerHour": "Average consumption in pieces per hour for the production mix.",
+      "leadTime": "AMR replenishment lead time in seconds.",
+      "leadTimeDemand": "d × LT, consumption during the replenishment lead time.",
+      "safetyStock": "SS = z × σLT × d.",
+      "min": "Min = ceil((d × LT + SS) / pieces per stack) × pieces per stack.",
+      "max": "Max = Min + replenishment batch, rounded up to full stacks.",
+      "piecesPerStack": "Pieces that fit in one stack from the existing supermarket source.",
+      "fullStacks": "ceil(Max / pieces per stack).",
+      "emptyStacks": "Reserved returning empty-stack positions."
+    }
+  },
+  "layout": {
+    "title": "Line 2 supermarket layout",
+    "description": "Generated from calculated full and empty stack positions.",
+    "loading": "Loading supermarket layout…",
+    "error": "Supermarket layout could not be loaded.",
+    "positions": "Positions",
+    "dimensions": "Dimensions",
+    "area": "Total area",
+    "dimensionValue": "{width} × {depth} m",
+    "areaValue": "{area} m²",
+    "svgLabel": "Generated Line 2 supermarket layout",
+    "legend": {
+      "full": "Full stack",
+      "empty": "Empty stack",
+      "changeover": "Changeover zone"
+    },
+    "hoverHint": "Hover a material position for stock details.",
+    "hoverDetail": "{material}: {stacks} full stacks, Min {min}, Max {max}."
+  },
+  "flow": {
+    "title": "Material flow to Line 2",
+    "description": "Each family slot shows the active variant’s material and its planned average flow.",
+    "loading": "Loading material flow…",
+    "error": "Material flow could not be loaded.",
+    "existing": "Existing supermarket",
+    "lineSupermarket": "Line 2 supermarket",
+    "pointsOfUse": "Line 2 points of use",
+    "route": "AMR · {distance} m",
+    "return": "Empty-stack return",
+    "shortHop": "{distance} m · {rate} stacks/h",
+    "changeover": "Changeover zone",
+    "capacity": "Capacity: {stacks, number} stacks",
+    "activeVariant": "Active: {variant}",
+    "nextVariant": "Next: {variant}",
+    "unknown": "—",
+    "unassigned": "No active material"
+  },
+  "dashboard": {
+    "title": "Recalculation parameters",
+    "reset": "Reset defaults",
+    "jph": "Line rate (JPH)",
+    "availability": "Availability",
+    "sigma": "Lead-time variation ratio",
+    "speed": "AMR speed (m/s)",
+    "handling": "Handling time (s)",
+    "distance": "AMR distance (m)",
+    "kpis": "Key performance indicators",
+    "stacks": "Stack positions",
+    "stacksValue": "{full} full / {empty} empty",
+    "area": "Supermarket area",
+    "areaValue": "{area} m²",
+    "fleet": "AMR fleet",
+    "lineSide": "Line-side positions",
+    "changeoverZone": "Changeover zone",
+    "changeoverCapacity": "{stacks, plural, one {# stack} other {# stacks}}",
+    "critical": "Critical materials"
+  }
+}

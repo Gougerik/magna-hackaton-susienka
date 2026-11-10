@@ -1,0 +1,38 @@
+[
+  {
+    "id": "standard",
+    "name": "Standard plan",
+    "description": "Bundled Line 2 weekly plan at 55 JPH with default AMR parameters.",
+    "params": {}
+  },
+  {
+    "id": "mix_change",
+    "name": "Mix change",
+    "description": "Share of the dominant variant moved to another variant; shows the impact on stack count and area.",
+    "params": {}
+  },
+  {
+    "id": "changeover",
+    "name": "Changeover between two variants",
+    "description": "Focus on one changeover: old material removed, new material delivered and reserved in the changeover zone.",
+    "params": {}
+  },
+  {
+    "id": "below_trigger",
+    "name": "Stock below trigger",
+    "description": "Initial stock of one material starts below Min; a prioritised AMR request must be created immediately.",
+    "params": {}
+  },
+  {
+    "id": "amr_delay",
+    "name": "AMR delay",
+    "description": "Every AMR trip takes 5 minutes longer; lead time, safety stock and Min grow.",
+    "params": { "amr_delay_s": 300 }
+  },
+  {
+    "id": "multi_critical",
+    "name": "Several critical materials",
+    "description": "Higher line rate and fewer AMRs available; several materials compete for transport at once.",
+    "params": { "jph": 60, "amr_utilisation": 0.6 }
+  }
+]

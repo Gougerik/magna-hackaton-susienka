@@ -1,20 +1,27 @@
 ---
 name: commit
-description: 'Use whenever creating a git commit, naming a branch, or writing a PR title/description in this repo. Defines the team-wide Conventional Commits format (types, allowed scopes, subject rules, Linear issue footer, AI co-author trailer), branch model (feature → development via squash, development → main via merge commit) and PR conventions. Shared reference for all team members and AI tools (Claude Code, Codex, Cursor…).'
+description: 'Use whenever creating a git commit, naming a branch, or writing a PR title/description in this repo. Defines the team-wide Conventional Commits format (types, allowed scopes, subject rules, Linear issue footer, AI co-author trailer), branch model (one Linear project = one feat/<project> branch → development via lead review + merge commit, development → main via merge commit; detailed body required on every commit) and PR conventions. Shared reference for all team members and AI tools (Claude Code, Codex, Cursor…).'
 ---
 
 # Commit & PR conventions (team 9)
 
 One format for all 4 team members and every AI agent. Commit messages and PR titles are written in **English**.
 
+**Organizer rules (Magna hackathon) – the jury reads the git history:**
+- every commit has a **detailed description** (body) – no subject-only commits;
+- commit and **push regularly** (at least once per hour of work per person) – history must show continuous progress;
+- no secrets, no unreviewed generated code in commits;
+- the repository is also submitted as a `.zip` at the end – everything must be in git.
+- History is preserved: project PRs are merged with a **merge commit** (no squash) so every commit keeps its time and message.
+
 ## 1. Commit message format
 
 ```
 <type>(<scope>): <subject>
 
-[optional body – WHY, not a diff recap]
+<body – REQUIRED: what changed and why, 2–6 lines>
 
-[optional footer]
+<footer>
 Refs: MAG-12
 Co-Authored-By: <AI model> <noreply@…>     # only for AI-authored commits
 ```
@@ -57,14 +64,16 @@ Co-Authored-By: <AI model> <noreply@…>     # only for AI-authored commits
 - Describe the outcome, not the file: `feat(engine): compute safety stock from lead-time variance` – not `update minmax.py`.
 - One logical change per commit. Formatting-only changes go to a separate `style:` commit.
 
-### Body (when the why is not obvious)
+### Body (required on every commit)
 
-- Blank line after subject, wrap at ~100 chars.
-- Explain intent, assumption or trade-off. Calculation changes: state the formula or assumption used.
+- Blank line after subject, wrap at ~100 chars, 2–6 lines.
+- Say **what** changed (in words, not a file list) and **why**: intent, assumption, trade-off, effect on other parts.
+- Calculation changes: state the formula or assumption used. UI changes: what the user now sees.
+- Mention how it was verified when not obvious (test name, manual check).
 
 ### Footer
 
-- `Refs: MAG-12` – Linear issue (replace `MAG` with the actual team key). Use `Fixes MAG-12` in the **PR description** to auto-close the issue on merge.
+- `Refs: MAG-12` – Linear issue (team key `MAG`). **Required on every commit** (issue = commit(s) in the project branch). Use `Fixes MAG-12, MAG-13` in the **PR description** to auto-close the issues on merge.
 - Breaking API change: `!` after scope (`feat(api)!: …`) **and** `BREAKING CHANGE: <what clients must change>`; regenerate `libs/queries` in the same PR.
 - AI-authored commits **must** end with a `Co-Authored-By:` trailer naming the model used.
 
@@ -89,38 +98,47 @@ Refs: MAG-4
 
 ```
 test(sim): cover AMR delay scenario
-feat(copilot): render tool-call steps under assistant answer
-build(deps): add recharts
-docs: describe safety stock assumption in decisions.md
-chore: ignore .DS_Store
+
+Adds scenario test where AMR lead time is doubled. Asserts that requests
+for high runners are created earlier and no material reaches zero stock
+before its replenishment arrives.
+
+Refs: MAG-45
 ```
 
-Bad: `fixed stuff` · `WIP` · `Update README.md` · `feat: Added new feature.` · `feat(engine,frontend): …`
+More subjects (each still needs a body): `feat(copilot): render tool-call steps under assistant answer` · `build(deps): add recharts` · `docs: describe safety stock assumption in decisions.md` · `chore: ignore .DS_Store`
+
+Bad: `fixed stuff` · `WIP` · `Update README.md` · `feat: Added new feature.` · `feat(engine,frontend): …` · any commit without a body
 
 ## 2. Branches
 
 ```
-feature branch ──PR + review, SQUASH──► development ──PR, MERGE COMMIT──► main
+project branch ──PR + lead review, MERGE COMMIT──► development ──PR, MERGE COMMIT──► main
 ```
 
 | Branch | Purpose | Updated by |
 |---|---|---|
 | `main` | stable, demo-ready; what we present | PR from `development` only, merge commit (no squash) |
-| `development` | integration branch, default PR target | squash-merged feature PRs only |
-| feature | one Linear issue | you |
+| `development` | integration branch, default PR target | project PRs merged with merge commit |
+| `feat/<project>` | one **Linear project** (e.g. `feat/engine`) | everyone working on the project's issues |
 
-- Create feature branches **from `development`** using the branch name generated by Linear (e.g. `jakub/mag-12-amr-request-priority`) – it auto-links the branch and PR to the issue.
-- No issue = no branch. Create the issue first.
-- Short-lived: merge within a few hours; if it falls behind: `git pull --rebase origin development`.
-- Delete the feature branch after squash merge (squashed history is not reusable).
+- **One Linear project = one branch.** The branch name is written at the top of the project description in Linear (`feat/setup`, `feat/data-import`, `feat/engine`, `feat/simulation`, `feat/ai-copilot`, `feat/frontend-foundation`, `feat/dashboard-layout`, `feat/simulation-views`, `docs/demo`). Do **not** use Linear's per-issue branch names.
+- Create the project branch **from `development`** (first person to start the project): `git switch -c feat/engine origin/development && git push -u origin feat/engine`.
+- **Issues = commits** in the project branch. Every commit references its issue: `Refs: MAG-23`. Move the issue to *In Progress* / *Done* in Linear yourself.
+- Two people on one project branch: commit small, `git pull --rebase` before every push; never force-push a shared project branch.
+- Keep the project branch fresh: `git pull --rebase origin development` (or merge `development` into it) after other projects land.
+- Commit small and push often (at least hourly) – the jury reads the history.
+- The project branch is deleted after merge (GitHub does it automatically); its commits stay in `development` history.
 - **Never commit directly** to `development` or `main`.
 
 ## 3. Pull requests
 
-### Feature → `development` (review + squash)
+### Project branch → `development` (lead review + merge commit)
 
-- **Squash merge**: the whole PR becomes **one commit on `development` whose message is the PR title** – so the PR title must be a perfect Conventional Commit. Individual commits on the feature branch should still follow section 1 (they appear in the squash body), but the title is what counts.
-- **Title** = Conventional Commit format of the main change: `feat(engine): compute AMR request priority`.
+- Open the PR when the project's "Done when" criteria in Linear are met (a draft PR earlier is fine for visibility/CI).
+- **Merge commit** (squash and rebase are disabled in the repo): every branch commit lands on `development` unchanged; the merge commit gets the PR title + body. So every branch commit must follow section 1 and the PR title must be a Conventional Commit.
+- **Title** = Conventional Commit summarising the project: `feat(engine): compute stock policy, stacks and supermarket area`.
+- **Reviewer = master reviewer of the area**: **Lead BE (@Gougerik)** for backend projects, **Lead FE (@Fragalisious)** for frontend projects, both for cross-area projects (`feat/setup`, `feat/ai-copilot`). If the area lead is the PR author, the other lead approves. Enforced by `.github/CODEOWNERS` (code owner review required on `development`).
 - **Description**:
   ```
   ## What
@@ -132,10 +150,11 @@ feature branch ──PR + review, SQUASH──► development ──PR, MERGE CO
   ## How tested
   <commands run, golden values, screenshots for UI>
 
-  Fixes MAG-12
+  Fixes MAG-21, MAG-22, MAG-23
   ```
-- Merge only with CI green **and** 1 approval from the other member of the pair (FE ↔ FE, BE ↔ BE).
-- When squashing, edit the squash commit body: keep the `Refs:` / `Co-Authored-By:` trailers, drop noise like "fix typo", "wip".
+  List **every** issue of the project that the PR completes – Linear closes them on merge.
+- Merge only with CI green **and** approval of the lead (master reviewer) for the area.
+- No "wip" / "fix typo" commits in the branch – amend or fixup them **before pushing** (never rewrite pushed shared history).
 - API changed? Run `pnpm definitions` and commit the regenerated `openapi.json` + `libs/queries` in the same PR.
 
 ### `development` → `main` (release to demo)
@@ -150,5 +169,5 @@ feature branch ──PR + review, SQUASH──► development ──PR, MERGE CO
 1. `git status` / `git diff --staged` – stage only files that belong to this change; never commit `.env`, `.DS_Store`, generated caches.
 2. Lint + tests for touched project pass (`pnpm nx lint <project>`, `pnpm nx test <project>`).
 3. GitNexus `detect_changes` reviewed (agents).
-4. Message follows section 1 – type, scope from the table, imperative subject ≤ 72 chars, Linear footer.
+4. Message follows section 1 – type, scope from the table, imperative subject ≤ 72 chars, **detailed body**, Linear footer.
 5. Do not fold someone else's unrelated staged changes into your commit.

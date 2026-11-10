@@ -15,6 +15,13 @@ A local AI copilot answers what-if questions on top of the calculation engine.
 | [`docs/Navrh_riesenia_Tim9.docx`](docs/Navrh_riesenia_Tim9.docx) | **Start here** – Slovak summary: what, how, why, time plan, assumptions |
 | [`docs/decisions.md`](docs/decisions.md) | Detailed architecture & technology decisions D1–D21 with alternatives, verification and risks |
 | [`AGENTS.md`](AGENTS.md) | Rules and domain knowledge for AI coding agents (and humans) |
+| [`docs/KICKOFF.md`](docs/KICKOFF.md) | Prompt each team member gives their AI agent to start working |
+| [`docs/product.md`](docs/product.md) | Problem, users, features, demo flow, scope |
+| [`docs/architecture.md`](docs/architecture.md) | Components, material flow, calculation pipeline, API, data model |
+| [`docs/plan.md`](docs/plan.md) | Team, milestones, projects/branches, organizer checklist |
+| [`docs/user-manual.md`](docs/user-manual.md) | How to use the app |
+| [`docs/system-manual.md`](docs/system-manual.md) | Install, run, configure, test, troubleshoot |
+| [`CHANGELOG.md`](CHANGELOG.md) | Changes per milestone release |
 | [`Zadanie 6 - …/`](./Zadanie%206%20-%20Inteligentný%20logistický%20supermarket/) | Original assignment and input data (read-only) |
 
 ## Features (expected outputs)
@@ -58,7 +65,7 @@ Material flow (two tiers): `Existing SM` →(AMR, 200 m)→ `Line-2 SM` →(shor
 
 ## Getting started
 
-> Planned – the skeleton is not scaffolded yet. No Docker: the pinned toolchain makes every laptop identical.
+> No Docker: the pinned toolchain (`.nvmrc`, `packageManager`, `apps/backend/.python-version`, lockfiles) makes every laptop identical. Linux CI is the reference.
 
 Prerequisites (once per machine):
 
@@ -78,11 +85,11 @@ cp .env.example .env             # LLM_BASE_URL=http://localhost:11434/v1, LLM_M
 pnpm dev                         # frontend http://localhost:5173, API docs http://localhost:8000/docs
 ```
 
-Tests: `pnpm nx test backend` · `pnpm nx test frontend` · lint: `pnpm nx run-many -t lint`
+Tests: `pnpm nx test backend` · `pnpm nx test frontend` · everything CI runs: `pnpm nx run-many -t lint typecheck test` · after API changes: `pnpm definitions`. Full command list: [AGENTS.md](AGENTS.md#commands), troubleshooting: [system manual](docs/system-manual.md).
 
 ## Workflow
-- SCRUM board in Linear; one issue = one branch from `development` = one PR.
-- `feature → development`: review by the other member of the pair + CI green, **squash merge**.
+- SCRUM board in Linear (team `MAG`): one **project** = one branch `feat/<project>` from `development`; issues = commits (`Refs: MAG-x`).
+- `feat/<project> → development`: review by Lead BE / Lead FE (master reviewer) + CI green, **merge commit** (history with every commit is preserved – the jury reads it).
 - `development → main`: at milestones (demo-ready), **merge commit**.
 - Conventional Commits `type(scope): subject` – full rules, scopes and examples in [`.claude/skills/commit/SKILL.md`](.claude/skills/commit/SKILL.md).
 
@@ -91,3 +98,10 @@ Listed in [`docs/decisions.md`](docs/decisions.md#assumptions-to-confirm-with-ma
 
 ## Team
 Tím 9
+
+| Role | Member |
+|---|---|
+| Backend lead (master reviewer BE) | Jakub |
+| Backend | MajO |
+| Frontend lead (master reviewer FE) | Hubert Holeczy |
+| Frontend | Tana |
