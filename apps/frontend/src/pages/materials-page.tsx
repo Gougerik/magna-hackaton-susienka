@@ -5,6 +5,7 @@ import {
   type MaterialPolicy,
   useListMaterials,
 } from '@magna/queries'
+import { Card } from '@magna/ui/components/card'
 import {
   Table,
   TableBody,
@@ -162,12 +163,12 @@ export const MaterialsPage = ({ params }: { params?: ListMaterialsParams }) => {
   }
 
   return (
-    <section aria-labelledby="materials-heading" className="space-y-4">
+    <Card aria-labelledby="materials-heading" className="px-4" role="region">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 className="text-xl font-semibold" id="materials-heading">
+          <h3 className="text-lg font-semibold" id="materials-heading">
             {t('title')}
-          </h2>
+          </h3>
           <p className="text-sm text-muted-foreground">{t('description')}</p>
         </div>
         <label
@@ -176,7 +177,7 @@ export const MaterialsPage = ({ params }: { params?: ListMaterialsParams }) => {
         >
           {t('filterLabel')}
           <select
-            className="rounded border border-input bg-background px-2 py-1"
+            className="h-8 rounded-lg border border-input bg-background px-2"
             id="family-filter"
             onChange={(event) => setFamily(event.target.value)}
             value={family}
@@ -190,7 +191,7 @@ export const MaterialsPage = ({ params }: { params?: ListMaterialsParams }) => {
           </select>
         </label>
       </div>
-      <div className="rounded border">
+      <div className="rounded-lg border">
         <Table>
           <TableHeader>
             <TableRow>
@@ -225,6 +226,6 @@ export const MaterialsPage = ({ params }: { params?: ListMaterialsParams }) => {
           </TableBody>
         </Table>
       </div>
-    </section>
+    </Card>
   )
 }

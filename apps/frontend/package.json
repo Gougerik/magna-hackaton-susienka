@@ -7,6 +7,7 @@
     "@magna/ui": "workspace:*",
     "lucide-react": "^1.70.0",
     "react-router": "^7.18.5",
+    "recharts": "^3.10.1",
     "sonner": "^2.0.8",
     "use-intl": "^4.14.9"
   },
