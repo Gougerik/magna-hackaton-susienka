@@ -8,8 +8,11 @@
   {
     "id": "mix_change",
     "name": "Mix change",
-    "description": "Share of the dominant variant moved to another variant; shows the impact on stack count and area.",
-    "params": {}
+    "description": "All 46 N2 volume is built as 56 N2 instead; 46 N2 materials leave the supermarket, so stacks, positions and area drop.",
+    "params": {},
+    "mix_from_variant": "46 N2",
+    "mix_to_variant": "56 N2",
+    "mix_share": 1
   },
   {
     "id": "changeover",

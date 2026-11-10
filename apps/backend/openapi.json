@@ -296,6 +296,24 @@
               "title": "Basket Height M"
             },
             "description": "Basket outer height"
+          },
+          {
+            "name": "scenario_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Predefined scenario applied before `params`",
+              "title": "Scenario Id"
+            },
+            "description": "Predefined scenario applied before `params`"
           }
         ],
         "responses": {
@@ -596,6 +614,24 @@
               "title": "Basket Height M"
             },
             "description": "Basket outer height"
+          },
+          {
+            "name": "scenario_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Predefined scenario applied before `params`",
+              "title": "Scenario Id"
+            },
+            "description": "Predefined scenario applied before `params`"
           }
         ],
         "responses": {
@@ -892,6 +928,24 @@
               "title": "Basket Height M"
             },
             "description": "Basket outer height"
+          },
+          {
+            "name": "scenario_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Predefined scenario applied before `params`",
+              "title": "Scenario Id"
+            },
+            "description": "Predefined scenario applied before `params`"
           }
         ],
         "responses": {

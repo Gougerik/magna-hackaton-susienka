@@ -109,4 +109,6 @@ export type ListLineSideSlotsParams = {
    * @exclusiveMinimum 0
    */
   basket_height_m?: number;
+  /** Predefined scenario applied before `params` */
+  scenario_id?: string | null;
 };

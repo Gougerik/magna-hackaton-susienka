@@ -55,7 +55,7 @@ Models: `apps/backend/app/domain/models.py`. Schema: `apps/backend/openapi.json`
 | POST | `/api/plan/upload` | `uploadPlan` | `PlanUploadResult` – multipart `file` (.xlsx only), imported variants, counts and warnings |
 | POST | `/api/chat` | `chat` | `ChatResponse` – answer + executed tool calls (*stub*) |
 
-GET calculation endpoints take every `ScenarioParams` field as an optional query parameter (defaults = assignment values). `POST /api/simulate` takes `{scenario_id?, params}`: scenario params first, then fields the client explicitly sent override them.
+GET calculation endpoints take every `ScenarioParams` field as an optional query parameter (defaults = assignment values) plus optional `scenario_id` (scenario params and mix change applied first, explicit query fields override). `POST /api/simulate` takes `{scenario_id?, params}`: scenario params first, then fields the client explicitly sent override them.
 
 ## Data model (main entities)
 
