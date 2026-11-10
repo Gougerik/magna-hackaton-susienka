@@ -118,10 +118,10 @@ Each decision lists: decision · alternatives considered · why · how it was ve
 - **Decision:** New Linear team for the hackathon; one cycle = the hackathon; epics: Data import, Engine, Simulation, API, Frontend, AI copilot, Demo & docs. Labels `FE`, `BE`, `AI`, `test`. Branch per issue from `development` using Linear's generated name (auto-links PR ↔ issue); Conventional Commits per `.claude/skills/commit/SKILL.md`.
 - **Branch model:** `feat/<project>` (one per Linear project) `→ development` (integration) `→ main` (stable, demo-ready). Linear issues are commits in the project branch (`Refs: MAG-x`), not separate branches.
 - **Merge policy:**
-  - `feat/<project>` → `development`: CI green **and** approval of the master reviewer – **Lead BE** (backend projects), **Lead FE** (frontend projects), both for cross-area projects; **squash merge** – one conventional commit per project, PR title = commit message, PR body `Fixes MAG-…` closes all project issues.
+  - `feat/<project>` → `development`: CI green **and** approval of the master reviewer – **Lead BE** (backend projects), **Lead FE** (frontend projects), both for cross-area projects; **merge commit** – every branch commit (with detailed body and its timestamp) stays in history, PR body `Fixes MAG-…` closes all project issues. Squash was dropped because organizers require a regular commit schedule and detailed commit messages, which squash would hide.
   - `development` → `main`: at milestones (end of each time-plan phase, before demo); **merge commit, never squash** – squashing a long-lived branch rewrites hashes and makes `development` diverge from `main` (lesson from navia).
 - **Why:** 4 people in parallel need visible ownership; Linear GitHub integration moves issues automatically; pair review takes ~5 min and catches calculation bugs; `main` always holds a working demo even if `development` is temporarily broken.
-- **Setup:** GitHub default branch = `development`; rulesets on both (`development`: 1 approval + code owner review + resolved threads, squash only; `main`: PR + 1 approval, merge commit only); CI added as required check once it exists. `.github/CODEOWNERS` lists both leads (@Gougerik, @Fragalisious) everywhere, so a lead's own PR is approved by the other lead.
+- **Setup:** GitHub default branch = `development`; rulesets on both (`development`: 1 approval + code owner review + resolved threads, merge commit only; `main`: PR + 1 approval, merge commit only); CI added as required check once it exists. `.github/CODEOWNERS` lists both leads (@Gougerik, @Fragalisious) everywhere, so a lead's own PR is approved by the other lead.
 
 ## D13 – AI dev tooling
 
@@ -237,6 +237,7 @@ Each decision lists: decision · alternatives considered · why · how it was ve
 | D7a | 2026-11-10 | `use-intl`, navia ESLint/Prettier, no JSX literals | team 9 |
 | D12 | 2026-11-10 | Merge = CI green + 1 pair approval | team 9 |
 | D12 | 2026-11-10 | Feature PRs → `development` with review + squash; `development` → `main` merge commit at milestones | team 9 |
+| D12 | 2026-11-10 | Organizer rules (commit schedule, detailed commit bodies): squash disabled, merge commit everywhere; commit body mandatory | team 9 |
 | D12 | 2026-11-10 | One Linear project = one branch; review by Lead BE / Lead FE (master reviewers) | team 9 |
 | D12 | 2026-11-10 | Lead BE = Jakub (+ MajO on BE), Lead FE = Hubert Holeczy (+ Tana on FE) | team 9 |
 | D14 | 2026-11-10 | Demo on M4 laptop, local Ollama | team 9 |

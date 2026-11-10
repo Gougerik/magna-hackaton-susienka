@@ -1,0 +1,48 @@
+# Plan
+
+Live task tracking: Linear team **MAG** (workspace "magna-hackaton-susienka"). This file is the overview; update the status column at each milestone.
+
+## Team
+
+| Member | Role | Main projects |
+|---|---|---|
+| Jakub | Lead BE, master reviewer backend | Setup, Calculation engine, Simulation & AMR, AI copilot |
+| MajO | Backend | Data import, Calculation engine |
+| Hubert Holeczy | Lead FE, master reviewer frontend | Setup, Frontend foundation, Simulation views |
+| Táňa | Frontend | Dashboard & supermarket layout, golden values |
+
+## Milestones
+
+| Milestone | Target (h from kickoff) | Content | Release | Status |
+|---|---|---|---|---|
+| M0 Setup | ~1.5 | Nx monorepo, FastAPI + Vite skeletons, lint, CI, API contract | – | planned |
+| M1 Core calculations | ~6 | import, consumption, Min/Max, SS, stacks, area, AMR fleet, line-side; dashboard, layout, flow | `development → main` | planned |
+| M2 Simulation & AMR | ~10 | week simulation, AMR requests + priority, changeover, 6 scenarios = full MVP | `development → main` | planned |
+| – Sleep | 10–14 | | | |
+| M3 AI copilot | ~17 | chat with tool calling, risk summary, polish | `development → main` | planned |
+| Freeze | 18 | bug fixes, docs, manuals, CHANGELOG | | |
+| Demo | 19–20 | demo script, slides, backup video, zip submission | final | |
+
+## Projects and branches
+
+| Linear project | Branch | Lead | Batch |
+|---|---|---|---|
+| Setup & tooling | `feat/setup` | Jakub + Hubert | 1 |
+| Data import | `feat/data-import` | Jakub | 1 |
+| Calculation engine | `feat/engine` | Jakub | 1 |
+| Frontend foundation | `feat/frontend-foundation` | Hubert | 1 |
+| Dashboard & supermarket layout | `feat/dashboard-layout` | Hubert | 1 |
+| Demo & documentation | `docs/demo` | Jakub | 1–3 |
+| Simulation & AMR | `feat/simulation` | Jakub | 2 |
+| Simulation views | `feat/simulation-views` | Hubert | 2 |
+| AI copilot | `feat/ai-copilot` | Jakub + Hubert | 2–3 |
+
+Batch 1 hour plan: [`KICKOFF.md`](KICKOFF.md).
+
+## Organizer requirements checklist
+
+- [x] private GitHub repo, organizers invited (erik.kajati, dominik.chovanec, samuel.madaras)
+- [x] first commit pushed before 18:00
+- [ ] regular commits with detailed messages throughout (merge commits keep history)
+- [ ] docs: README, AGENTS, architecture, product, plan, decisions, CHANGELOG, user manual, system manual
+- [ ] repository submitted as `.zip` via the organizers' form at the end

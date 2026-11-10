@@ -16,6 +16,12 @@ A local AI copilot answers what-if questions on top of the calculation engine.
 | [`docs/decisions.md`](docs/decisions.md) | Detailed architecture & technology decisions D1–D21 with alternatives, verification and risks |
 | [`AGENTS.md`](AGENTS.md) | Rules and domain knowledge for AI coding agents (and humans) |
 | [`docs/KICKOFF.md`](docs/KICKOFF.md) | Prompt each team member gives their AI agent to start working |
+| [`docs/product.md`](docs/product.md) | Problem, users, features, demo flow, scope |
+| [`docs/architecture.md`](docs/architecture.md) | Components, material flow, calculation pipeline, API, data model |
+| [`docs/plan.md`](docs/plan.md) | Team, milestones, projects/branches, organizer checklist |
+| [`docs/user-manual.md`](docs/user-manual.md) | How to use the app |
+| [`docs/system-manual.md`](docs/system-manual.md) | Install, run, configure, test, troubleshoot |
+| [`CHANGELOG.md`](CHANGELOG.md) | Changes per milestone release |
 | [`Zadanie 6 - …/`](./Zadanie%206%20-%20Inteligentný%20logistický%20supermarket/) | Original assignment and input data (read-only) |
 
 ## Features (expected outputs)
@@ -83,7 +89,7 @@ Tests: `pnpm nx test backend` · `pnpm nx test frontend` · lint: `pnpm nx run-m
 
 ## Workflow
 - SCRUM board in Linear (team `MAG`): one **project** = one branch `feat/<project>` from `development`; issues = commits (`Refs: MAG-x`).
-- `feat/<project> → development`: review by Lead BE / Lead FE (master reviewer) + CI green, **squash merge**.
+- `feat/<project> → development`: review by Lead BE / Lead FE (master reviewer) + CI green, **merge commit** (history with every commit is preserved – the jury reads it).
 - `development → main`: at milestones (demo-ready), **merge commit**.
 - Conventional Commits `type(scope): subject` – full rules, scopes and examples in [`.claude/skills/commit/SKILL.md`](.claude/skills/commit/SKILL.md).
 
