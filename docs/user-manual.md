@@ -30,7 +30,13 @@ _Batch 2._ The six mandatory scenarios and what each demonstrates.
 
 ## 7. Logistics copilot
 
-_Batch 3._ Example questions, what the "steps" under an answer mean, limits of the local model.
+Page **Copilot** (`/copilot`). Ask a what-if question in your own words or click one of the suggested questions ("Why is G4 critical?", "What if 60 JPH?", "What if AMR delay 5 min?"). The whole conversation is sent with every question, so follow-ups like "and with 2 AMRs?" work.
+
+Under each answer, **"N engine calls"** expands the calculation-engine functions the copilot ran: the function name and the key numbers from its result. Those numbers come straight from the engine – trust them over numbers written in the answer text.
+
+If the local language model (Ollama) is not running, the page shows **"Copilot is offline"**; all other pages keep working.
+
+_Batch 3:_ answers from the real local model (until then the page uses a stub answer), limits of the 8B model.
 
 ## 8. Glossary
 

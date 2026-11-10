@@ -4,7 +4,7 @@ import { useTranslations } from 'use-intl'
 import { PageHeader } from '@/components/page-header'
 
 type PlaceholderPageProps = {
-  page: 'layout' | 'simulation' | 'changeover' | 'amr' | 'copilot'
+  page: 'simulation' | 'changeover' | 'amr'
 }
 
 // Route stub until the feature page lands (batch 1/2 issues).
