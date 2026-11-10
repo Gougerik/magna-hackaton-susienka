@@ -3,7 +3,10 @@
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "projectType": "application",
   "sourceRoot": "apps/backend/app",
-  "tags": ["type:app", "scope:backend"],
+  "tags": [
+    "type:app",
+    "scope:backend"
+  ],
   "targets": {
     "dev": {
       "executor": "nx:run-commands",
@@ -14,12 +17,22 @@
     },
     "test": {
       "executor": "nx:run-commands",
-      "options": { "command": "uv run pytest", "cwd": "apps/backend" }
+      "options": {
+        "commands": [
+          "uv run pytest",
+          "uv run coverage report --include='app/engine/*' --fail-under=80"
+        ],
+        "parallel": false,
+        "cwd": "apps/backend"
+      }
     },
     "lint": {
       "executor": "nx:run-commands",
       "options": {
-        "commands": ["uv run ruff check .", "uv run ruff format --check ."],
+        "commands": [
+          "uv run ruff check .",
+          "uv run ruff format --check ."
+        ],
         "parallel": false,
         "cwd": "apps/backend"
       }
@@ -27,14 +40,19 @@
     "format": {
       "executor": "nx:run-commands",
       "options": {
-        "commands": ["uv run ruff check --fix .", "uv run ruff format ."],
+        "commands": [
+          "uv run ruff check --fix .",
+          "uv run ruff format ."
+        ],
         "parallel": false,
         "cwd": "apps/backend"
       }
     },
     "openapi": {
       "executor": "nx:run-commands",
-      "outputs": ["{projectRoot}/openapi.json"],
+      "outputs": [
+        "{projectRoot}/openapi.json"
+      ],
       "options": {
         "command": "uv run python -m app.export_openapi",
         "cwd": "apps/backend"
