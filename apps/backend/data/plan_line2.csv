@@ -1,0 +1,19 @@
+day,shift,seq,variant,drive,packaging,qty
+Tuesday,D,1,56 N2,AWD,Steel rack,550
+Wednesday,D+N,2,56 C2,FWD,Steel rack,160
+Wednesday,D+N,3,56 M2,FWD,Steel rack,140
+Wednesday,D+N,4,56 N2,AWD,Steel rack,330
+Wednesday,D+N,5,46 N2,LSD -AWD,Steel rack,210
+Thursday,N,1,46 N2,LSD -AWD,Steel rack,130
+Thursday,N,2,56 N2,AWD,Steel rack,100
+Thursday,N,3,56 C2,AWD,Steel rack,190
+Thursday,N,4,56 H2,FWD,Steel rack,130
+Saturday,D,1,56 H2,FWD,Steel rack,120
+Saturday,D,2,56 M2,FWD,Steel rack,130
+Saturday,D,3,56 H2,FWD,Steel rack,100
+Saturday,D,4,56 N2,AWD,Steel rack,100
+Saturday,D,5,46 N2,LSD -AWD,Steel rack,60
+Sunday,D+N,1,46 N2,LSD -AWD,Carton NEW,30
+Sunday,D+N,2,46 N2,LSD -AWD,Steel rack,230
+Sunday,D+N,3,56 N2,AWD,Carton NEW,60
+Sunday,D+N,4,56 N2,AWD,Steel rack,620
