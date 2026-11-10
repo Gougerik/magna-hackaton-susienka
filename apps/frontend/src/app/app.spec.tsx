@@ -56,7 +56,7 @@ const slots = [
     next_material: 'IS2 (2_34)',
     variant: '56 N2',
     stacks: 1,
-    distance_m: 20,
+    distance_m: 200,
   },
   {
     id: 'slot-G4',
@@ -64,24 +64,34 @@ const slots = [
     family: 'G4',
     material: 'G4 (M2)',
     stacks: 1,
-    distance_m: 20,
+    distance_m: 200,
   },
-  ...['IS1', 'OS1', 'OS2', 'GRev', 'G3', 'G3-5/7', 'G5', 'G6', 'G7'].map(
-    (family) => ({
-      id: `slot-${family}`,
-      kind: 'family',
-      family,
-      material: null,
-      stacks: 0,
-      distance_m: 20,
-    }),
-  ),
+  ...[
+    'IS1',
+    'OS1',
+    'OS2',
+    'GRev',
+    'G1',
+    'G2/Rev',
+    'G3',
+    'G3-5/7',
+    'G5',
+    'G6',
+    'G7',
+  ].map((family) => ({
+    id: `slot-${family}`,
+    kind: 'family',
+    family,
+    material: null,
+    stacks: 0,
+    distance_m: 200,
+  })),
   {
     id: 'changeover',
     kind: 'changeover',
     next_variant: '34 M2',
-    stacks: 2,
-    distance_m: 20,
+    stacks: 8,
+    distance_m: 200,
   },
 ]
 
@@ -157,7 +167,7 @@ describe('App', () => {
     expect(window.localStorage.getItem(LOCALE_STORAGE_KEY)).toBe('en')
   })
 
-  it('shows material flow and variants for 11 family slots and the changeover zone', async () => {
+  it('shows material flow and variants for 13 family slots and the changeover zone', async () => {
     renderApp()
     fireEvent.change(screen.getByLabelText('Vzdialenosť AMR (m)'), {
       target: { value: '250' },
@@ -171,12 +181,14 @@ describe('App', () => {
 
     expect(flow.getByText('IS2 (2_56)')).toBeTruthy()
     expect(flow.getByText('G4 (M2)')).toBeTruthy()
+    expect(flow.getByText('G1')).toBeTruthy()
+    expect(flow.getByText('G2/Rev')).toBeTruthy()
     expect(flow.getByText('Aktívny: 56 N2')).toBeTruthy()
     expect(flow.queryByText('IS2 (2_34)')).toBeNull()
-    expect(flow.getAllByText('Bez aktívneho materiálu')).toHaveLength(9)
-    expect(flow.getAllByText('20 m · 0 štapľov/h')).toHaveLength(9)
-    expect(flow.getByText('20 m · 2,29 štapľov/h')).toBeTruthy()
-    expect(flow.getByText('Kapacita: 2 štapľov')).toBeTruthy()
+    expect(flow.getAllByText('Bez aktívneho materiálu')).toHaveLength(11)
+    expect(flow.getAllByText('200 m · 0 štapľov/h')).toHaveLength(11)
+    expect(flow.getByText('200 m · 2,29 štapľov/h')).toBeTruthy()
+    expect(flow.getByText('Kapacita: 8 štapľov')).toBeTruthy()
     expect(flow.getByText('Nasleduje: 34 M2')).toBeTruthy()
     expect(flow.getByText('Návrat prázdnych štapľov')).toBeTruthy()
   })
