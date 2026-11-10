@@ -65,7 +65,7 @@ Material flow (two tiers): `Existing SM` →(AMR, 200 m)→ `Line-2 SM` →(shor
 
 ## Getting started
 
-> Planned – the skeleton is not scaffolded yet. No Docker: the pinned toolchain makes every laptop identical.
+> No Docker: the pinned toolchain (`.nvmrc`, `packageManager`, `apps/backend/.python-version`, lockfiles) makes every laptop identical. Linux CI is the reference.
 
 Prerequisites (once per machine):
 
@@ -85,7 +85,7 @@ cp .env.example .env             # LLM_BASE_URL=http://localhost:11434/v1, LLM_M
 pnpm dev                         # frontend http://localhost:5173, API docs http://localhost:8000/docs
 ```
 
-Tests: `pnpm nx test backend` · `pnpm nx test frontend` · lint: `pnpm nx run-many -t lint`
+Tests: `pnpm nx test backend` · `pnpm nx test frontend` · everything CI runs: `pnpm nx run-many -t lint typecheck test` · after API changes: `pnpm definitions`. Full command list: [AGENTS.md](AGENTS.md#commands), troubleshooting: [system manual](docs/system-manual.md).
 
 ## Workflow
 - SCRUM board in Linear (team `MAG`): one **project** = one branch `feat/<project>` from `development`; issues = commits (`Refs: MAG-x`).

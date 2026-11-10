@@ -1,6 +1,6 @@
 # System manual
 
-Install, run, configure, test and troubleshoot. **Draft – commands are finalised with MAG-14 after the skeleton exists.**
+Install, run, configure, test and troubleshoot. Commands verified on 2026-11-10 (MAG-14).
 
 ## 1. Requirements
 
@@ -76,5 +76,7 @@ Hooks need `pnpm` (and `uv` for Python files) on `PATH`. With nvm, GUI git clien
 | Copilot slow | use smaller model or a free hosted OpenAI-compatible endpoint via `.env` |
 | Frontend types out of date | `pnpm definitions` |
 | `uv sync` fails | `uv python install` then retry |
+| backend: `[Errno 48] Address already in use` | an old uvicorn still runs: `lsof -nP -iTCP:8000 -sTCP:LISTEN`, then `kill <pid>` |
+| GitNexus rewrote `AGENTS.md` / created `CLAUDE.md` block | always run `npx gitnexus analyze --skip-agents-md --skip-skills`; `git checkout AGENTS.md CLAUDE.md` |
 | Commit rejected by `commit-msg` | add a body (2–6 lines) and use a scope from the commit skill table |
 | `pnpm: command not found` in a git hook | see "Git hooks" above (nvm not loaded) |
