@@ -9,9 +9,11 @@ export type SimEventKind = typeof SimEventKind[keyof typeof SimEventKind];
 
 
 export const SimEventKind = {
+  changeover_prep: 'changeover_prep',
   changeover_start: 'changeover_start',
   changeover_end: 'changeover_end',
   request_created: 'request_created',
+  request_dispatched: 'request_dispatched',
   delivery: 'delivery',
   stockout: 'stockout',
   shift_start: 'shift_start',
