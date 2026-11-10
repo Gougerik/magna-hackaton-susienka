@@ -13,6 +13,7 @@ from app.engine.consumption import (
     shift_windows,
     unmapped_variants,
 )
+from app.engine.policy import material_policy
 
 DEFAULT = ScenarioParams()
 GOLDEN = json.loads(
@@ -74,6 +75,23 @@ def make_bom():
 
 
 PLAN, BOM = make_plan(STANDARD), make_bom()
+
+
+def test_material_used_only_by_unplanned_variant_needs_no_stacks():
+    material = "IS2 (2_34)"
+    unused = BomLine(
+        variant=Variant(type="34 M2", drive="FWD"), family="IS2", material=material
+    )
+    demand = average_demand_per_h(PLAN, [*BOM, unused], DEFAULT)
+
+    assert material not in demand
+    policy = material_policy(material, "IS2", demand.get(material, 0), 64, DEFAULT)
+    assert (policy.min, policy.max, policy.stacks_full, policy.stacks_empty) == (
+        0,
+        0,
+        0,
+        0,
+    )
 
 
 def test_day_shift_windows_remove_mid_shift_break():
