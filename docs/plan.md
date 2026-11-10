@@ -17,7 +17,7 @@ Live task tracking: Linear team **MAG** (workspace "magna-hackaton-susienka"). T
 |---|---|---|---|---|
 | M0 Setup | ~1.5 | Nx monorepo, FastAPI + Vite skeletons, lint, CI, API contract | – | done (#3–#5) |
 | M1 Core calculations | ~6 | import, consumption, Min/Max, SS, stacks, area, AMR fleet, line-side; dashboard, layout, flow | `development → main` | released 2026-11-10 (smoke test: `docs/smoke-test-m1.md`) |
-| M2 Simulation & AMR | ~10 | week simulation, AMR requests + priority, changeover, 6 scenarios = full MVP | `development → main` | planned |
+| M2 Simulation & AMR | ~10 | week simulation, AMR requests + priority, changeover, 6 scenarios = full MVP | `development → main` | released 2026-11-11 (smoke test: `docs/smoke-test-m2.md`) |
 | – Sleep | 10–14 | | | |
 | M3 AI copilot | ~17 | chat with tool calling, risk summary, polish | `development → main` | planned |
 | Freeze | 18 | bug fixes, docs, manuals, CHANGELOG | | |
