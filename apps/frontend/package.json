@@ -2,6 +2,9 @@
   "name": "@magna/frontend",
   "version": "0.0.1",
   "private": true,
+  "dependencies": {
+    "@magna/queries": "workspace:*"
+  },
   "nx": {
     "name": "frontend",
     "tags": [
