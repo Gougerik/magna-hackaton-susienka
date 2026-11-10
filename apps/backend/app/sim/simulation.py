@@ -6,6 +6,12 @@ batch is created. A free AMR takes the open request with the lowest slack (`next
 delivers after load + drive + unload (+ delay) and is free again after the full loop – it brings empties back on the return
 leg, so empties need no own trip. Stock never goes below zero: a material at zero while the
 line needs it counts as stock-out time (line stop for that material).
+
+Changeovers (mandatory calculation 8): at `prep_start_s` of each window one request per changed
+family stages a stack of the new variant's material from the Line-2 SM into the changeover zone
+at the line (tier-2 hop, due at changeover start); after the changeover one request takes the
+old variant's stack back to the Line-2 SM. Tier-2 moves are served by their own vehicles
+(`tier2_fleet`, D17) with the same lowest-slack rule, so they do not take AMRs off the loop.
 """
 
 import math
@@ -27,12 +33,18 @@ from app.domain.models import (
     TimelineSlot,
 )
 from app.engine.consumption import WEEK_S, TimeSlot, consumption
-from app.engine.lead_time import amr_cycle_s, amr_lead_time_s, amr_travel_s
-from app.engine.line_side import changed_families
+from app.engine.lead_time import (
+    amr_cycle_s,
+    amr_lead_time_s,
+    amr_travel_s,
+    tier2_hop_s,
+)
+from app.engine.line_side import changed_families, materials_of
 
 STEP_S = 60.0
 SAMPLE_S = 900.0
 SOURCE, DESTINATION = "Existing SM", "Line-2 SM"
+ZONE = "Changeover zone"
 
 
 @dataclass
@@ -65,6 +77,66 @@ def delivery_s(params: ScenarioParams) -> float:
     )
 
 
+def hop_delivery_s(params: ScenarioParams) -> float:
+    """Line-2 SM → changeover zone at the line: load, tier-2 hop, unload (no AMR-loop delay)."""
+    return params.amr_load_s + tier2_hop_s(params) + params.amr_unload_s
+
+
+def hop_cycle_s(params: ScenarioParams) -> float:
+    """AMR busy time for one tier-2 move: delivery leg plus the drive back."""
+    return hop_delivery_s(params) + tier2_hop_s(params)
+
+
+def changeover_requests(
+    w: ChangeoverWindow, bom: list[BomLine], params: ScenarioParams, number: int
+) -> tuple[list[AmrRequest], list[AmrRequest]]:
+    """Stage-in requests (created at prep start) and take-out requests (after the end)."""
+    new, old = materials_of(w.to_variant, bom), materials_of(w.from_variant, bom)
+    hop = hop_delivery_s(params)
+    stage, clear = [], []
+    for family in w.changed_families:
+        if family in new:
+            due = w.start_s
+            stage.append(
+                AmrRequest(
+                    id=f"{w.id}-IN-{family}",
+                    material=new[family],
+                    source=DESTINATION,
+                    destination=ZONE,
+                    stacks=params.line_slot_stacks,
+                    reason="changeover",
+                    created_s=w.prep_start_s,
+                    due_s=due,
+                    slack_s=due - w.prep_start_s - hop,
+                    priority=1,
+                    status="open",
+                    changeover_id=w.id,
+                )
+            )
+        if family in old:
+            due = w.end_s + amr_lead_time_s(
+                params
+            )  # slot is needed again next changeover
+            clear.append(
+                AmrRequest(
+                    id=f"{w.id}-OUT-{family}",
+                    material=old[family],
+                    source="Line side",
+                    destination=DESTINATION,
+                    stacks=params.line_slot_stacks,
+                    reason="empty_return",
+                    created_s=w.end_s,
+                    due_s=due,
+                    slack_s=due - w.end_s - hop,
+                    priority=1,
+                    status="open",
+                    changeover_id=w.id,
+                )
+            )
+    w.request_ids = [r.id for r in stage + clear]
+    return stage, clear
+
+
 def next_request(
     queue: list[AmrRequest], slack_now: Callable[[AmrRequest], float]
 ) -> AmrRequest:
@@ -77,9 +149,14 @@ def next_request(
 
 
 def changeover_windows(
-    slots: list[TimeSlot], bom: list[BomLine], params: ScenarioParams
+    slots: list[TimeSlot], bom: list[BomLine], params: ScenarioParams, fleet: int = 1
 ) -> list[ChangeoverWindow]:
-    """One window per variant change; changeover segments split by a break are merged."""
+    """One window per variant change; changeover segments split by a break are merged.
+
+    Preparation starts early enough for `fleet` AMRs to stage one stack per changed family
+    (one tier-2 move each) and still keep `changeover_reserve_s` before the line stops:
+    prep start = start − reserve − ceil(families / fleet) × tier-2 cycle.
+    """
     windows: list[ChangeoverWindow] = []
     previous = ""
     for slot in slots:
@@ -93,18 +170,18 @@ def changeover_windows(
                     id=f"CO-{len(windows) + 1:02d}",
                     from_variant=previous,
                     to_variant=slot.variant.type,
-                    prep_start_s=max(
-                        0.0,
-                        slot.start_s
-                        - amr_lead_time_s(params)
-                        - params.changeover_reserve_s,
-                    ),
+                    prep_start_s=slot.start_s,
                     start_s=slot.start_s,
                     end_s=slot.end_s,
                     changed_families=changed_families(previous, slot.variant.type, bom),
                     request_ids=[],
                 )
             )
+    for w in windows:
+        trips = math.ceil(len(w.changed_families) / max(fleet, 1))
+        w.prep_start_s = max(
+            0.0, w.start_s - params.changeover_reserve_s - trips * hop_cycle_s(params)
+        )
     return windows
 
 
@@ -140,17 +217,31 @@ def simulate(
             stock=float(p.max),
         )
 
+    windows = changeover_windows(slots, bom, params, params.tier2_fleet)
+    scheduled: list[AmrRequest] = []  # changeover requests not yet raised
+    for n, w in enumerate(windows):
+        stage, clear = changeover_requests(w, bom, params, n)
+        scheduled += stage + clear
+    scheduled.sort(key=lambda r: r.created_s)
+    hop, hop_cycle = hop_delivery_s(params), hop_cycle_s(params)
+
     requests: list[AmrRequest] = []
-    queue: list[AmrRequest] = []  # open, waiting for an AMR
+    queue: list[AmrRequest] = []  # open replenishments, waiting for an AMR
+    tier2_queue: list[
+        AmrRequest
+    ] = []  # open changeover moves, waiting for a tier-2 vehicle
     in_transit: list[AmrRequest] = []
     amr_free_at = [0.0] * max(fleet, 1)
+    tier2_free_at = [0.0] * params.tier2_fleet
     events: list[SimEvent] = []
     stockouts, stockout_s, max_open, busy_s = 0, 0.0, 0, 0.0
 
     for step in range(steps + 1):
         t = step * STEP_S
 
-        def slack_now(r: AmrRequest, step: int = step) -> float:
+        def slack_now(r: AmrRequest, step: int = step, t: float = t) -> float:
+            if r.reason != "replenishment":
+                return r.due_s - t - hop
             m = materials[r.material]
             return time_to_stockout_s(m, min(step, steps - 1), horizon_s) - lead_time
 
@@ -159,10 +250,11 @@ def simulate(
             if m and step < steps and m.used[step] > 0 and m.cum[step] == 0:
                 m.stock = pieces
         for r in [r for r in in_transit if r.delivered_s <= t]:
-            m = materials[r.material]
-            batch = r.stacks * m.policy.pcs_per_stack
-            m.stock += batch
-            m.on_order -= batch
+            if r.reason == "replenishment":
+                m = materials[r.material]
+                batch = r.stacks * m.policy.pcs_per_stack
+                m.stock += batch
+                m.on_order -= batch
             r.status = "delivered"
             in_transit.remove(r)
             events.append(
@@ -198,29 +290,48 @@ def simulate(
                     )
                 )
 
-        # priority = rank in the open queue when the request is raised (1 = most urgent)
-        ranked = sorted(queue, key=lambda r: (slack_now(r), r.created_s))
-        for rank, r in enumerate(ranked, start=1):
-            if r.created_s == t:
-                r.priority = rank
-        for i, free_at in enumerate(amr_free_at):
-            if not queue or free_at > t:
-                continue
-            r = next_request(queue, slack_now)
-            queue.remove(r)
-            r.status, r.dispatched_s, r.delivered_s = "in_transit", t, t + to_line
-            amr_free_at[i] = t + cycle
-            busy_s += cycle
-            in_transit.append(r)
+        while scheduled and scheduled[0].created_s <= t:
+            r = scheduled.pop(0)
+            r.created_s = t  # raised at the first step at or after its planned time
+            requests.append(r)
+            tier2_queue.append(r)
             events.append(
                 SimEvent(
                     t_s=t,
-                    kind="request_dispatched",
+                    kind="request_created",
                     material=r.material,
-                    message=f"{r.id} AMR {i + 1}",
+                    message=f"{r.id} {r.reason}",
                 )
             )
-        max_open = max(max_open, len(queue) + len(in_transit))
+
+        # priority = rank in its open queue when the request is raised (1 = most urgent)
+        for pool, free, leg, loop, label in (
+            (queue, amr_free_at, to_line, cycle, "AMR"),
+            (tier2_queue, tier2_free_at, hop, hop_cycle, "tier-2"),
+        ):
+            ranked = sorted(pool, key=lambda r: (slack_now(r), r.created_s))
+            for rank, r in enumerate(ranked, start=1):
+                if r.created_s == t:
+                    r.priority = rank
+            for i, free_at in enumerate(free):
+                if not pool or free_at > t:
+                    continue
+                r = next_request(pool, slack_now)
+                pool.remove(r)
+                r.status, r.dispatched_s, r.delivered_s = "in_transit", t, t + leg
+                free[i] = t + loop
+                if label == "AMR":
+                    busy_s += loop
+                in_transit.append(r)
+                events.append(
+                    SimEvent(
+                        t_s=t,
+                        kind="request_dispatched",
+                        material=r.material,
+                        message=f"{r.id} {label} {i + 1}",
+                    )
+                )
+        max_open = max(max_open, len(queue) + len(tier2_queue) + len(in_transit))
 
         if step == steps:
             for m in materials.values():
@@ -258,7 +369,6 @@ def simulate(
     )
     if materials:
         t_s[-1] = horizon_s
-    windows = changeover_windows(slots, bom, params)
     for w in windows:
         events += [
             SimEvent(

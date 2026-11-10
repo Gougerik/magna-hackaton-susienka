@@ -7,6 +7,7 @@ from app.data import load_data
 from app.domain.models import AmrRequest, BomLine, ScenarioParams, Variant
 from app.engine import pipeline
 from app.engine.consumption import TimeSlot
+from app.engine.line_side import materials_of
 from app.engine.policy import material_policy
 from app.sim.simulation import (
     STEP_S,
@@ -133,3 +134,50 @@ def test_lower_slack_is_served_first_when_both_request_together():
 
 def test_slack_priority_prevents_stockout_under_amr_delay():
     assert run(ScenarioParams(amr_delay_s=600)).kpis.stockouts == 0
+
+
+def test_changeover_material_is_staged_before_the_line_stops():
+    r = run()
+    by_id = {x.id: x for x in r.requests}
+    assert r.changeovers
+    for w in r.changeovers:
+        staged = [by_id[i] for i in w.request_ids if by_id[i].reason == "changeover"]
+        # a family the new variant does not use (e.g. G2/Rev for 56 *) is only cleared
+        new = materials_of(w.to_variant, DATA.bom)
+        assert len(staged) == len([f for f in w.changed_families if f in new])
+        for x in staged:
+            assert x.created_s >= w.prep_start_s
+            assert x.delivered_s <= w.start_s - DEFAULT.changeover_reserve_s + STEP_S
+            assert x.destination == "Changeover zone"
+
+
+def test_old_material_is_taken_back_after_the_changeover():
+    w = run().changeovers[0]  # 56 N2 → 56 C2, OS1 + OS2
+    out = [
+        x
+        for x in run().requests
+        if x.changeover_id == w.id and x.reason == "empty_return"
+    ]
+    assert {x.material for x in out} == {"OS1 (N2)", "OS2 (N2)"}
+    assert all(x.created_s == w.end_s and x.destination == "Line-2 SM" for x in out)
+
+
+def test_prep_window_grows_with_families_and_shrinks_with_vehicles():
+    def window(params: ScenarioParams):
+        return next(w for w in run(params).changeovers if len(w.changed_families) == 8)
+
+    one = window(DEFAULT)
+    # 8 tier-2 moves × (30 + 180 + 30 + 180 s) + 300 s reserve
+    assert one.start_s - one.prep_start_s == pytest.approx(8 * 420 + 300)
+    two = window(ScenarioParams(tier2_fleet=2))
+    assert two.start_s - two.prep_start_s == pytest.approx(4 * 420 + 300)
+
+
+def test_changeovers_do_not_take_amrs_off_the_loop():
+    r = run(ScenarioParams(amr_delay_s=600))
+    assert r.kpis.stockouts == 0
+    assert all(
+        "tier-2" in e.message
+        for e in r.events
+        if e.kind == "request_dispatched" and "-IN-" in e.message
+    )

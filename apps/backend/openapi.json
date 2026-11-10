@@ -153,6 +153,19 @@
             "description": "Line-2 SM to point of use, one way (to clarify)"
           },
           {
+            "name": "tier2_fleet",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Vehicles for tier-2 moves Line-2 SM ↔ line (changeovers)",
+              "default": 1,
+              "title": "Tier2 Fleet"
+            },
+            "description": "Vehicles for tier-2 moves Line-2 SM ↔ line (changeovers)"
+          },
+          {
             "name": "amr_utilisation",
             "in": "query",
             "required": false,
@@ -471,6 +484,19 @@
             "description": "Line-2 SM to point of use, one way (to clarify)"
           },
           {
+            "name": "tier2_fleet",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Vehicles for tier-2 moves Line-2 SM ↔ line (changeovers)",
+              "default": 1,
+              "title": "Tier2 Fleet"
+            },
+            "description": "Vehicles for tier-2 moves Line-2 SM ↔ line (changeovers)"
+          },
+          {
             "name": "amr_utilisation",
             "in": "query",
             "required": false,
@@ -783,6 +809,19 @@
               "title": "Tier2 Distance M"
             },
             "description": "Line-2 SM to point of use, one way (to clarify)"
+          },
+          {
+            "name": "tier2_fleet",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Vehicles for tier-2 moves Line-2 SM ↔ line (changeovers)",
+              "default": 1,
+              "title": "Tier2 Fleet"
+            },
+            "description": "Vehicles for tier-2 moves Line-2 SM ↔ line (changeovers)"
           },
           {
             "name": "amr_utilisation",
@@ -1273,7 +1312,7 @@
           "prep_start_s": {
             "type": "number",
             "title": "Prep Start S",
-            "description": "New material must be requested by now (start − lead time − reserve)"
+            "description": "Staging starts: start − reserve − ceil(families / AMRs) × tier-2 cycle"
           },
           "start_s": {
             "type": "number",
@@ -1813,6 +1852,13 @@
             "title": "Tier2 Distance M",
             "description": "Line-2 SM to point of use, one way (to clarify)",
             "default": 200
+          },
+          "tier2_fleet": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Tier2 Fleet",
+            "description": "Vehicles for tier-2 moves Line-2 SM ↔ line (changeovers)",
+            "default": 1
           },
           "amr_utilisation": {
             "type": "number",
