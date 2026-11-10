@@ -56,7 +56,9 @@ describe('SimulationView', () => {
   it('shows time to stock-out per material and toggles its chart', () => {
     renderView()
 
-    const table = screen.getByRole('table')
+    const table = screen.getByRole('table', {
+      name: enMessages.simulation.materials.title,
+    })
     const rows = within(table).getAllByRole('row')
 
     expect(rows[1].textContent).toContain('G4 (2_56)')

@@ -285,5 +285,28 @@
     "submit": "Nahrať plán",
     "pending": "Nahrávam…",
     "success": "Plán nahratý. Varianty: {variants}. Intervaly: {slots, number}. Spolu kusov: {quantity, number}."
+  },
+  "amrQueue": {
+    "title": "Front požiadaviek",
+    "material": "Materiál",
+    "reason": "Dôvod",
+    "stacks": "Štaple",
+    "created": "Vytvorené",
+    "due": "Termín",
+    "slack": "Časová rezerva",
+    "priority": "Priorita",
+    "status": "Stav",
+    "risk": "Riziko zastavenia linky",
+    "empty": "Žiadne požiadavky.",
+    "reasons": {
+      "replenishment": "Doplnenie",
+      "changeover": "Prestavba",
+      "empty_return": "Návrat prázdnych štapľov"
+    },
+    "statuses": {
+      "open": "Otvorená",
+      "in_transit": "Na ceste",
+      "delivered": "Doručená"
+    }
   }
 }

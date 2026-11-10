@@ -1,6 +1,7 @@
 import type { RouteObject } from 'react-router'
 
 import { AppLayout } from '@/components/app-layout'
+import { AmrPage } from '@/pages/amr-page'
 import { ChangeoverPage } from '@/pages/changeover-page'
 import { DashboardPage } from '@/pages/dashboard-page'
 import { ErrorPage } from '@/pages/error-page'
@@ -19,7 +20,7 @@ export const routes: RouteObject[] = [
       { path: 'layout', element: <LayoutPage /> },
       { path: 'simulation', element: <SimulationPage /> },
       { path: 'changeover', element: <ChangeoverPage /> },
-      { path: 'amr', element: <PlaceholderPage page="amr" /> },
+      { path: 'amr', element: <AmrPage /> },
       { path: 'copilot', element: <PlaceholderPage page="copilot" /> },
       { path: '*', element: <NotFoundPage /> },
     ],

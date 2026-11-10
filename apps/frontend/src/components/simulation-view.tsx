@@ -21,6 +21,7 @@ import {
 import { cn } from '@magna/ui/lib/utils'
 import { useTranslations } from 'use-intl'
 
+import { AmrQueue } from '@/components/amr-queue'
 import { StockChart } from '@/components/stock-chart'
 import { formatInteger, formatPercent, formatWeekTime } from '@/lib/formatters'
 import { useCopilotLocale } from '@/lib/locale'
@@ -169,7 +170,7 @@ const MaterialsAt = ({
         <p className="text-sm text-muted-foreground">{t('hint')}</p>
       </CardHeader>
       <CardContent>
-        <Table>
+        <Table aria-label={t('title')}>
           <TableHeader>
             <TableRow>
               <TableHead>{t('chart')}</TableHead>
@@ -305,7 +306,7 @@ export const SimulationView = ({ result }: { result: SimulationResult }) => {
             </Card>
           ))}
       </div>
-      {/* Slot: AMR request queue at this time – <AmrQueue atS={currentS} /> (MAG-57). */}
+      <AmrQueue atS={currentS} requests={result.requests} />
       <div className="grid gap-4 lg:grid-cols-[2fr_1fr]">
         <MaterialsAt
           index={index}
