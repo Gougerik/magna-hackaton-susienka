@@ -230,6 +230,9 @@ Each decision lists: decision · alternatives considered · why · how it was ve
 7. Empty-stack reserve is one AMR return batch (two stacks) per material. This keeps return capacity aligned with the two-stack AMR limit until real return-loop data is available.
 8. Lead time = one full AMR loop (≈ 420 s), not only the 240 s delivery leg: a new request usually waits for an AMR that is still returning with empties. Conservative, matches the golden values (MAG-20).
 9. Demand rate `d` for SS/Min = average rate over planned production time of the week (JPH × share of variants using the material). With 64–125 pcs per stack, rounding Min up to a full stack dominates, so peak-rate sizing gives the same stacks for the standard plan; the simulation checks peaks.
+10. Shift timing: day shift 06:00–18:00, night shift 18:00–06:00 (next calendar day); the 0.5 h break sits in the middle of each shift. Configurable (`day_shift_start_s`, `shift_s`, `break_s`).
+11. Line changeover (20 min) whenever variant type or drive differs from the previous slot, also across days; packaging change alone (Steel rack ↔ Carton NEW) is no changeover. Production that does not fit the day's shifts spills into the next shift window.
+12. Converter has no drive column, so material demand is matched by variant type only (FWD and AWD of the same type consume the same materials).
 
 ## Decision log
 
