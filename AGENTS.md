@@ -145,6 +145,14 @@ Code:
 - Never hand-edit `libs/queries/src` – run `pnpm definitions`.
 - Tests next to the change: golden values for calculations, `TestClient` for API, fake LLM client for the agent loop.
 
+Model choice (implementation agents – not the runtime copilot, which is Ollama `qwen3:8b`):
+- **Claude Opus 5.5** – correctness-critical logic: engine calculations, simulation/AMR/changeover, API contract, AI copilot agent loop, SVG layout geometry, hard bugs.
+- **Claude Sonnet 5.5** (default) – frontend pages and components, importers, Nx/CI setup, tests, routine changes.
+- **Claude Haiku 5.5** – mechanical work: translations in `messages/*.json`, renames, commit messages, search subagents.
+- **Codex** – use its default coding model; best as a **second opinion**: review PRs authored with Claude (and vice versa) before the lead approves.
+- Golden values (MAG-20) are computed **by hand in Excel, without AI** – an independent check of the engine.
+- Plan first for non-trivial issues (Claude Code plan mode), then implement. Switch to Opus only for the issue that needs it, then back to Sonnet – usage limits must last ~16 h.
+
 Coordination via Linear (agents of all 4 team members share it – there is no other agent channel):
 - **Before starting an issue:** read the issue, its comments, its project description (branch name, "Done when") and its *blocked by* issues. If a blocker is not Done, do not start – pick another unblocked issue of yours or report back to your human.
 - **When starting:** move the issue to *In Progress*.

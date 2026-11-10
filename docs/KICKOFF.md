@@ -1,13 +1,30 @@
 # Kickoff prompt for team agents
 
-Each team member pastes the prompt below into their AI coding agent (Claude Code, Codex, Cursor…) **after** `docs/demo` PR is merged into `development`. Replace `<NAME>` and `<EMAIL>` with your own.
+Each team member pastes the prompt below into their AI coding agent (Claude Code, Codex, Cursor…). Replace `<NAME>` and `<EMAIL>` with your own and set the model from the table below.
 
-| Member | Role | Linear email | First moves (in order) |
-|---|---|---|---|
-| Jakub | Lead BE | jakub@webcoder.sk | MAG-19 mentor questions → MAG-5 Nx workspace (push to `feat/setup` ASAP) → MAG-12 → MAG-10 → MAG-9 |
-| MajO | BE | majkomadar123@gmail.com | until `feat/setup` has the backend skeleton: explore the xlsx files and prototype the importers (MAG-16, MAG-17) as plain Python; then MAG-15 → 16 → 17 → 18 on `feat/data-import` |
-| Hubert | Lead FE | hubertholeczy@gmail.com | once MAG-5 is on `feat/setup`: MAG-13 → MAG-8 on `feat/setup`; then MAG-29 → 31 → 32 on `feat/frontend-foundation` |
-| Táňa | FE | 1tana.rusnakova@gmail.com | MAG-20 golden values in Excel (no code needed) → MAG-30 → MAG-33 → 35 → 34 → 36 |
+| Member | Role | Linear email | First moves (in order) | Model (see AGENTS.md "Model choice") |
+|---|---|---|---|---|
+| Jakub | Lead BE | jakub@webcoder.sk | MAG-19 mentor questions → MAG-5 Nx workspace (push to `feat/setup` ASAP) → MAG-12 → MAG-10 → MAG-9 | Sonnet for setup/CI; **Opus** for API contract and engine (MAG-10, 21–23, 28) |
+| MajO | BE | majkomadar123@gmail.com | until `feat/setup` is merged: explore the xlsx files and prototype the importers (MAG-16, MAG-17) as plain Python; then MAG-15 → 16 → 17 → 18 on `feat/data-import`; then MAG-24 → 25 → 26 → 27 on `feat/engine` | Sonnet for importers; **Opus** for engine (MAG-24–27) |
+| Hubert | Lead FE | hubertholeczy@gmail.com | once MAG-5 is on `feat/setup`: MAG-13 → MAG-8 on `feat/setup`; then MAG-29 → 31 → 32 on `feat/frontend-foundation` | Sonnet |
+| Táňa | FE | 1tana.rusnakova@gmail.com | MAG-20 golden values in Excel **by hand, no AI** → MAG-30 on `feat/frontend-foundation` → MAG-33 → 35 → 34 → 36 on `feat/dashboard-layout` | Sonnet; **Opus** for SVG layout + flow (MAG-35, 36); Haiku for filling translations |
+
+## Batch 1 plan (hours from kickoff)
+
+Goal of batch 1 = **milestone M1 "Core calculations"**: real data → consumption, Min/Max, safety stock, stacks, supermarket area → visible in the UI as table, KPIs, SVG layout and material flow. First release `development → main`.
+
+| Hours | Jakub (Lead BE) | MajO (BE) | Hubert (Lead FE) | Táňa (FE) | Merge to `development` |
+|---|---|---|---|---|---|
+| 0–1.5 | mentor questions, MAG-5, 12, 10 | read xlsx, prototype importers | MAG-13, 8 (same branch `feat/setup`) | MAG-20 golden values (Excel) | **~1.5 h `feat/setup`** (each lead approves the other) |
+| 1.5–3.5 | MAG-9 CI, MAG-21–23 engine with fixtures | MAG-15–18 data import | MAG-29, 31, 32 | MAG-30 i18n (on `feat/frontend-foundation`), then start MAG-33 against stub API | **~3.5 h `feat/data-import`, `feat/frontend-foundation`** |
+| 3.5–6 | MAG-28 wire engine to API, review; create batch 2 issues | MAG-24–27 (on `feat/engine`, shared with Jakub) | review, help with MAG-34/36, prepare batch 2 FE | MAG-33, 35, 34, 36 | **~6 h `feat/engine`, `feat/dashboard-layout`** → release **M1** to `main` |
+
+Critical path: MAG-5 → MAG-12 → MAG-10 (API contract) → everybody else. Jakub pushes each of them to `feat/setup` as soon as it works and comments in Linear.
+
+Next milestones (batch 2, issues created at ~h4–5):
+- **M2 "Simulation & AMR" (~h10)** – week simulation, AMR requests + priority, changeover timeline, 6 mandatory scenarios. = full assignment MVP.
+- sleep h10–14
+- **M3 "AI copilot" (~h17)** – chat with tool calling, risk summary; feature freeze h18; demo prep h19–20.
 
 ---
 
