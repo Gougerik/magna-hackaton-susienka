@@ -227,6 +227,7 @@ Each decision lists: decision · alternatives considered · why · how it was ve
 4. Stacking height / stacks per floor position in the supermarket (for area calculation).
 5. Tier-2 distance (Line-2 SM → point of use) and whether that hop is AMR or manual.
 6. Variability of AMR lead time (σ_LT) – any real data?
+7. Empty-stack reserve is one AMR return batch (two stacks) per material. This keeps return capacity aligned with the two-stack AMR limit until real return-loop data is available.
 
 ## Decision log
 
