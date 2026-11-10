@@ -5,10 +5,12 @@
  * OpenAPI spec version: 0.1.0
  */
 import type { AmrRequest } from './amrRequest';
+import type { ChangeoverWindow } from './changeoverWindow';
 import type { MaterialSeries } from './materialSeries';
 import type { ScenarioParams } from './scenarioParams';
 import type { SimEvent } from './simEvent';
 import type { SimKpis } from './simKpis';
+import type { TimelineSlot } from './timelineSlot';
 
 /**
  * Precomputed week (fixed 60 s step, D4); series downsampled to `sample_s`.
@@ -21,5 +23,7 @@ export interface SimulationResult {
   series: MaterialSeries[];
   events: SimEvent[];
   requests: AmrRequest[];
+  timeline: TimelineSlot[];
+  changeovers: ChangeoverWindow[];
   kpis: SimKpis;
 }

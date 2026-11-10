@@ -65,8 +65,8 @@ def list_line_side_slots(params: Params, request: Request) -> list[LineSideSlot]
 
 
 @router.post("/simulate", operation_id="simulate", tags=["simulation"])
-def simulate(body: SimulateRequest) -> SimulationResult:
-    params = body.params
+def simulate(body: SimulateRequest, request: Request) -> SimulationResult:
+    params, scenario = body.params, None
     if body.scenario_id is not None:
         scenario = next((s for s in load_scenarios() if s.id == body.scenario_id), None)
         if scenario is None:
@@ -76,7 +76,7 @@ def simulate(body: SimulateRequest) -> SimulationResult:
         params = scenario.params.model_copy(
             update=body.params.model_dump(exclude_unset=True)
         )
-    return stub_data.simulation(params)
+    return stub_data.simulation(get_dataset(request), params, scenario)
 
 
 @router.get("/scenarios", operation_id="listScenarios", tags=["simulation"])
