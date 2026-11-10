@@ -1,5 +1,5 @@
 import { QueryClientProvider } from '@tanstack/react-query'
-import { fireEvent, render, screen, within } from '@testing-library/react'
+import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import { createMemoryRouter } from 'react-router'
 
 import App from '@/app/app'
@@ -152,6 +152,52 @@ describe('App', () => {
 
     expect(screen.getByRole('cell', { name: 'G4 (M2)' })).toBeTruthy()
     expect(screen.queryByRole('cell', { name: 'IS2 (2_56)' })).toBeNull()
+  })
+
+  it('shows family positions, changeover capacity and unavailable criticality separately', async () => {
+    renderApp()
+
+    const kpis = within(
+      screen.getByRole('region', { name: 'Kľúčové ukazovatele' }),
+    )
+    await kpis.findByText('8 štapľov')
+    expect(
+      kpis.getByText('Pozície pri linke').nextElementSibling?.textContent,
+    ).toBe('13')
+    expect(
+      kpis.getByText('Prestavbová zóna').nextElementSibling?.textContent,
+    ).toBe('8 štapľov')
+    expect(
+      kpis.getByText('Kritické materiály').nextElementSibling?.textContent,
+    ).toBe('—')
+    expect(fetch).toHaveBeenCalledWith(
+      expect.stringContaining(`amr_speed_mps=${4 / 3.6}`),
+      expect.objectContaining({ method: 'GET' }),
+    )
+  })
+
+  it('keeps the last valid JPH when the field is cleared', async () => {
+    renderApp()
+    await screen.findByRole('cell', { name: 'IS2 (2_56)' })
+
+    const jph = screen.getByRole<HTMLInputElement>('spinbutton', {
+      name: 'Rýchlosť linky (JPH)',
+    })
+    const fetchMock = vi.mocked(fetch)
+    const requestCount = fetchMock.mock.calls.length
+    vi.useFakeTimers()
+
+    try {
+      fireEvent.change(jph, { target: { value: '' } })
+      expect(jph.value).toBe('')
+      await act(() => vi.advanceTimersByTimeAsync(350))
+      expect(fetchMock).toHaveBeenCalledTimes(requestCount)
+
+      fireEvent.blur(jph)
+      expect(jph.value).toBe('55')
+    } finally {
+      vi.useRealTimers()
+    }
   })
 
   it('switches the locale and remembers the selection', () => {

@@ -142,6 +142,8 @@
     "areaValue": "{area} m²",
     "fleet": "AMR flotila",
     "lineSide": "Pozície pri linke",
+    "changeoverZone": "Prestavbová zóna",
+    "changeoverCapacity": "{stacks, plural, one {# štapeľ} few {# štaple} other {# štapľov}}",
     "critical": "Kritické materiály"
   }
 }
