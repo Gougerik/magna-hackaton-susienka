@@ -122,6 +122,11 @@ class ScenarioParams(BaseModel):
         0, ge=0, description="Extra delay added to every AMR trip"
     )
     changeover_s: float = Field(20 * 60, ge=0, description="Changeover duration")
+    shift_s: float = Field(12 * 3600, gt=0, description="Shift length incl. break")
+    break_s: float = Field(30 * 60, ge=0, description="Break per shift, mid-shift")
+    day_shift_start_s: float = Field(
+        6 * 3600, ge=0, lt=12 * 3600, description="Day shift start after midnight"
+    )
 
 
 class MaterialPolicy(BaseModel):
