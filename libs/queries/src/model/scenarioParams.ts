@@ -51,7 +51,7 @@ export interface ScenarioParams {
      */
   amr_distance_m?: number;
   /**
-     * Line-2 SM to point of use, one way
+     * Line-2 SM to point of use, one way (mentors)
      * @minimum 0
      */
   tier2_distance_m?: number;

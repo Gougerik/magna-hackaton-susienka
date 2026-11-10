@@ -15,7 +15,7 @@ def test_logistics_params_use_assignment_defaults():
     assert params.amr_load_s == params.amr_unload_s == 30
     assert params.amr_capacity_stacks == 2
     assert params.amr_distance_m == 200
-    assert params.tier2_distance_m == 20
+    assert params.tier2_distance_m == 200
     assert params.amr_utilisation == 0.85
     assert params.changeover_s == 20 * 60
     assert params.changeover_reserve_s == 5 * 60

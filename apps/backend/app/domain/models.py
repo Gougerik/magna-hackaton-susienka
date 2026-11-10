@@ -77,7 +77,7 @@ class LogisticsParams(BaseModel):
         200, gt=0, description="Existing SM to Line-2 SM, one way"
     )
     tier2_distance_m: float = Field(
-        20, ge=0, description="Line-2 SM to point of use, one way"
+        200, ge=0, description="Line-2 SM to point of use, one way (mentors)"
     )
     amr_utilisation: float = Field(
         0.85, gt=0, le=1, description="Planned AMR utilisation"
@@ -113,7 +113,7 @@ class ScenarioParams(BaseModel):
         200, gt=0, description="Existing SM to Line-2 SM, one way"
     )
     tier2_distance_m: float = Field(
-        20, ge=0, description="Line-2 SM to point of use, one way"
+        200, ge=0, description="Line-2 SM to point of use, one way (mentors)"
     )
     amr_utilisation: float = Field(
         0.85, gt=0, le=1, description="Planned AMR utilisation"

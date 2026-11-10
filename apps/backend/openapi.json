@@ -146,11 +146,11 @@
             "schema": {
               "type": "number",
               "minimum": 0,
-              "description": "Line-2 SM to point of use, one way",
-              "default": 20,
+              "description": "Line-2 SM to point of use, one way (mentors)",
+              "default": 200,
               "title": "Tier2 Distance M"
             },
-            "description": "Line-2 SM to point of use, one way"
+            "description": "Line-2 SM to point of use, one way (mentors)"
           },
           {
             "name": "amr_utilisation",
@@ -381,11 +381,11 @@
             "schema": {
               "type": "number",
               "minimum": 0,
-              "description": "Line-2 SM to point of use, one way",
-              "default": 20,
+              "description": "Line-2 SM to point of use, one way (mentors)",
+              "default": 200,
               "title": "Tier2 Distance M"
             },
-            "description": "Line-2 SM to point of use, one way"
+            "description": "Line-2 SM to point of use, one way (mentors)"
           },
           {
             "name": "amr_utilisation",
@@ -612,11 +612,11 @@
             "schema": {
               "type": "number",
               "minimum": 0,
-              "description": "Line-2 SM to point of use, one way",
-              "default": 20,
+              "description": "Line-2 SM to point of use, one way (mentors)",
+              "default": 200,
               "title": "Tier2 Distance M"
             },
-            "description": "Line-2 SM to point of use, one way"
+            "description": "Line-2 SM to point of use, one way (mentors)"
           },
           {
             "name": "amr_utilisation",
@@ -1374,8 +1374,8 @@
             "type": "number",
             "minimum": 0.0,
             "title": "Tier2 Distance M",
-            "description": "Line-2 SM to point of use, one way",
-            "default": 20
+            "description": "Line-2 SM to point of use, one way (mentors)",
+            "default": 200
           },
           "amr_utilisation": {
             "type": "number",
