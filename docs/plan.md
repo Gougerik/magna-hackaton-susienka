@@ -15,8 +15,8 @@ Live task tracking: Linear team **MAG** (workspace "magna-hackaton-susienka"). T
 
 | Milestone | Target (h from kickoff) | Content | Release | Status |
 |---|---|---|---|---|
-| M0 Setup | ~1.5 | Nx monorepo, FastAPI + Vite skeletons, lint, CI, API contract | – | planned |
-| M1 Core calculations | ~6 | import, consumption, Min/Max, SS, stacks, area, AMR fleet, line-side; dashboard, layout, flow | `development → main` | planned |
+| M0 Setup | ~1.5 | Nx monorepo, FastAPI + Vite skeletons, lint, CI, API contract | – | done (#3–#5) |
+| M1 Core calculations | ~6 | import, consumption, Min/Max, SS, stacks, area, AMR fleet, line-side; dashboard, layout, flow | `development → main` | released 2026-11-10 (smoke test: `docs/smoke-test-m1.md`) |
 | M2 Simulation & AMR | ~10 | week simulation, AMR requests + priority, changeover, 6 scenarios = full MVP | `development → main` | planned |
 | – Sleep | 10–14 | | | |
 | M3 AI copilot | ~17 | chat with tool calling, risk summary, polish | `development → main` | planned |
@@ -43,6 +43,6 @@ Batch 1 hour plan: [`KICKOFF.md`](KICKOFF.md).
 
 - [x] private GitHub repo, organizers invited (erik.kajati, dominik.chovanec, samuel.madaras)
 - [x] first commit pushed before 18:00
-- [ ] regular commits with detailed messages throughout (merge commits keep history)
+- [x] regular commits with detailed messages throughout (merge commits keep history; commitlint enforces a body)
 - [ ] docs: README, AGENTS, architecture, product, plan, decisions, CHANGELOG, user manual, system manual
 - [ ] repository submitted as `.zip` via the organizers' form at the end
