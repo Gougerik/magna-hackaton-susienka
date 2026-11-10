@@ -113,4 +113,32 @@ describe('CopilotChat', () => {
     expect(within(alert).getByText('Copilot is offline')).toBeTruthy()
     expect(screen.queryByText('Request to the server failed')).toBeNull()
   })
+
+  it('shows a generic error on other failures and keeps the question', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => jsonResponse(500, { detail: 'boom' })),
+    )
+    renderChat()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Why is G4 critical?' }))
+
+    const alert = await screen.findByRole('alert')
+
+    expect(within(alert).getByText(enMessages.copilot.errorTitle)).toBeTruthy()
+    expect(screen.queryByText('Copilot is offline')).toBeNull()
+    // Suggestion button + the user's message stay on screen.
+    expect(screen.getAllByText('Why is G4 critical?')).toHaveLength(2)
+  })
+
+  it('starts empty with the suggested questions', () => {
+    vi.stubGlobal('fetch', vi.fn())
+    renderChat()
+
+    expect(screen.getByText(enMessages.copilot.emptyTitle)).toBeTruthy()
+    for (const question of Object.values(enMessages.copilot.suggestions)) {
+      expect(screen.getByRole('button', { name: question })).toBeTruthy()
+    }
+    expect(fetch).not.toHaveBeenCalled()
+  })
 })

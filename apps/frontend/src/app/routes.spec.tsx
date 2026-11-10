@@ -1,11 +1,12 @@
 import { QueryClientProvider } from '@tanstack/react-query'
-import { render, screen, within } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import { createMemoryRouter, type RouteObject } from 'react-router'
 
 import App from '@/app/app'
 import { routes } from '@/app/routes'
 import { createQueryClient } from '@/lib/query-client'
 import { ErrorPage } from '@/pages/error-page'
+import { simulationFixture } from '@/test-fixtures/simulation'
 
 const renderApp = (router: ReturnType<typeof createMemoryRouter>) => {
   const queryClient = createQueryClient()
@@ -28,6 +29,8 @@ const mockFetch = (status: number, body: unknown) =>
     vi.fn(async (input) => {
       const path = String(input).split('?')[0]
 
+      if (path === '/api/simulate') return Response.json(simulationFixture)
+
       if (path === '/api/materials') {
         return Response.json(body, { status })
       }
@@ -41,6 +44,13 @@ const mockFetch = (status: number, body: unknown) =>
   )
 
 describe('routes', () => {
+  it('highlights the AMR request with negative slack', async () => {
+    renderAt('/amr')
+
+    const badge = await screen.findByText('Riziko zastavenia linky')
+    expect(badge.closest('tr')?.className).toContain('bg-destructive/10')
+    expect(badge.closest('tr')?.textContent).toContain('−02:00')
+  })
   beforeEach(() => {
     window.localStorage.clear()
     mockFetch(200, [])
@@ -62,6 +72,23 @@ describe('routes', () => {
     renderAt(path)
 
     expect(screen.getByRole('heading', { level: 2, name: title })).toBeTruthy()
+  })
+
+  // Every former placeholder route now renders its feature page.
+  it.each([
+    [
+      '/simulation',
+      () => screen.findByRole('region', { name: 'KPI simulácie' }),
+    ],
+    ['/changeover', () => screen.findByText('CO-01: 56 N2 → 56 C2')],
+    ['/amr', () => screen.findByText('Riziko zastavenia linky')],
+    ['/copilot', () => screen.findByText('Opýtajte sa logistického copilota')],
+  ])('renders the feature page at %s', async (path, content) => {
+    renderAt(path)
+
+    expect(await content()).toBeTruthy()
+    await waitFor(() => expect(screen.queryByRole('status')).toBeNull())
+    expect(screen.queryByRole('alert')).toBeNull()
   })
 
   it('shows navigation to every page and marks the active one', () => {

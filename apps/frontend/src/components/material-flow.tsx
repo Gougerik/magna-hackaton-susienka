@@ -40,11 +40,11 @@ export const MaterialFlow = ({ params }: { params: FlowParams }) => {
 
   return (
     <section aria-labelledby={`${id}-heading`} className="space-y-2">
-      <h2 className="text-xl font-semibold" id={`${id}-heading`}>
+      <h3 className="text-lg font-semibold" id={`${id}-heading`}>
         {t('title')}
-      </h2>
+      </h3>
       <p className="text-sm text-muted-foreground">{t('description')}</p>
-      <div className="overflow-x-auto rounded border">
+      <div className="overflow-x-auto rounded-lg border">
         <svg
           aria-label={t('title')}
           className="h-auto w-full min-w-[720px] text-foreground"
