@@ -13,9 +13,23 @@
     "lint": "nx run-many -t lint",
     "typecheck": "nx run-many -t typecheck",
     "test": "nx run-many -t test",
-    "definitions": "nx openapi backend"
+    "definitions": "nx openapi backend",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "*.{ts,tsx}": [
+      "eslint --fix --no-warn-ignored",
+      "prettier --write"
+    ],
+    "apps/backend/**/*.py": [
+      "uv run --directory apps/backend ruff check --fix",
+      "uv run --directory apps/backend ruff format"
+    ]
   },
   "devDependencies": {
+    "@commitlint/cli": "^21.2.4",
+    "@commitlint/config-conventional": "^21.2.4",
+    "@eslint/compat": "^2.1.1",
     "@eslint/js": "^9.8.0",
     "@nx/eslint": "23.3.0",
     "@nx/eslint-plugin": "23.3.0",
@@ -40,11 +54,17 @@
     "eslint-config-prettier": "^10.0.0",
     "eslint-plugin-import": "2.31.0",
     "eslint-plugin-jsx-a11y": "6.10.1",
+    "eslint-plugin-prettier": "^5.5.7",
     "eslint-plugin-react": "^7.35.0",
     "eslint-plugin-react-hooks": "5.0.0",
+    "eslint-plugin-unused-imports": "^4.4.1",
+    "husky": "^9.1.7",
     "jiti": "2.4.2",
     "jsdom": "^27.1.0",
+    "lint-staged": "^17.6.0",
     "nx": "23.3.0",
+    "prettier": "^3.9.10",
+    "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "^4.3.5",
     "tslib": "^2.8.1",
     "typescript": "^6",
