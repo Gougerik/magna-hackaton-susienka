@@ -15,7 +15,6 @@ class Settings(BaseSettings):
     llm_base_url: str = "http://localhost:11434/v1"
     llm_model: str = "qwen3:8b"
     llm_api_key: str = "ollama"
-    llm_timeout_s: float = 120
     log_level: str = "INFO"
 
 

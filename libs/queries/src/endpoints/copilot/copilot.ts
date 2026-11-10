@@ -17,7 +17,6 @@ import type {
 import type {
   ChatRequest,
   ChatResponse,
-  ErrorDetail,
   HTTPValidationError
 } from '../../model';
 
@@ -75,7 +74,7 @@ return customInstance<ChatResponse>(getChatUrl(),
 
 export const getChatMutationKey = () => ['chat'] as const;
 
-export const getChatMutationOptions = <TError = ErrorType<HTTPValidationError | ErrorDetail>,
+export const getChatMutationOptions = <TError = ErrorType<HTTPValidationError>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof chat>>, TError,ChatMutationVariables, TContext>, request?: SecondParameter<typeof customInstance>}
 ): UseMutationOptions<Awaited<ReturnType<typeof chat>>, TError,ChatMutationVariables, TContext> => {
 
@@ -104,11 +103,11 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type ChatMutationResult = NonNullable<Awaited<ReturnType<typeof chat>>>
     export type ChatMutationBody = BodyType<ChatRequest>
-    export type ChatMutationError = ErrorType<HTTPValidationError | ErrorDetail>
+    export type ChatMutationError = ErrorType<HTTPValidationError>
     export type ChatMutationVariables = {data: BodyType<ChatRequest>}
 
     /** @summary Chat */
-export const useChat = <TError = ErrorType<HTTPValidationError | ErrorDetail>,
+export const useChat = <TError = ErrorType<HTTPValidationError>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof chat>>, TError,ChatMutationVariables, TContext>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof chat>>,
