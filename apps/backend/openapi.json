@@ -146,11 +146,11 @@
             "schema": {
               "type": "number",
               "minimum": 0,
-              "description": "Line-2 SM to point of use, one way (mentors)",
+              "description": "Line-2 SM to point of use, one way (to clarify)",
               "default": 200,
               "title": "Tier2 Distance M"
             },
-            "description": "Line-2 SM to point of use, one way (mentors)"
+            "description": "Line-2 SM to point of use, one way (to clarify)"
           },
           {
             "name": "amr_utilisation",
@@ -446,11 +446,11 @@
             "schema": {
               "type": "number",
               "minimum": 0,
-              "description": "Line-2 SM to point of use, one way (mentors)",
+              "description": "Line-2 SM to point of use, one way (to clarify)",
               "default": 200,
               "title": "Tier2 Distance M"
             },
-            "description": "Line-2 SM to point of use, one way (mentors)"
+            "description": "Line-2 SM to point of use, one way (to clarify)"
           },
           {
             "name": "amr_utilisation",
@@ -742,11 +742,11 @@
             "schema": {
               "type": "number",
               "minimum": 0,
-              "description": "Line-2 SM to point of use, one way (mentors)",
+              "description": "Line-2 SM to point of use, one way (to clarify)",
               "default": 200,
               "title": "Tier2 Distance M"
             },
-            "description": "Line-2 SM to point of use, one way (mentors)"
+            "description": "Line-2 SM to point of use, one way (to clarify)"
           },
           {
             "name": "amr_utilisation",
@@ -1593,7 +1593,7 @@
             "type": "number",
             "minimum": 0.0,
             "title": "Tier2 Distance M",
-            "description": "Line-2 SM to point of use, one way (mentors)",
+            "description": "Line-2 SM to point of use, one way (to clarify)",
             "default": 200
           },
           "amr_utilisation": {
