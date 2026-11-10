@@ -42,14 +42,14 @@ Formulas: [`decisions.md`](decisions.md) D18–D20 and AGENTS.md "Core formulas"
 
 ## API contract (MAG-10)
 
-Models: `apps/backend/app/domain/models.py`. Schema: `apps/backend/openapi.json` (regenerate with `pnpm definitions`). Endpoints marked *stub* return fake data from `app/api/stub_data.py` until the engine/simulation are wired in.
+Models: `apps/backend/app/domain/models.py`. Schema: `apps/backend/openapi.json` (regenerate with `pnpm definitions`). Engine endpoints run `app/engine/pipeline.py` over the dataset loaded from `apps/backend/data/*.csv` (replaced by `POST /api/plan/upload`). Endpoints marked *stub* return fake data from `app/api/stub_data.py` until batch 2.
 
 | Method | Path | operationId | Returns |
 |---|---|---|---|
 | GET | `/health` | `getHealth` | `Health` – status, Ollama reachability |
-| GET | `/api/materials` | `listMaterials` | `MaterialPolicy[]` – demand, LT, LT demand, SS, Min, Max, stacks full/empty (*stub*) |
-| GET | `/api/supermarket` | `getSupermarket` | `SupermarketSummary` – positions, area, AMR fleet, layout positions (*stub*) |
-| GET | `/api/line-side` | `listLineSideSlots` | `LineSideSlot[]` – family slots, changeover zone (*stub*) |
+| GET | `/api/materials` | `listMaterials` | `MaterialPolicy[]` – demand, LT, LT demand, SS, Min, Max, stacks full/empty for every material the plan consumes |
+| GET | `/api/supermarket` | `getSupermarket` | `SupermarketSummary` – positions, area, AMR fleet, layout positions incl. changeover staging |
+| GET | `/api/line-side` | `listLineSideSlots` | `LineSideSlot[]` – 13 family slots + changeover zone at plan start (first variant running, second prepared) |
 | POST | `/api/simulate` | `simulate` | `SimulationResult` – sampled time series, events, AMR requests, KPIs (*stub*) |
 | GET | `/api/scenarios` | `listScenarios` | `Scenario[]` – six mandatory test scenarios from `data/scenarios.json` |
 | POST | `/api/plan/upload` | `uploadPlan` | `PlanUploadResult` – multipart `file` (.xlsx only), imported variants, counts and warnings |

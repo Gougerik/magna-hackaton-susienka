@@ -7,15 +7,12 @@ Replaced by engine/sim results in MAG-28 and batch 2. Numbers follow the assignm
 from app.domain.models import (
     AmrRequest,
     ChatResponse,
-    LineSideSlot,
     MaterialPolicy,
     MaterialSeries,
     ScenarioParams,
     SimEvent,
     SimKpis,
     SimulationResult,
-    SupermarketPosition,
-    SupermarketSummary,
     ToolCallRecord,
 )
 
@@ -52,91 +49,6 @@ MATERIALS: list[MaterialPolicy] = [
     _policy("OS1 (N2)", "OS1", 20, 96),
     _policy("OS1 (M2)", "OS1", 15, 96),
     _policy("G4 (2_56)", "G4", 30, 48),
-]
-
-
-def supermarket() -> SupermarketSummary:
-    layout: list[SupermarketPosition] = []
-    aisle_m = 1.5
-    for row, material in enumerate(MATERIALS):
-        kinds = ["full"] * material.stacks_full + ["empty"] * material.stacks_empty
-        for col, kind in enumerate(kinds):
-            layout.append(
-                SupermarketPosition(
-                    x=col * BASKET_W_M,
-                    y=row * (BASKET_D_M + aisle_m),
-                    width=BASKET_W_M,
-                    depth=BASKET_D_M,
-                    kind=kind,
-                    material=material.id,
-                )
-            )
-    changeover_y = len(MATERIALS) * (BASKET_D_M + aisle_m)
-    for col in range(4):
-        layout.append(
-            SupermarketPosition(
-                x=col * BASKET_W_M,
-                y=changeover_y,
-                width=BASKET_W_M,
-                depth=BASKET_D_M,
-                kind="changeover",
-            )
-        )
-    width = max(p.x + p.width for p in layout)
-    depth = max(p.y + p.depth for p in layout)
-    return SupermarketSummary(
-        positions=len(layout),
-        area_m2=round(width * depth, 2),
-        width_m=round(width, 2),
-        depth_m=round(depth, 2),
-        amr_fleet=2,
-        amr_trips_per_h=6.5,
-        amr_cycle_s=420,
-        layout=layout,
-    )
-
-
-LINE_SIDE: list[LineSideSlot] = [
-    LineSideSlot(
-        id="slot-IS1",
-        kind="family",
-        family="IS1",
-        material="IS1 (2_XX)",
-        stacks=1,
-        distance_m=200,
-    ),
-    LineSideSlot(
-        id="slot-IS2",
-        kind="family",
-        family="IS2",
-        material="IS2 (2_56)",
-        next_material="IS2 (2_34)",
-        stacks=1,
-        distance_m=200,
-    ),
-    LineSideSlot(
-        id="slot-OS1",
-        kind="family",
-        family="OS1",
-        material="OS1 (N2)",
-        stacks=1,
-        distance_m=200,
-    ),
-    LineSideSlot(
-        id="slot-G4",
-        kind="family",
-        family="G4",
-        material="G4 (2_56)",
-        stacks=1,
-        distance_m=200,
-    ),
-    LineSideSlot(
-        id="changeover",
-        kind="changeover",
-        next_material="IS2 (2_34)",
-        stacks=2,
-        distance_m=200,
-    ),
 ]
 
 

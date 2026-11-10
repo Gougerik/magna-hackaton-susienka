@@ -1,4 +1,4 @@
-"""`/api` routes. Stubbed until the engine (MAG-28) and simulation (batch 2) are wired in."""
+"""`/api` routes. Engine endpoints use the loaded dataset; simulate and chat are stubs (batch 2)."""
 
 import json
 from dataclasses import replace
@@ -11,7 +11,7 @@ from fastapi import APIRouter, HTTPException, Query, Request, UploadFile
 from openpyxl.utils.exceptions import InvalidFileException
 
 from app.api import stub_data
-from app.data import DATA_DIR, Dataset
+from app.data import DATA_DIR, Dataset, load_data
 from app.domain.models import (
     ChatRequest,
     ChatResponse,
@@ -24,6 +24,7 @@ from app.domain.models import (
     SimulationResult,
     SupermarketSummary,
 )
+from app.engine import pipeline
 from app.engine.consumption import unmapped_variants
 from app.importers.plan import parse_plan
 
@@ -33,24 +34,34 @@ router = APIRouter(prefix="/api")
 Params = Annotated[ScenarioParams, Query()]
 
 
+def get_dataset(request: Request) -> Dataset:
+    """Dataset loaded at startup (lifespan); loaded on first use if startup was skipped."""
+    if not hasattr(request.app.state, "dataset"):
+        request.app.state.dataset = load_data()
+    return request.app.state.dataset
+
+
 @lru_cache
 def load_scenarios() -> list[Scenario]:
     return [Scenario.model_validate(s) for s in json.loads(SCENARIOS_FILE.read_text())]
 
 
 @router.get("/materials", operation_id="listMaterials", tags=["engine"])
-def list_materials(params: Params) -> list[MaterialPolicy]:
-    return stub_data.MATERIALS
+def list_materials(params: Params, request: Request) -> list[MaterialPolicy]:
+    data = get_dataset(request)
+    return pipeline.material_policies(data.plan, data.bom, data.materials, params)
 
 
 @router.get("/supermarket", operation_id="getSupermarket", tags=["engine"])
-def get_supermarket(params: Params) -> SupermarketSummary:
-    return stub_data.supermarket()
+def get_supermarket(params: Params, request: Request) -> SupermarketSummary:
+    data = get_dataset(request)
+    return pipeline.supermarket(data.plan, data.bom, data.materials, params)
 
 
 @router.get("/line-side", operation_id="listLineSideSlots", tags=["engine"])
-def list_line_side_slots(params: Params) -> list[LineSideSlot]:
-    return stub_data.LINE_SIDE
+def list_line_side_slots(params: Params, request: Request) -> list[LineSideSlot]:
+    data = get_dataset(request)
+    return pipeline.line_side(data.plan, data.bom, params)
 
 
 @router.post("/simulate", operation_id="simulate", tags=["simulation"])
@@ -97,7 +108,7 @@ def upload_plan(file: UploadFile, request: Request) -> PlanUploadResult:
     if not plan:
         raise HTTPException(status_code=400, detail="No Line 2 production slots found")
 
-    dataset: Dataset = request.app.state.dataset
+    dataset = get_dataset(request)
     warnings.extend(
         f"No converter mapping for {variant}"
         for variant in unmapped_variants(plan, dataset.bom)
