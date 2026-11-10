@@ -26,7 +26,13 @@ const notifyApiError = (error: unknown) => {
 export const createQueryClient = () =>
   new QueryClient({
     queryCache: new QueryCache({ onError: notifyApiError }),
-    mutationCache: new MutationCache({ onError: notifyApiError }),
+    mutationCache: new MutationCache({
+      // Mutations that render their own error state opt out with
+      // `meta: { skipErrorToast: true }`.
+      onError: (error, _variables, _context, mutation) => {
+        if (mutation.meta?.skipErrorToast !== true) notifyApiError(error)
+      },
+    }),
     defaultOptions: {
       queries: {
         retry: 1,

@@ -145,5 +145,26 @@
     "changeoverZone": "Changeover zone",
     "changeoverCapacity": "{stacks, plural, one {# stack} other {# stacks}}",
     "critical": "Critical materials"
+  },
+  "copilot": {
+    "emptyTitle": "Ask the logistics copilot",
+    "emptyHint": "It answers with numbers from the calculation engine – pick a question below or type your own.",
+    "suggestionsLabel": "Suggested questions",
+    "suggestions": {
+      "g4Critical": "Why is G4 critical?",
+      "jph60": "What if 60 JPH?",
+      "amrDelay": "What if AMR delay 5 min?"
+    },
+    "inputLabel": "Message to the copilot",
+    "inputPlaceholder": "Ask a what-if question…",
+    "send": "Send",
+    "thinking": "Copilot is thinking…",
+    "you": "You:",
+    "assistant": "Copilot:",
+    "toolCalls": "{count, plural, =1 {# engine call} other {# engine calls}}",
+    "offlineTitle": "Copilot is offline",
+    "offlineDescription": "The local language model is not running. Start Ollama and try again – the calculations on the other pages still work.",
+    "errorTitle": "The copilot could not answer",
+    "errorDescription": "Please try again in a moment."
   }
 }
