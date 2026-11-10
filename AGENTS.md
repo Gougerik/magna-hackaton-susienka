@@ -94,7 +94,7 @@ production plan → variant → material consumption → required stock → Min/
 number of stacks → supermarket size → replenishment trigger → changeover prep → AMR request →
 material exchange → delivery to point of use.
 
-Material flow is **two-tier** (D17): `Existing SM` →(AMR, 200 m)→ `Line-2 SM` →(short hop, default 20 m)→ `point of use`
+Material flow is **two-tier** (D17): `Existing SM` →(AMR, 200 m)→ `Line-2 SM` →(tier-2 hop, 200 m per mentors)→ `point of use`
 (one slot per material family + shared changeover zone, D20).
 
 Input files:

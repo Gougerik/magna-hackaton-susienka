@@ -103,7 +103,7 @@ LINE_SIDE: list[LineSideSlot] = [
         family="IS1",
         material="IS1 (2_XX)",
         stacks=1,
-        distance_m=20,
+        distance_m=200,
     ),
     LineSideSlot(
         id="slot-IS2",
@@ -112,7 +112,7 @@ LINE_SIDE: list[LineSideSlot] = [
         material="IS2 (2_56)",
         next_material="IS2 (2_34)",
         stacks=1,
-        distance_m=20,
+        distance_m=200,
     ),
     LineSideSlot(
         id="slot-OS1",
@@ -120,7 +120,7 @@ LINE_SIDE: list[LineSideSlot] = [
         family="OS1",
         material="OS1 (N2)",
         stacks=1,
-        distance_m=20,
+        distance_m=200,
     ),
     LineSideSlot(
         id="slot-G4",
@@ -128,14 +128,14 @@ LINE_SIDE: list[LineSideSlot] = [
         family="G4",
         material="G4 (2_56)",
         stacks=1,
-        distance_m=20,
+        distance_m=200,
     ),
     LineSideSlot(
         id="changeover",
         kind="changeover",
         next_material="IS2 (2_34)",
         stacks=2,
-        distance_m=20,
+        distance_m=200,
     ),
 ]
 
