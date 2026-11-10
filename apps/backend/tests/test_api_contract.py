@@ -126,10 +126,10 @@ def test_every_route_has_explicit_operation_id():
 
 def test_simulate_explicit_default_overrides_scenario():
     body = client.post(
-        "/api/simulate", json={"scenario_id": "multi_critical", "params": {"jph": 55}}
+        "/api/simulate", json={"scenario_id": "changeover", "params": {"jph": 55}}
     ).json()
     assert body["params"]["jph"] == 55
-    assert body["params"]["amr_utilisation"] == 0.6
+    assert body["params"]["changeover_reserve_s"] == 600
 
 
 def test_simulate_returns_timeline_and_changeovers():

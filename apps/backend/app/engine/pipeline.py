@@ -89,16 +89,18 @@ def simulation(
     materials: list[Material],
     params: ScenarioParams,
     *,
-    low_stock_material: str | None = None,
+    low_stock_materials: list[str] | None = None,
     low_stock_ratio: float = 1.0,
 ) -> SimulationResult:
-    """Week simulation with the minimum AMR fleet; one material may start below Min."""
+    """Week simulation with the minimum AMR fleet; some materials may start below Min."""
     from app.sim.simulation import simulate
 
     policies = material_policies(plan, bom, materials, params)
     fleet = max(1, amr_fleet(amr_trips_per_h(policies, params), params))
     low = {
-        p.id: p.min * low_stock_ratio for p in policies if p.id == low_stock_material
+        p.id: p.min * low_stock_ratio
+        for p in policies
+        if p.id in (low_stock_materials or [])
     }
     return simulate(
         expand_plan(plan, params), bom, policies, fleet, params, low_stock=low

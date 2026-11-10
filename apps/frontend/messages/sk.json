@@ -308,5 +308,26 @@
       "in_transit": "Na ceste",
       "delivered": "Doručená"
     }
+  },
+  "copilot": {
+    "emptyTitle": "Opýtajte sa logistického copilota",
+    "emptyHint": "Odpovedá číslami z výpočtového enginu – vyberte otázku nižšie alebo napíšte vlastnú.",
+    "suggestionsLabel": "Navrhované otázky",
+    "suggestions": {
+      "g4Critical": "Prečo je G4 kritický?",
+      "jph60": "Čo ak bude 60 JPH?",
+      "amrDelay": "Čo ak bude meškanie AMR 5 min?"
+    },
+    "inputLabel": "Správa pre copilota",
+    "inputPlaceholder": "Položte otázku „čo ak“…",
+    "send": "Odoslať",
+    "thinking": "Copilot premýšľa…",
+    "you": "Vy:",
+    "assistant": "Copilot:",
+    "toolCalls": "{count, plural, one {# volanie enginu} few {# volania enginu} other {# volaní enginu}}",
+    "offlineTitle": "Copilot je offline",
+    "offlineDescription": "Lokálny jazykový model nebeží. Spustite Ollamu a skúste znova – výpočty na ostatných stránkach fungujú.",
+    "errorTitle": "Copilot nevedel odpovedať",
+    "errorDescription": "Skúste to o chvíľu znova."
   }
 }

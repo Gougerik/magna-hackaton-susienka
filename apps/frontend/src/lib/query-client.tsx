@@ -42,7 +42,10 @@ export const createQueryClient = () =>
   new QueryClient({
     queryCache: new QueryCache({ onError: notifyApiError }),
     mutationCache: new MutationCache({
+      // Mutations that render their own error state opt out with
+      // `meta: { skipErrorToast: true }`; `showServerDetail` adds the API detail.
       onError: (error, _variables, _context, mutation) => {
+        if (mutation.meta?.skipErrorToast === true) return
         toast.error(
           <ApiErrorToast
             error={error}

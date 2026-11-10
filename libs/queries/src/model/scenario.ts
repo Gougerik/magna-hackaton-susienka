@@ -24,10 +24,10 @@ export interface Scenario {
      * @maximum 1
      */
   mix_share?: number;
-  /** Below trigger: material starting below Min */
-  low_stock_material?: string | null;
+  /** Below trigger: materials found below Min when the line first uses them */
+  low_stock_materials?: string[];
   /**
-     * Start stock of `low_stock_material` as a share of Min
+     * Stock of each `low_stock_materials` entry as a share of Min
      * @minimum 0
      * @maximum 1
      */

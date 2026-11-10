@@ -12,7 +12,7 @@ The dashboard shows Min/Max and safety stock per material. Its KPI cards show th
 
 ## 3. Supermarket layout and material flow
 
-Open **Layout** in the navigation. It uses the recalculation parameters set on the dashboard. The layout shows full, empty and changeover positions, the footprint dimensions and total area. Hover over a material position to see its stock details.
+Open **Layout** in the navigation. It uses the recalculation parameters set on the dashboard. The layout shows full, empty and changeover positions grouped in one block per material family (two rows facing the AMR aisles), the footprint dimensions and total area. Hover over a material position to see its stock details.
 
 The material flow diagram shows the AMR route from the existing supermarket to the Line 2 supermarket. The dashed arrow shows the return trip with empty stacks. Each family arrow shows the short-hop distance and the planned average rate for the assigned material, calculated as pieces per hour divided by pieces per stack. Unused family slots show zero flow. The shared changeover zone shows its stack capacity. When the API supplies variant codes, the diagram labels the active gearbox variant and the variant being prepared.
 
@@ -48,7 +48,13 @@ _Batch 2._ The six mandatory scenarios and what each demonstrates.
 
 ## 7. Logistics copilot
 
-_Batch 3._ Example questions, what the "steps" under an answer mean, limits of the local model.
+Page **Copilot** (`/copilot`). Ask a what-if question in your own words or click one of the suggested questions ("Why is G4 critical?", "What if 60 JPH?", "What if AMR delay 5 min?"). The whole conversation is sent with every question, so follow-ups like "and with 2 AMRs?" work.
+
+Under each answer, **"N engine calls"** expands the calculation-engine functions the copilot ran: the function name and the key numbers from its result. Those numbers come straight from the engine – trust them over numbers written in the answer text.
+
+If the local language model (Ollama) is not running, the page shows **"Copilot is offline"**; all other pages keep working.
+
+_Batch 3:_ answers from the real local model (until then the page uses a stub answer), limits of the 8B model.
 
 ## 8. Glossary
 
