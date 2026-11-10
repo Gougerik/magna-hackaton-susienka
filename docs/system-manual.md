@@ -54,7 +54,14 @@ pnpm nx test backend    # pytest + coverage (engine ≥ 80 %)
 pnpm nx test frontend   # vitest
 pnpm nx run-many -t lint typecheck
 pnpm definitions        # regenerate openapi.json + libs/queries after API changes
+pnpm exec prettier --write <files>   # format TS/JSON/CSS (config in .prettierrc)
 ```
+
+Git hooks (husky, installed by `pnpm install`):
+- `pre-commit` → lint-staged: ESLint `--fix` + Prettier on staged `*.ts(x)`, `ruff check --fix` + `ruff format` on staged backend `*.py`.
+- `commit-msg` → commitlint: Conventional Commit, scope from `.claude/skills/commit/SKILL.md`, header ≤ 72 chars, **body required**.
+
+Hooks need `pnpm` (and `uv` for Python files) on `PATH`. With nvm, GUI git clients may not see it – commit from a terminal, or add `export NVM_DIR="$HOME/.nvm"; . "$NVM_DIR/nvm.sh"` to `~/.config/husky/init.sh`.
 
 ## 6. Data
 
@@ -69,3 +76,5 @@ pnpm definitions        # regenerate openapi.json + libs/queries after API chang
 | Copilot slow | use smaller model or a free hosted OpenAI-compatible endpoint via `.env` |
 | Frontend types out of date | `pnpm definitions` |
 | `uv sync` fails | `uv python install` then retry |
+| Commit rejected by `commit-msg` | add a body (2–6 lines) and use a scope from the commit skill table |
+| `pnpm: command not found` in a git hook | see "Git hooks" above (nvm not loaded) |
