@@ -51,6 +51,19 @@ def test_round_up_to_stacks_exact_multiple_and_remainder():
     assert round_up_to_stacks(0, 64) == 0
 
 
+@pytest.mark.parametrize(
+    ("demand", "min_qty", "full_stacks"), [(512, 64, 3), (513, 128, 4)]
+)
+def test_policy_stack_boundary(demand, min_qty, full_stacks):
+    params = ScenarioParams(amr_delay_s=30, sigma_lt_ratio=0)
+    policy = material_policy("IS2 (2_56)", "IS2", demand, 64, params)
+
+    assert policy.min == min_qty
+    assert policy.max == min_qty + 128
+    assert policy.stacks_full == full_stacks
+    assert policy.stacks_empty == 2
+
+
 def test_higher_availability_increases_safety_stock():
     low = safety_stock(44.5, 420, ScenarioParams(availability=0.95))
     high = safety_stock(44.5, 420, ScenarioParams(availability=0.999))
