@@ -159,7 +159,7 @@ Each decision lists: decision · alternatives considered · why · how it was ve
 
 - **Decision:** `Existing SM` →(AMR, 200 m)→ `Line-2 SM` →(short hop)→ `point of use` (limited slots + changeover zone).
 - **Alternatives:** one tier (Line-2 SM slots = points of use).
-- **Why:** the assignment states both that the new SM stores material consumed by production **and** that points of use on the line lack capacity for all variants – only a two-tier model satisfies both. AMR parameters (4 km/h, 30 s, 2 stacks, 200 m) apply to tier 1; tier-2 hop distance is an assumption (configurable, default 20 m).
+- **Why:** the assignment states both that the new SM stores material consumed by production **and** that points of use on the line lack capacity for all variants – only a two-tier model satisfies both. AMR parameters (4 km/h, 30 s, 2 stacks, 200 m) apply to tier 1; tier-2 hop distance confirmed by mentors as 200 m (configurable `tier2_distance_m`).
 
 ### D18 – Safety stock: statistical on lead-time variability
 
@@ -221,11 +221,23 @@ Each decision lists: decision · alternatives considered · why · how it was ve
 
 ## Assumptions to confirm with Magna mentors
 
-1. Each gearbox consumes **1 piece** of each mapped material family.
-2. `G1` and `G2/Rev` are in storage but missing from the converter – excluded or used by all variants?
-3. Meaning of `Carton NEW` packaging rows and `Inv. D3.6` rows in the plan.
+### Mentor answers (2026-11-10, MAG-19)
+
+| Question | Answer | Effect |
+|---|---|---|
+| 1 piece per gearbox per material family? | **Yes, always one** | confirmed, no change |
+| `G1`, `G2/Rev` missing from converter | **Same ratio – they are consumed** | importer adds `G1 (2_XX)` to every variant and `G2/Rev (2_<nn>)` matching the variant number (34/35/46); variants without a matching `G2/Rev` material (e.g. `56 …`) get none – logged |
+| σ_LT real data? | no answer | assumption 25 % of mean LT stays |
+| Distance Line-2 SM → line (assumed 20 m) | **200 m** | `tier2_distance_m` default 200 m (tier-2 hop 180 s); AMR lead time unchanged |
+| Stacking height | no answer | stays a parameter (MAG-25) |
+| `Carton NEW` / `Inv. D3.6` rows | **Exclude** | importer drops them (golden values already assume this) |
+| Normalise variant names (`56_H2` = `56 H2`) | **Yes** | confirmed |
+
+1. ~~Each gearbox consumes **1 piece** of each mapped material family.~~ Confirmed.
+2. ~~`G1` and `G2/Rev` excluded~~ – answered: consumed at the same ratio (see table).
+3. ~~Meaning of `Carton NEW` / `Inv. D3.6` rows~~ – answered: exclude.
 4. Stacking height / stacks per floor position in the supermarket (for area calculation).
-5. Tier-2 distance (Line-2 SM → point of use) and whether that hop is AMR or manual.
+5. Tier-2 distance answered: 200 m. Transport mode of that hop still open (assumed same speed as AMR).
 6. Variability of AMR lead time (σ_LT) – any real data?
 7. Empty-stack reserve is one AMR return batch (two stacks) per material. This keeps return capacity aligned with the two-stack AMR limit until real return-loop data is available.
 8. Lead time = one full AMR loop (≈ 420 s), not only the 240 s delivery leg: a new request usually waits for an AMR that is still returning with empties. Conservative, matches the golden values (MAG-20).
@@ -251,6 +263,7 @@ Each decision lists: decision · alternatives considered · why · how it was ve
 | D5 | 2026-11-10 | Data as CSV + JSON, SQLite only if persistence needed | team 9 |
 | D14 | 2026-11-10 | Docker considered and dropped; reproducibility via pinned interpreters + lockfiles + Linux CI | team 9 |
 | D21a, D21b | 2026-11-10 | Bare shadcn/ui design; no Sentry/Prometheus (logging + health check instead) | team 9 |
+| D16–D17 | 2026-11-10 | Mentor answers: G1/G2-Rev consumed (1:1), Carton NEW / Inv. D3.6 excluded, tier-2 distance 200 m | Magna mentors |
 
 ## Stretch goals (only if core is done)
 
