@@ -52,7 +52,7 @@ Models: `apps/backend/app/domain/models.py`. Schema: `apps/backend/openapi.json`
 | GET | `/api/line-side` | `listLineSideSlots` | `LineSideSlot[]` – family slots, changeover zone (*stub*) |
 | POST | `/api/simulate` | `simulate` | `SimulationResult` – sampled time series, events, AMR requests, KPIs (*stub*) |
 | GET | `/api/scenarios` | `listScenarios` | `Scenario[]` – six mandatory test scenarios from `data/scenarios.json` |
-| POST | `/api/plan/upload` | `uploadPlan` | `PlanUploadResult` – multipart `file` (.xlsx only, *stub*) |
+| POST | `/api/plan/upload` | `uploadPlan` | `PlanUploadResult` – multipart `file` (.xlsx only), imported variants, counts and warnings |
 | POST | `/api/chat` | `chat` | `ChatResponse` – answer + executed tool calls (*stub*) |
 
 GET calculation endpoints take every `ScenarioParams` field as an optional query parameter (defaults = assignment values). `POST /api/simulate` takes `{scenario_id?, params}`: scenario params first, then fields the client explicitly sent override them.
@@ -64,6 +64,8 @@ GET calculation endpoints take every `ScenarioParams` field as an optional query
 Units inside the backend: seconds, pieces, metres.
 
 The converter export `variant_materials.csv` has one row per variant type and mapped family (`variant, family, material, qty`). Drive is only available in the plan. The storage export `materials.csv` provides the corresponding stack capacity and current count (`material, family, pcs_per_stack, current_stacks`).
+
+`app.data.load_data()` loads the three CSV files into a `Dataset` (`plan`, `bom`, `materials`) at startup. Calculation routes can read the active dataset from `request.app.state.dataset`. A successful upload replaces the active plan in memory for the current backend run and keeps the bundled converter and materials.
 
 ## Cross-cutting
 

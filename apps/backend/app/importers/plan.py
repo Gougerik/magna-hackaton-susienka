@@ -32,8 +32,16 @@ def _sequence(value: object) -> int:
     )
 
 
-def parse_plan(source: str | Path | BinaryIO) -> list[PlanSlot]:
+def parse_plan(
+    source: str | Path | BinaryIO, *, warnings: list[str] | None = None
+) -> list[PlanSlot]:
     """Read the Line 2 block from a workbook in the bundled plan format."""
+
+    def warn(message: str) -> None:
+        logger.warning(message)
+        if warnings is not None:
+            warnings.append(message)
+
     workbook = load_workbook(source, read_only=True, data_only=True)
     try:
         if "Plan" not in workbook.sheetnames:
@@ -58,20 +66,14 @@ def parse_plan(source: str | Path | BinaryIO) -> list[PlanSlot]:
                 if quantity is None or quantity == 0:
                     continue
                 if row[3] == "Carton NEW":
-                    logger.warning(
-                        "Plan row %d (%s): skipped %s pieces packaged as Carton NEW",
-                        row_number,
-                        day,
-                        quantity,
+                    warn(
+                        f"Plan row {row_number} ({day}): skipped {quantity} pieces packaged as Carton NEW"
                     )
                     continue
                 if not row[4]:
-                    logger.warning(
-                        "Plan row %d (%s): skipped %s pieces without a variant (%s)",
-                        row_number,
-                        day,
-                        quantity,
-                        row[5] or "no description",
+                    warn(
+                        f"Plan row {row_number} ({day}): skipped {quantity} pieces without a variant "
+                        f"({row[5] or 'no description'})"
                     )
                     continue
                 try:
