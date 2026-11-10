@@ -5,6 +5,7 @@ import { IntlProvider, useTranslations } from 'use-intl'
 import enMessages from '../../messages/en.json'
 import skMessages from '../../messages/sk.json'
 
+import { SupermarketLayout } from '@/components/supermarket-layout'
 import { getStoredLocale, type Locale, storeLocale } from '@/lib/locale'
 import { MaterialsPage } from '@/pages/materials-page'
 
@@ -50,6 +51,7 @@ const AppContent = ({ locale, onLocaleChange }: LanguageSwitcherProps) => {
         <LanguageSwitcher locale={locale} onLocaleChange={onLocaleChange} />
       </header>
       <MaterialsPage />
+      <SupermarketLayout />
     </main>
   )
 }

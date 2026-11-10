@@ -34,15 +34,29 @@ const materials = [
   },
 ]
 
+const supermarket = {
+  positions: 3,
+  area_m2: 1.63,
+  width_m: 1.26,
+  depth_m: 1.29,
+  amr_fleet: 1,
+  amr_trips_per_h: 1,
+  amr_cycle_s: 420,
+  layout: [],
+}
+
 describe('App', () => {
   beforeEach(() => {
     window.localStorage.clear()
     vi.stubGlobal(
       'fetch',
-      vi.fn(async () =>
-        Response.json(materials, {
-          headers: { 'content-type': 'application/json' },
-        }),
+      vi.fn(async (input) =>
+        Response.json(
+          String(input).includes('/api/supermarket') ? supermarket : materials,
+          {
+            headers: { 'content-type': 'application/json' },
+          },
+        ),
       ),
     )
   })

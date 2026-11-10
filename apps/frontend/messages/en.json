@@ -40,5 +40,24 @@
       "fullStacks": "ceil(Max / pieces per stack).",
       "emptyStacks": "Reserved returning empty-stack positions."
     }
+  },
+  "layout": {
+    "title": "Line 2 supermarket layout",
+    "description": "Generated from calculated full and empty stack positions.",
+    "loading": "Loading supermarket layout…",
+    "error": "Supermarket layout could not be loaded.",
+    "positions": "Positions",
+    "dimensions": "Dimensions",
+    "area": "Total area",
+    "dimensionValue": "{width} × {depth} m",
+    "areaValue": "{area} m²",
+    "svgLabel": "Generated Line 2 supermarket layout",
+    "legend": {
+      "full": "Full stack",
+      "empty": "Empty stack",
+      "changeover": "Changeover zone"
+    },
+    "hoverHint": "Hover a material position for stock details.",
+    "hoverDetail": "{material}: {stacks} full stacks, Min {min}, Max {max}."
   }
 }

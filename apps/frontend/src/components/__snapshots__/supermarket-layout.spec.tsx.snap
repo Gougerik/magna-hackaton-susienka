@@ -1,0 +1,125 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`SupermarketLayoutSvg > matches the small scaled layout snapshot 1`] = `
+<div>
+  <div
+    class="space-y-4"
+  >
+    <div
+      class="flex flex-wrap gap-4 text-sm"
+      role="list"
+    >
+      <div
+        class="flex items-center gap-2"
+        role="listitem"
+      >
+        <span
+          aria-hidden="true"
+          class="h-3 w-3 rounded-sm"
+          style="background-color: hsl(var(--primary, 221 83% 53%));"
+        />
+        <span>
+          Full stack
+        </span>
+      </div>
+      <div
+        class="flex items-center gap-2"
+        role="listitem"
+      >
+        <span
+          aria-hidden="true"
+          class="h-3 w-3 rounded-sm"
+          style="background-color: hsl(var(--muted-foreground, 100 8% 45%));"
+        />
+        <span>
+          Empty stack
+        </span>
+      </div>
+      <div
+        class="flex items-center gap-2"
+        role="listitem"
+      >
+        <span
+          aria-hidden="true"
+          class="h-3 w-3 rounded-sm"
+          style="background-color: hsl(var(--accent, 38 92% 50%));"
+        />
+        <span>
+          Changeover zone
+        </span>
+      </div>
+    </div>
+    <svg
+      aria-label="Generated Line 2 supermarket layout"
+      class="h-auto w-full rounded border border-slate-200 bg-slate-50"
+      role="img"
+      viewBox="-1 0 2.26 1.29"
+    >
+      <rect
+        fill="white"
+        height="1.29"
+        stroke="hsl(var(--border, 214 32% 91%))"
+        width="1.26"
+        x="0"
+        y="0"
+      />
+      <text
+        fill="hsl(var(--foreground, 222 47% 11%))"
+        font-size="0.16"
+        x="-0.95"
+        y="0.215"
+      >
+        IS2
+      </text>
+      <rect
+        fill="hsl(var(--primary, 221 83% 53%))"
+        height="0.43"
+        rx="0.03"
+        stroke="white"
+        stroke-width="0.02"
+        width="0.63"
+        x="0"
+        y="0"
+      >
+        <title>
+          IS2 (2_56)
+        </title>
+      </rect>
+      <rect
+        fill="hsl(var(--muted-foreground, 100 8% 45%))"
+        height="0.43"
+        rx="0.03"
+        stroke="white"
+        stroke-width="0.02"
+        width="0.63"
+        x="0.63"
+        y="0"
+      >
+        <title>
+          IS2 (2_56)
+        </title>
+      </rect>
+      <rect
+        fill="hsl(var(--accent, 38 92% 50%))"
+        height="0.43"
+        rx="0.03"
+        stroke="white"
+        stroke-width="0.02"
+        width="0.63"
+        x="0"
+        y="0.86"
+      >
+        <title>
+          Changeover zone
+        </title>
+      </rect>
+    </svg>
+    <div
+      aria-live="polite"
+      class="min-h-6 text-sm text-slate-700"
+    >
+      Hover a material position for stock details.
+    </div>
+  </div>
+</div>
+`;

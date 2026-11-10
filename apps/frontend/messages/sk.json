@@ -40,5 +40,24 @@
       "fullStacks": "ceil(Max / ks na štapeľ).",
       "emptyStacks": "Rezervované pozície pre vracané prázdne štaple."
     }
+  },
+  "layout": {
+    "title": "Layout supermarketu Linky 2",
+    "description": "Generovaný z vypočítaných pozícií plných a prázdnych štapľov.",
+    "loading": "Načítavam layout supermarketu…",
+    "error": "Layout supermarketu sa nepodarilo načítať.",
+    "positions": "Pozície",
+    "dimensions": "Rozmery",
+    "area": "Celková plocha",
+    "dimensionValue": "{width} × {depth} m",
+    "areaValue": "{area} m²",
+    "svgLabel": "Generovaný layout supermarketu Linky 2",
+    "legend": {
+      "full": "Plný štapeľ",
+      "empty": "Prázdny štapeľ",
+      "changeover": "Prestávbová zóna"
+    },
+    "hoverHint": "Prejdite myšou nad pozíciu materiálu pre detail zásob.",
+    "hoverDetail": "{material}: {stacks} plné štaple, Min {min}, Max {max}."
   }
 }
