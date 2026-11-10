@@ -57,6 +57,14 @@ def parse_plan(source: str | Path | BinaryIO) -> list[PlanSlot]:
                 sequence, quantity = row[7 + index * 2 : 9 + index * 2]
                 if quantity is None or quantity == 0:
                     continue
+                if row[3] == "Carton NEW":
+                    logger.warning(
+                        "Plan row %d (%s): skipped %s pieces packaged as Carton NEW",
+                        row_number,
+                        day,
+                        quantity,
+                    )
+                    continue
                 if not row[4]:
                     logger.warning(
                         "Plan row %d (%s): skipped %s pieces without a variant (%s)",
