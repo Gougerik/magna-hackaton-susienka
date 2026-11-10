@@ -1,0 +1,243 @@
+# Architecture & Technology Decisions
+
+Project: Intelligent Logistic Supermarket – Magna hackathon, team 9
+Status: **draft for team review** · Last update: 2026-11-10
+
+Constraints that drive every decision:
+
+- **Time:** ~20 h until submission, minus ≥ 4 h sleep ⇒ ~16 working hours.
+- **Team:** 4 people – 2 frontend, 2 backend – working in parallel on feature branches.
+- **Evaluation:** correctness of calculations, data logic, practical feasibility of the supermarket; hackathon theme is **AI integration**.
+- **Cost:** no paid subscriptions or API keys.
+- **Principle:** simplest option that satisfies the assignment. Nice-to-haves go to "Stretch goals".
+
+Each decision lists: decision · alternatives considered · why · how it was verified · risk & mitigation.
+
+---
+
+## D1 – Monorepo: Nx + pnpm, Python via `nx:run-commands` + uv
+
+- **Decision:** One Nx workspace (pattern from our earlier project *navia*): `apps/frontend`, `apps/backend`, `libs/queries` (generated API client), `libs/ui` (shared UI primitives). The Python app is managed by `uv`; its `project.json` defines `dev`, `test`, `lint`, `format`, `openapi` targets with the built-in `nx:run-commands` executor calling `uv run …`.
+- **Alternatives:** `@nxlv/python` plugin; two separate folders with independent tooling; Turborepo.
+- **Why:** one command for `dev`, `test`, `lint` across both stacks (`pnpm nx run-many`), `nx affected` in CI, and a layout the team already knows. `run-commands` needs no plugin – ~10 min setup, zero plugin risk.
+- **Verified:** `@nxlv/python` README (v23) supports uv, but brings generators/inference we don't need and setup risk; `nx:run-commands` is part of core Nx.
+- **Risk:** no Python dependency graph in Nx – irrelevant with a single Python project.
+
+## D2 – Backend: Python 3.12 + FastAPI + pydantic v2
+
+- **Decision:** FastAPI app in `apps/backend`, typed request/response models with pydantic, Excel import with pandas + openpyxl.
+- **Alternatives:** Rust/Axum (as in navia), Node/NestJS.
+- **Why:** calculations and Excel parsing are the core – Python + pandas is the fastest way to write and read them; FastAPI produces OpenAPI automatically (needed for D6). Rust would cost too much time for a 16 h build.
+- **Verified:** uv docs have an official FastAPI integration guide (`uv run fastapi dev`).
+- **Risk:** low.
+
+## D3 – Calculation engine as pure functions inside the backend
+
+- **Decision:** `apps/backend/app/engine/` – deterministic, side-effect-free functions with typed inputs/outputs: `consumption`, `minmax`, `stacks`, `layout`, `changeover`, `amr`, `simulation`. No FastAPI or I/O imports. API and AI layers only call the engine.
+- **Alternatives:** separate `libs/engine` Python package; logic inside endpoints.
+- **Why:** the jury scores calculation correctness – pure functions are easiest to unit test and to explain line by line; the AI agent (D8) reuses the very same functions as tools, so AI answers are always backed by the real calculation. Kept inside the backend (not a separate lib) to avoid extra packaging.
+- **Verified:** design rule, enforced by code review and a test that imports engine without FastAPI.
+- **Risk:** none.
+
+## D4 – Simulation: precomputed, fixed time step (1 min)
+
+- **Decision:** a simple loop over the week in 60 s steps: line consumes per variant mix at JPH, triggers fire at Min, AMR requests are queued and served by N AMRs with travel + handling time, changeovers swap materials. Output = time series (stock per material, open requests, AMR state, events). Frontend scrubs the timeline.
+- **Alternatives:** SimPy discrete-event simulation; real-time streaming simulation.
+- **Why:** a week = 10 080 steps × ~40 materials – milliseconds in Python. A plain loop is easier to test and to explain than SimPy; precomputing avoids websockets.
+- **Verified:** order-of-magnitude estimate; AMR cycle ≈ 420 s ≫ 60 s step, so resolution is sufficient. If 1 min is too coarse for handling times, step goes to 10 s (still < 100 k steps).
+- **Risk:** step-rounding errors around 30 s handling time. **Mitigation:** AMR timing tracked in exact seconds, only stock sampled per step.
+
+## D5 – No database; normalised CSV + JSON files
+
+- **Decision:** the importer converts the provided xlsx once into normalised **CSV** files committed in `apps/backend/data/` (`plan_line2.csv`, `variant_materials.csv`, `materials.csv`, `params_*.json`). Tabular data = CSV, nested scenario parameters = JSON. Joins (plan × converter × stack capacity) and aggregations (consumption per hour/shift) run in pandas in memory – the data has only tens to hundreds of rows.
+- **Alternatives:** SQLite, PostgreSQL, XML.
+- **Why:** no query load, no concurrent writes, nothing must persist between runs – a DB would add migrations and ORM without benefit. CSV is diffable in Git, opens in Excel (mentors can check inputs) and pandas reads it in one line. XML rejected: verbose, no schema benefit here, harder to edit.
+- **Re-evaluated 2026-11-10:** DB only if we need saved scenarios or multi-user state; then **SQLite** (single file, no server, nothing to install – no "works on my machine" risk).
+- **Risk:** CSV schema drift between importer and engine. **Mitigation:** pydantic models validate every row on load; test loads every committed CSV.
+
+## D6 – API contract: OpenAPI → orval → TanStack Query hooks
+
+- **Decision:** FastAPI exports `openapi.json`; orval generates a typed client + React Query hooks into `libs/queries` (same as navia). Every route has an explicit `operation_id`.
+- **Alternatives:** hand-written fetch calls; tRPC (not possible with Python).
+- **Why:** frontend and backend pairs work in parallel against the contract; type errors show up at compile time instead of during the demo.
+- **Verified:** orval docs (react-query guide) – input may be a local file or `/openapi.json` URL; FastAPI `operation_id` controls generated hook names.
+- **Risk:** stale client. **Mitigation:** `pnpm definitions` script + CI check `git diff --exit-code` after regeneration.
+
+## D7 – Frontend: React + TypeScript + Vite (no SSR)
+
+- **Decision:** Vite SPA, Tailwind CSS, shadcn/ui primitives in `libs/ui`, TanStack Query (from D6), Recharts for charts, plain SVG for supermarket layout and material flow, React Router for a few pages.
+- **Alternatives:** Next.js (as in navia), Angular.
+- **Why:** no SEO, no auth, no server rendering needed – Vite is faster to start and simpler to build. SVG gives full control over the generated layout grid without a canvas library.
+- **Risk:** low.
+
+## D7a – i18n and code style identical to navia
+
+- **Decision:** translations with **`use-intl`** – the framework-agnostic core of next-intl (same `useTranslations` / `IntlProvider` API, no Next.js needed). Dictionaries `messages/sk.json` + `messages/en.json`. ESLint + Prettier config copied from navia (incl. `react/jsx-no-literals: error`, import ordering, `@nx/enforce-module-boundaries`), minus the `@next/next` plugin rules. Prettier: no semicolons, single quotes, trailing commas, Tailwind class sorting.
+- **Alternatives:** next-intl (requires Next.js), react-i18next, no i18n.
+- **Why:** team already knows next-intl API and navia lint rules; no-literals rule forces translatable UI from the start.
+- **Verified:** next-intl docs "Core library" – next-intl is built on `use-intl`, which works in any React app via `IntlProvider` + `useTranslations`.
+- **Copilot language:** UI locale is passed to the system prompt ("answer in {locale}"); English is the fallback because 8B models are weaker in Slovak.
+- **Risk:** no-literals slows FE a bit. **Mitigation:** add keys as you go, one PR per page.
+
+## D8 – AI integration: local open-source LLM with tool calling
+
+- **Decision:** "Logistics copilot" chat panel. Backend runs a short agent loop: user message + tool definitions → model → backend executes requested engine function → result returned to model → final answer. A "Risk summary" button sends a fixed prompt through the same loop.
+  - Runtime: **Ollama**, model **`qwen3:8b`** (fallback `llama3.1:8b`, upgrade `qwen3:14b`).
+  - Client: `openai` Python package with `base_url=http://localhost:11434/v1` – Ollama is OpenAI-compatible.
+  - Config via env: `LLM_BASE_URL`, `LLM_MODEL`, `LLM_API_KEY` ⇒ switch to a free hosted endpoint without code changes.
+  - Tools (4–5, flat JSON schemas): `get_material_status`, `run_scenario`, `explain_trigger`, `list_amr_requests`, `compare_mix`.
+- **Alternatives:** Anthropic / OpenAI APIs (paid – rejected), MCP server, ML forecasting, no AI.
+- **Why:** satisfies the AI theme with real value (natural-language what-if analysis over the engine), costs nothing, works offline at the venue. The engine computes all numbers; the model only chooses tools and explains – an 8B model is adequate for that.
+- **Verified:**
+  - Ollama blog "Tool support": OpenAI-compatible endpoint accepts `tools`.
+  - Ollama does **not** support forcing a tool via `tool_choice` – the model decides; handled by prompt + small toolset.
+  - Hardware: dev laptop Apple M4, 24 GB RAM – `qwen3:8b` (~5 GB Q4) fits comfortably.
+  - Free fallback: Groq free tier needs no credit card (per Groq community forum); limits are per model and modest – fine for a demo, not for load.
+- **Risk:** small model calls a wrong tool or hallucinates numbers. **Mitigation:** few tools with flat schemas (avoid `anyOf` / nested `$ref`), low temperature, UI renders numbers from tool results (not from model text), max 5 loop iterations, golden prompts in tests with a mocked LLM.
+
+## D9 – No streaming in v1
+
+- **Decision:** `POST /api/chat` returns the final answer plus the list of executed tool calls (shown in UI as "steps").
+- **Alternatives:** SSE token streaming.
+- **Why:** with tool loops, streaming adds complexity for little demo value; local 8B answers in a few seconds. SSE = stretch goal.
+
+## D10 – Testing strategy
+
+- **Decision:**
+  - Backend: `pytest` + `pytest-cov`; **coverage gate ≥ 80 % on `app/engine`**. Golden tests: hand-calculated values (spreadsheet) for 3–4 materials, one test per mandatory calculation and per mandatory scenario. API tests with FastAPI `TestClient`. AI loop tested with a fake LLM client (no model in CI).
+  - Frontend: `vitest` + React Testing Library for components with logic (layout grid, priority badges, timeline). No e2e in v1 (Playwright = stretch).
+- **Why:** calculations are what is scored; golden tests prove correctness to the jury.
+
+## D11 – Code quality & CI
+
+- **Decision:** Python: `ruff` (lint + format). TS: ESLint + Prettier + `tsc`. Husky + lint-staged pre-commit. GitHub Actions on PR: lint, typecheck, test, coverage gate, OpenAPI client freshness check.
+- **Alternatives:** mypy (skipped – slows the team; pydantic covers boundaries).
+
+## D12 – Workflow: Linear SCRUM + feature branches
+
+- **Decision:** New Linear team for the hackathon; one cycle = the hackathon; epics: Data import, Engine, Simulation, API, Frontend, AI copilot, Demo & docs. Labels `FE`, `BE`, `AI`, `test`. Branch per issue from `development` using Linear's generated name (auto-links PR ↔ issue); Conventional Commits per `.claude/skills/commit/SKILL.md`.
+- **Branch model:** `feature → development` (integration) `→ main` (stable, demo-ready).
+- **Merge policy:**
+  - feature → `development`: CI green **and** 1 approval from the other member of the same pair (FE ↔ FE, BE ↔ BE); **squash merge** – one clean conventional commit per issue, PR title = commit message.
+  - `development` → `main`: at milestones (end of each time-plan phase, before demo); **merge commit, never squash** – squashing a long-lived branch rewrites hashes and makes `development` diverge from `main` (lesson from navia).
+- **Why:** 4 people in parallel need visible ownership; Linear GitHub integration moves issues automatically; pair review takes ~5 min and catches calculation bugs; `main` always holds a working demo even if `development` is temporarily broken.
+- **Setup:** GitHub default branch = `development`; branch protection on both (`development`: required review + CI, squash only; `main`: PR only, merge commit).
+
+## D13 – AI dev tooling
+
+- **Decision:** GitNexus index of this repo (impact analysis before edits), caveman mode for terse agent output, `AGENTS.md` as single source of agent rules, Linear MCP for issue management from the agent.
+- **Why:** lower token cost and safer parallel edits by AI agents.
+
+## D14 – Reproducible environment without Docker: pinned toolchain
+
+- **Decision (re-evaluated 2026-11-10):** no Docker. Everything runs natively via `pnpm dev`; reproducibility comes from pinned toolchain and lockfiles:
+  - Python: `uv` downloads the exact interpreter from `.python-version` (3.12) and installs from `uv.lock` (`uv sync --frozen`).
+  - Node/TS: `.nvmrc` + `engines` (Node 24), `packageManager` field (pnpm via corepack), `pnpm-lock.yaml` (`pnpm install --frozen-lockfile`). TypeScript is transpiled by Vite/esbuild – no global tooling needed.
+  - `.gitattributes` with `* text=auto eol=lf`, `.editorconfig` – no line-ending diffs between macOS/Windows.
+  - CI on Ubuntu = reference environment; a change that only works locally fails the PR.
+  - Ollama + `qwen3:8b` installed natively (Docker on macOS has no GPU/Metal access anyway).
+- **Alternatives:** Docker Compose for BE + FE (considered, dropped), Dev Containers.
+- **Why:** Python and TypeScript need no compiled native toolchain here (pandas/numpy ship prebuilt wheels for macOS, Windows, Linux), so lockfiles + pinned interpreters remove the "works on my machine" class of problems at a fraction of Docker's setup cost and without slow volume file-watching on macOS.
+- **Risk:** a teammate on Windows hits path/shell differences. **Mitigation:** Nx targets use cross-platform commands only; README lists the 4 setup commands (`uv`, `nvm`, `corepack enable`, `ollama pull`).
+
+---
+
+## Domain decisions
+
+### D15 – Plan input: bundled xlsx + upload
+
+- **Decision:** the provided weekly plan is loaded at startup; user may upload another xlsx in the same format (`POST /api/plan/upload`). What-if scenarios change parameters (JPH, mix %, AMR delay, lead time, changeover time) – not the plan file.
+- **Alternatives:** bundled only; editable plan grid in UI (~3–4 h FE).
+- **Why:** shows "reads production plan" for real, upload reuses the same importer – ~1 h extra.
+
+### D16 – Scope: Line 2 only
+
+- **Decision:** engine is generic over `line_id`, but data, UI and tests target Line 2 (assignment: "supermarket pri linke 2").
+- **Why:** Line 1 doubles validation and UI with no scoring benefit.
+
+### D17 – Two-tier material flow
+
+- **Decision:** `Existing SM` →(AMR, 200 m)→ `Line-2 SM` →(short hop)→ `point of use` (limited slots + changeover zone).
+- **Alternatives:** one tier (Line-2 SM slots = points of use).
+- **Why:** the assignment states both that the new SM stores material consumed by production **and** that points of use on the line lack capacity for all variants – only a two-tier model satisfies both. AMR parameters (4 km/h, 30 s, 2 stacks, 200 m) apply to tier 1; tier-2 hop distance is an assumption (configurable, default 20 m).
+
+### D18 – Safety stock: statistical on lead-time variability
+
+- **Decision:** demand is deterministic (from plan); uncertainty comes from replenishment lead time.
+  `SS = z × σ_LT × d`, `z(99.5 %, one-sided) = 2.576`, `σ_LT` = assumed 25 % of mean LT (configurable), `d` = demand rate of the material in the planning window.
+  `Min = d × LT + SS`, `Max = Min + Q` (Q = AMR batch, ≤ 2 stacks), both rounded **up** to full stacks.
+- **Alternatives:** time buffer (N extra AMR cycles); max of both.
+- **Why:** directly ties to the required 99.5 % availability; `σ_LT` is the one explicit assumption and the "AMR delay" scenario shows its effect.
+- **Verified:** standard normal quantile Φ⁻¹(0.995) = 2.5758.
+
+### D19 – AMR fleet: computed minimum, used as default parameter
+
+- **Decision:** `AMR_min = ceil( Σ transport trips/h × cycle_time / 3600 / utilisation )`, `trips/h = stacks/h / 2` (2-stack capacity), `cycle_time ≈ 420 s` (30 load + 180 travel + 30 unload + 180 return; empty-stack return combined with return trip), `utilisation = 0.85`. Simulation uses a parameter defaulting to `AMR_min`; user can lower it to show line-stop risk.
+- **Why:** fleet size is not given; computing it turns a gap into a result.
+
+### D20 – Line-side: one slot per material family + shared changeover zone
+
+- **Decision:** 11 families (IS1, IS2, OS1, OS2, GRev, G3, G3-5/7, G4, G5, G6, G7). Each slot holds N stacks of the **active variant's** material. Changeover zone (temporary positions) is shared; required size = max number of families that differ between consecutive variants (computed from the converter).
+- **Changeover sequence:** new material staged in the changeover zone before `t_co − LT`; old material removed after last unit of the old variant; new material moved into the slot; reserve = configurable (default 5 min) inside the 20-min changeover window.
+- **Alternatives:** slot per material variant – contradicts "no capacity for all variants at once".
+
+## D21 – Final stack (pin current stable versions at scaffold time)
+
+| Area | Packages | Not used (and why) |
+|---|---|---|
+| Monorepo | Nx, pnpm, husky, lint-staged, GitHub Actions | Nx Cloud (not needed) |
+| Environment | pinned toolchain: `uv.lock`, `.python-version`, `pnpm-lock.yaml`, `.nvmrc`, `packageManager`, `.gitattributes` | Docker (D14) |
+| Data | normalised CSV (tables) + JSON (scenario params), validated by pydantic | DB (D5), XML |
+| Backend | Python 3.12 (via `uv python install`), FastAPI, uvicorn, pydantic v2, pydantic-settings, pandas, openpyxl, python-multipart, openai (client for Ollama) | ORM/DB (D5), SimPy (D4), Celery/Redis |
+| Backend QA | pytest, pytest-cov, httpx (TestClient), ruff | mypy (D11) |
+| Frontend | React, Vite, TypeScript, Tailwind CSS, shadcn/ui (Radix), TanStack Query, orval, use-intl, React Router, Recharts, lucide-react | Zustand, TanStack Form (few inputs, server state lives in Query), Sentry/PostHog |
+| Frontend QA | vitest, @testing-library/react, jsdom, ESLint + Prettier (navia config) | Playwright (stretch) |
+| AI | Ollama, `qwen3:8b` | paid APIs, LangChain/LiteLLM (a 60-line loop is enough) |
+
+## Time plan (~20 h, 4 h common sleep block)
+
+| Hours | BE pair | FE pair | Exit criterion |
+|---|---|---|---|
+| 0–1.5 | Nx + FastAPI skeleton, pinned toolchain, CI, data importer → normalised CSV | Vite app, `libs/ui`, i18n, routing shell, lint config | `pnpm dev` runs both on every laptop, CI green, Linear backlog filled |
+| 1.5–6 | Engine: consumption, Min/Max/SS, stacks, area, AMR fleet + golden tests; API endpoints | Dashboard (Min/Max table, KPIs), SVG supermarket layout, generated client | Core calculations visible in UI from real data |
+| 6–10 | Simulation loop, AMR queue + priority, changeover logic, 6 scenarios as JSON | Timeline scrubber, stock & time-to-stockout charts, AMR queue, changeover Gantt, flow view | All mandatory scenarios run end to end |
+| 10–14 | **Sleep** | **Sleep** | – |
+| 14–17 | AI copilot loop + tools + fake-LLM tests; coverage to ≥ 80 % | Copilot chat panel, scenario switcher, upload, polish | Copilot answers 3 demo questions correctly |
+| 17–19 | Bug fixes, assumptions doc, README | Bug fixes, UI tests, SK/EN texts | Feature freeze at hour 18 |
+| 19–20 | Demo script, slides, dry run (all) | | Recorded backup video of demo |
+
+## Assumptions to confirm with Magna mentors
+
+1. Each gearbox consumes **1 piece** of each mapped material family.
+2. `G1` and `G2/Rev` are in storage but missing from the converter – excluded or used by all variants?
+3. Meaning of `Carton NEW` packaging rows and `Inv. D3.6` rows in the plan.
+4. Stacking height / stacks per floor position in the supermarket (for area calculation).
+5. Tier-2 distance (Line-2 SM → point of use) and whether that hop is AMR or manual.
+6. Variability of AMR lead time (σ_LT) – any real data?
+
+## Decision log
+
+| # | Date | Decision | Decided by |
+|---|---|---|---|
+| D1–D14 | 2026-11-10 | Initial draft | team 9 |
+| D1 | 2026-11-10 | Nx `run-commands` + uv instead of `@nxlv/python` | team 9 |
+| D7a | 2026-11-10 | `use-intl`, navia ESLint/Prettier, no JSX literals | team 9 |
+| D12 | 2026-11-10 | Merge = CI green + 1 pair approval | team 9 |
+| D12 | 2026-11-10 | Feature PRs → `development` with review + squash; `development` → `main` merge commit at milestones | team 9 |
+| D14 | 2026-11-10 | Demo on M4 laptop, local Ollama | team 9 |
+| D4, D15–D20 | 2026-11-10 | Precomputed simulation, plan upload, Line 2, two tiers, statistical SS, computed AMR fleet, family slots | team 9 |
+| D5 | 2026-11-10 | Data as CSV + JSON, SQLite only if persistence needed | team 9 |
+| D14 | 2026-11-10 | Docker considered and dropped; reproducibility via pinned interpreters + lockfiles + Linux CI | team 9 |
+
+## Stretch goals (only if core is done)
+
+SSE streaming chat · Playwright e2e · SQLite saved scenarios · MCP server exposing engine tools · Excel export of Min/Max table.
+
+## Sources
+
+- `@nxlv/python` README – https://cdn.jsdelivr.net/npm/@nxlv/python@23.0.0/README.md
+- uv FastAPI guide – https://docs.astral.sh/uv/guides/integration/fastapi/
+- Ollama tool support – https://registry.ollama.ai/blog/tool-support
+- Orval React Query guide – https://orval.dev/docs/guides/react-query
+- Groq free tier (community) – https://community.groq.com/t/is-there-a-free-tier-and-what-are-its-limits/790
+- next-intl core library (`use-intl`) – https://next-intl.dev/docs/environments/core-library
