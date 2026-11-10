@@ -236,7 +236,7 @@ Each decision lists: decision · alternatives considered · why · how it was ve
 1. ~~Each gearbox consumes **1 piece** of each mapped material family.~~ Confirmed.
 2. ~~`G1` and `G2/Rev` excluded~~ – answered: consumed at the same ratio (see table).
 3. ~~Meaning of `Carton NEW` / `Inv. D3.6` rows~~ – answered: exclude.
-4. Stacking height / stacks per floor position in the supermarket (for area calculation).
+4. For MAG-25, default to one stack per supermarket floor position until a safe stacking height is confirmed. Allow configuring the count in the layout calculation. Full and empty stacks use separate positions, and rows have a 1.5 m aisle between them, matching the prototype. The reported area is the bounding rectangle including aisles.
 5. Tier-2 distance answered: 200 m. Transport mode of that hop still open (assumed same speed as AMR).
 6. Variability of AMR lead time (σ_LT) – any real data?
 7. Empty-stack reserve is one AMR return batch (two stacks) per material. This keeps return capacity aligned with the two-stack AMR limit until real return-loop data is available.
