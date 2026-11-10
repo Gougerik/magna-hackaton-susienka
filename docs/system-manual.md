@@ -8,7 +8,7 @@ Install, run, configure, test and troubleshoot. **Draft – commands are finalis
 |---|---|---|
 | Node.js | from `.nvmrc` (24) | `nvm install && nvm use` |
 | pnpm | from `package.json` `packageManager` | `corepack enable` |
-| Python | from `.python-version` (3.12) | installed automatically by `uv` |
+| Python | from `apps/backend/.python-version` (3.12) | installed automatically by `uv` |
 | uv | latest | `brew install uv` |
 | Ollama | latest | `brew install ollama` |
 | LLM model | `qwen3:8b` (~5 GB) | `ollama pull qwen3:8b` |
@@ -32,6 +32,11 @@ cp .env.example .env
 | `LLM_BASE_URL` | `http://localhost:11434/v1` | OpenAI-compatible endpoint (Ollama) |
 | `LLM_MODEL` | `qwen3:8b` | model name |
 | `LLM_API_KEY` | `ollama` | any value for Ollama; real key for a hosted endpoint |
+| `LOG_LEVEL` | `INFO` | Python `logging` level of the backend |
+
+The backend reads `.env` from the repo root (`apps/backend/app/settings.py`); missing variables fall back to the defaults above.
+
+Backend Nx targets: `dev` (uvicorn :8000 with reload), `test` (pytest + coverage), `lint` (ruff check + format check), `format`, `openapi` (writes `apps/backend/openapi.json`).
 
 Logistics parameters (JPH, AMR, availability…) are defaults in `LogisticsParams` and can be overridden per request (`ScenarioParams`).
 
