@@ -19,6 +19,19 @@ const materials = [
     stacks_full: 3,
     stacks_empty: 3,
   },
+  {
+    id: 'G4 (M2)',
+    family: 'G4',
+    demand_per_h: 4.5,
+    lead_time_s: 420,
+    lead_time_demand: 0.53,
+    safety_stock: 0.34,
+    min: 96,
+    max: 288,
+    pcs_per_stack: 96,
+    stacks_full: 3,
+    stacks_empty: 2,
+  },
 ]
 
 describe('App', () => {
@@ -38,7 +51,7 @@ describe('App', () => {
     vi.unstubAllGlobals()
   })
 
-  it('renders the title and materials from the generated client', async () => {
+  it('renders the calculation table from the generated client', async () => {
     render(
       <QueryClientProvider client={createQueryClient()}>
         <App />
@@ -51,12 +64,29 @@ describe('App', () => {
       }),
     ).toBeTruthy()
     expect(
-      await screen.findByText(/IS2 \(2_56\) · min 24 · max 72/),
+      await screen.findByRole('heading', { name: 'Zásoby materiálu' }),
     ).toBeTruthy()
+    expect(await screen.findByRole('cell', { name: 'IS2 (2_56)' })).toBeTruthy()
     expect(fetch).toHaveBeenCalledWith(
       '/api/materials',
       expect.objectContaining({ method: 'GET' }),
     )
+  })
+
+  it('filters materials by family', async () => {
+    render(
+      <QueryClientProvider client={createQueryClient()}>
+        <App />
+      </QueryClientProvider>,
+    )
+
+    await screen.findByRole('cell', { name: 'IS2 (2_56)' })
+    fireEvent.change(screen.getByLabelText('Materiálová rodina'), {
+      target: { value: 'G4' },
+    })
+
+    expect(screen.getByRole('cell', { name: 'G4 (M2)' })).toBeTruthy()
+    expect(screen.queryByRole('cell', { name: 'IS2 (2_56)' })).toBeNull()
   })
 
   it('switches the locale and remembers the selection', () => {

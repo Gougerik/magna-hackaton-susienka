@@ -6,5 +6,39 @@
     "languageLabel": "Jazyk",
     "languageSk": "Slovenčina",
     "languageEn": "Angličtina"
+  },
+  "materials": {
+    "title": "Zásoby materiálu",
+    "description": "Spotreba, doplňovací trigger a kapacita štapľov pre Linku 2.",
+    "loading": "Načítavam zásoby materiálu…",
+    "error": "Zásoby materiálu sa nepodarilo načítať.",
+    "filterLabel": "Materiálová rodina",
+    "allFamilies": "Všetky rodiny",
+    "columns": {
+      "material": "Materiál",
+      "family": "Rodina",
+      "demandPerHour": "Spotreba/h",
+      "leadTime": "LT (s)",
+      "leadTimeDemand": "Spotreba počas LT",
+      "safetyStock": "Bezpečnostná zásoba",
+      "min": "Min trigger",
+      "max": "Max",
+      "piecesPerStack": "Ks/štapeľ",
+      "fullStacks": "Plné štaple",
+      "emptyStacks": "Prázdne štaple"
+    },
+    "formulas": {
+      "material": "Identifikátor mapovaného materiálu.",
+      "family": "Materiálová rodina z mapovania variantu na materiál.",
+      "demandPerHour": "Priemerná spotreba v kusoch za hodinu pre výrobný mix.",
+      "leadTime": "Čas doplnenia AMR v sekundách.",
+      "leadTimeDemand": "d × LT, spotreba počas času doplnenia.",
+      "safetyStock": "SS = z × σLT × d.",
+      "min": "Min = ceil((d × LT + SS) / ks na štapeľ) × ks na štapeľ.",
+      "max": "Max = Min + doplňovacia dávka, zaokrúhlené na celé štaple.",
+      "piecesPerStack": "Počet kusov na štapeľ zo zdroja existujúceho supermarketu.",
+      "fullStacks": "ceil(Max / ks na štapeľ).",
+      "emptyStacks": "Rezervované pozície pre vracané prázdne štaple."
+    }
   }
 }

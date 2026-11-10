@@ -6,5 +6,39 @@
     "languageLabel": "Language",
     "languageSk": "Slovak",
     "languageEn": "English"
+  },
+  "materials": {
+    "title": "Material stock policy",
+    "description": "Consumption, replenishment trigger, and stack capacity for Line 2.",
+    "loading": "Loading material stock policy…",
+    "error": "Material stock policy could not be loaded.",
+    "filterLabel": "Material family",
+    "allFamilies": "All families",
+    "columns": {
+      "material": "Material",
+      "family": "Family",
+      "demandPerHour": "Demand/h",
+      "leadTime": "LT (s)",
+      "leadTimeDemand": "LT consumption",
+      "safetyStock": "Safety stock",
+      "min": "Min trigger",
+      "max": "Max",
+      "piecesPerStack": "Pieces/stack",
+      "fullStacks": "Full stacks",
+      "emptyStacks": "Empty stacks"
+    },
+    "formulas": {
+      "material": "Mapped material identifier.",
+      "family": "Material family from the variant-material mapping.",
+      "demandPerHour": "Average consumption in pieces per hour for the production mix.",
+      "leadTime": "AMR replenishment lead time in seconds.",
+      "leadTimeDemand": "d × LT, consumption during the replenishment lead time.",
+      "safetyStock": "SS = z × σLT × d.",
+      "min": "Min = ceil((d × LT + SS) / pieces per stack) × pieces per stack.",
+      "max": "Max = Min + replenishment batch, rounded up to full stacks.",
+      "piecesPerStack": "Pieces that fit in one stack from the existing supermarket source.",
+      "fullStacks": "ceil(Max / pieces per stack).",
+      "emptyStacks": "Reserved returning empty-stack positions."
+    }
   }
 }
