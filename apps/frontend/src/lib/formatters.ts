@@ -75,3 +75,12 @@ export const formatPercent = (value: number, locale: Locale) =>
     style: 'percent',
     maximumFractionDigits: 0,
   }).format(value)
+
+/** Seconds within a day → "06:20". */
+export const formatClock = (seconds: number, locale: Locale) =>
+  new Intl.DateTimeFormat(locale, {
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+    timeZone: 'UTC',
+  }).format(new Date(WEEK_START_MS + seconds * 1000))

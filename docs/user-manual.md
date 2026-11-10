@@ -29,7 +29,14 @@ Open **Simulation** in the navigation. The week is simulated for the standard pl
 - **Time to stock-out** lists every material at the selected time, most urgent first; stock below Min is red. "beyond the week" means the material lasts until the end of the simulated week. Tick a row to add its chart.
 - **Events in this hour** lists changeovers, deliveries, stock-outs and shift changes of the selected hour. AMR request events are in the AMR queue.
 
-_AMR queue and changeover timeline: batch 2._
+Open **Changeover** to see the week as a timeline with one row per day (same scenario as the simulation). Grey bars are production slots (shade = variant, hover for quantity and time), red marks are the 20-minute changeover windows and the light red band before each one is the preparation time. Click a changeover in the timeline, or one of the buttons under it, to see its detail:
+
+- **Before** – when preparation starts (new material requested, start − lead time − reserve) and when the new material reached the changeover zone; red if it arrives after the changeover starts.
+- **During** – the changeover window, the material families that change and the reserve.
+- **After** – when the old material and empty stacks were taken back, and which variant the line runs next.
+- **Related AMR requests** – the requests that deliver new material and remove old material for this changeover, with their times, slack and status.
+
+_AMR queue: batch 2._
 
 ## 6. Scenarios
 

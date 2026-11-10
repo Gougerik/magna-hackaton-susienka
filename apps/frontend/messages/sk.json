@@ -200,5 +200,57 @@
         "shift_end": "Koniec zmeny"
       }
     }
+  },
+  "changeover": {
+    "chip": "{time} · {from} → {to}",
+    "empty": "Plán v tomto týždni nemá žiadnu prestavbu.",
+    "gantt": {
+      "label": "Týždenná časová os výroby a prestavieb",
+      "slot": "{variant}: {qty, number} ks, {start} – {end}",
+      "window": "Prestavba {from} → {to} o {time}",
+      "legendProduction": "Výroba (odtieň = variant)",
+      "legendChangeover": "Okno prestavby (kliknutím detail)",
+      "legendPrep": "Príprava: nový materiál objednaný a pripravený"
+    },
+    "detail": {
+      "title": "{id}: {from} → {to}",
+      "before": "Pred",
+      "during": "Počas",
+      "after": "Po",
+      "prepStart": "Začiatok prípravy",
+      "prepStartValue": "{time} ({lead} pred prestavbou)",
+      "newDelivered": "Nový materiál v prestavbovej zóne",
+      "deliveredValue": "{time} ({count, plural, one {# požiadavka} few {# požiadavky} other {# požiadaviek}})",
+      "notYet": "zatiaľ nedodaný ({count, plural, one {# požiadavka} few {# požiadavky} other {# požiadaviek}})",
+      "window": "Okno prestavby",
+      "windowValue": "{start} – {end} ({duration})",
+      "families": "Menené rodiny",
+      "reserve": "Rezerva",
+      "oldRemoved": "Starý materiál odvezený",
+      "running": "Linka vyrába",
+      "requests": "Súvisiace AMR požiadavky ({count, number})",
+      "route": "{from} → {to}",
+      "columns": {
+        "id": "Požiadavka",
+        "reason": "Dôvod",
+        "material": "Materiál",
+        "route": "Trasa",
+        "created": "Vytvorená",
+        "due": "Termín",
+        "delivered": "Dodaná",
+        "slack": "Rezerva",
+        "status": "Stav"
+      },
+      "reasons": {
+        "replenishment": "Doplnenie",
+        "changeover": "Nový materiál",
+        "empty_return": "Starý materiál / prázdne"
+      },
+      "statuses": {
+        "open": "Otvorená",
+        "in_transit": "Na ceste",
+        "delivered": "Dodaná"
+      }
+    }
   }
 }

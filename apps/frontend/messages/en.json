@@ -200,5 +200,57 @@
         "shift_end": "Shift end"
       }
     }
+  },
+  "changeover": {
+    "chip": "{time} · {from} → {to}",
+    "empty": "The plan has no changeover in this week.",
+    "gantt": {
+      "label": "Week timeline of production slots and changeovers",
+      "slot": "{variant}: {qty, number} pcs, {start} – {end}",
+      "window": "Changeover {from} → {to} at {time}",
+      "legendProduction": "Production slot (shade = variant)",
+      "legendChangeover": "Changeover window (click for detail)",
+      "legendPrep": "Preparation: new material requested and staged"
+    },
+    "detail": {
+      "title": "{id}: {from} → {to}",
+      "before": "Before",
+      "during": "During",
+      "after": "After",
+      "prepStart": "Preparation start",
+      "prepStartValue": "{time} ({lead} before the changeover)",
+      "newDelivered": "New material in the changeover zone",
+      "deliveredValue": "{time} ({count, plural, one {# request} other {# requests}})",
+      "notYet": "not delivered yet ({count, plural, one {# request} other {# requests}})",
+      "window": "Changeover window",
+      "windowValue": "{start} – {end} ({duration})",
+      "families": "Changed families",
+      "reserve": "Reserve",
+      "oldRemoved": "Old material removed",
+      "running": "Line runs",
+      "requests": "Related AMR requests ({count, number})",
+      "route": "{from} → {to}",
+      "columns": {
+        "id": "Request",
+        "reason": "Reason",
+        "material": "Material",
+        "route": "Route",
+        "created": "Created",
+        "due": "Due",
+        "delivered": "Delivered",
+        "slack": "Slack",
+        "status": "Status"
+      },
+      "reasons": {
+        "replenishment": "Replenishment",
+        "changeover": "New material",
+        "empty_return": "Old material / empties"
+      },
+      "statuses": {
+        "open": "Open",
+        "in_transit": "In transit",
+        "delivered": "Delivered"
+      }
+    }
   }
 }
