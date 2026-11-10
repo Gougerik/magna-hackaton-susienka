@@ -1,0 +1,12 @@
+{
+  "name": "@magna/frontend",
+  "version": "0.0.1",
+  "private": true,
+  "nx": {
+    "name": "frontend",
+    "tags": [
+      "type:app",
+      "scope:frontend"
+    ]
+  }
+}
