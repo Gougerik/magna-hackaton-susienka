@@ -33,6 +33,7 @@ cp .env.example .env
 | `LLM_MODEL` | `qwen3:8b` | model name |
 | `LLM_API_KEY` | `ollama` | any value for Ollama; real key for a hosted endpoint |
 | `LLM_TIMEOUT_S` | `120` | seconds per LLM call; a timeout answers 503 (copilot offline) |
+| `LLM_REASONING_EFFORT` | `none` | sent as `reasoning_effort`; `none` turns qwen3 thinking off in Ollama (answers in seconds); empty = not sent |
 | `LOG_LEVEL` | `INFO` | Python `logging` level of the backend |
 
 The backend reads `.env` from the repo root (`apps/backend/app/settings.py`); missing variables fall back to the defaults above.

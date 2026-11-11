@@ -43,6 +43,11 @@ class OpenAiLlm:
     def __init__(self, settings: Settings) -> None:
         self._base_url = settings.llm_base_url
         self._model = settings.llm_model
+        self._extra_body = (
+            {"reasoning_effort": settings.llm_reasoning_effort}
+            if settings.llm_reasoning_effort
+            else None
+        )
         self._client = openai.OpenAI(
             base_url=settings.llm_base_url,
             api_key=settings.llm_api_key,
@@ -56,7 +61,10 @@ class OpenAiLlm:
         options: dict[str, Any] = {"tools": tools} if tools else {}
         try:
             response = self._client.chat.completions.create(
-                model=self._model, messages=messages, **options
+                model=self._model,
+                messages=messages,
+                extra_body=self._extra_body,
+                **options,
             )
         except openai.APIConnectionError as exc:  # includes timeouts
             raise LlmUnavailableError(
