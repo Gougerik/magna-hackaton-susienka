@@ -51,7 +51,8 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
+  /* #f3f3f3 – white cards stand out from the page on a projector */
+  --background: oklch(0.964 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);

@@ -183,7 +183,7 @@ Each decision lists: decision · alternatives considered · why · how it was ve
 
 ## D21a – UI design: bare shadcn/ui
 
-- **Decision:** default shadcn/ui theme and components; only the primary colour is changed via CSS variables. Charts use the shadcn `Chart` component (built on Recharts). The SVG supermarket layout reads the same CSS variables.
+- **Decision:** default shadcn/ui theme and components; only the primary colour and the light page background (`#f3f3f3`, so white cards stand out) are changed via CSS variables. Charts use the shadcn `Chart` component (built on Recharts). The SVG supermarket layout reads the same CSS variables.
 - **Alternatives:** custom design system, Figma mock-ups first, another component library.
 - **Why:** zero design time – FE pair builds features from the first hour; consistent look for free.
 
