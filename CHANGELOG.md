@@ -4,6 +4,35 @@ All notable changes, grouped by milestone release (`development → main`). Form
 
 ## [Unreleased]
 
+## [M3 – AI copilot] – 2026-11-11
+
+The copilot answers what-if questions with the local `qwen3:8b` model and calls the calculation engine. Every number it shows comes from a tool result. The point-of-use trigger closes the last gap in the assignment flow. Constraints, risks, diagrams and manuals are final. Smoke test: [`docs/smoke-test-m3.md`](docs/smoke-test-m3.md).
+
+### Added
+- Copilot agent loop is back (revert of #22): Ollama via the `openai` client, at most 4 tool rounds, tools `get_material_policy`, `simulate_scenario`, `what_if`. Engine errors and ambiguous material names come back as tool results, never as a 500 (#25).
+- Point-of-use trigger `MaterialPolicy.line_trigger`: pieces left at the line slot when the next stack is requested from the Line-2 SM. Shared tier-2 delivery time with the simulation, new dashboard column and assumption 22 (#34).
+- Dashboard critical-materials KPI filled from the week simulation (#29).
+- Demo script, demo plan workbook `docs/demo/demo-plan-mix.xlsx` and batch 3 plan (#26).
+- Mermaid architecture diagrams and `docs/findings.md`, with a constraints and risks list (#30, #35).
+- Nx agent skills and configs shared with the team; `pnpm dev` runs in the Nx terminal UI (#32).
+
+### Changed
+- qwen3 thinking switched off and copilot prompt tightened. "Why is X critical?" now simulates, and tool numbers are rounded for the model (#27, #28).
+- User and system manuals finalised with screenshots (#33). Copilot examples limited to questions it can answer (#35).
+- Backend no longer depends on pandas (#31).
+
+### Fixed
+- Scenario kept in the URL across the simulation, changeover and AMR pages; each scenario is simulated once (#29).
+- AMR, changeover, upload, flow and chart views polished after the UI audit (#29).
+- `POST /api/simulate` answers 422 instead of 500 for parameters the shift model cannot run (#31).
+- Simulation charts tick the most critical materials by default, not the first three (#36).
+
+### Known limitations
+- `qwen3:8b` answer text can misquote numbers or use wrong terms; the engine calls under the answer are exact. First answer after a cold start takes ~20 s.
+- One JPH and one changeover time for the whole week.
+- An uploaded plan stays active until the next upload or a backend restart.
+- Tier-2 distance (200 m) still to be clarified with the mentors.
+
 ## [M2 – Simulation & AMR] – 2026-11-11
 
 Full MVP: the week is simulated in 60 s steps with AMR requests, slack priority and changeover staging; the six mandatory scenarios run end to end and are visible in the UI. Calculations 6, 8 and 9 are now covered. Smoke test: [`docs/smoke-test-m2.md`](docs/smoke-test-m2.md).
@@ -51,6 +80,3 @@ All nine mandatory calculations except the time-based ones (6, 8, 9 come with th
 - Simulation, AMR request queue, changeover timeline and copilot are stubs (batch 2).
 - Supermarket layout is one row per material.
 
-## Planned releases
-
-- **M3 – AI copilot** (~h17)
