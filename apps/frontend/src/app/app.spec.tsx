@@ -289,6 +289,13 @@ describe('App', () => {
     expect(flow.getByText('200 m · 2,29 štapľov/h')).toBeTruthy()
     expect(flow.getByText('Kapacita: 8 štapľov')).toBeTruthy()
     expect(flow.getByText('Nasleduje: 34 M2')).toBeTruthy()
-    expect(flow.getByText('Návrat prázdnych štapľov')).toBeTruthy()
+    // long SVG labels are split into two <tspan> lines
+    expect(
+      flow.getByText(
+        (_, element) =>
+          element?.tagName === 'text' &&
+          element.textContent === 'Návrat prázdnych štapľov',
+      ),
+    ).toBeTruthy()
   })
 })

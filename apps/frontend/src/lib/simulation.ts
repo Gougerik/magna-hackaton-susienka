@@ -206,3 +206,21 @@ export const useFormatDuration = () => {
     [t],
   )
 }
+
+const LOCATION_KEYS: Record<string, string> = {
+  'Existing SM': 'existingSm',
+  'Line-2 SM': 'line2Sm',
+  'Changeover zone': 'changeoverZone',
+  'Line side': 'lineSide',
+}
+
+/** Engine location id ("Line-2 SM") → UI name; unknown ids are shown as they are. */
+export const useLocationName = () => {
+  const t = useTranslations('locations')
+
+  return useCallback(
+    (location: string) =>
+      location in LOCATION_KEYS ? t(LOCATION_KEYS[location]) : location,
+    [t],
+  )
+}
