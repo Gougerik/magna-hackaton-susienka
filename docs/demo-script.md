@@ -46,7 +46,7 @@ pnpm dev
 
 ## Likely questions
 
-- *Why is Min always one stack?* – Lead-time demand + safety stock is ~10 pcs, one stack holds 48–162 pcs; rounding up to full stacks dominates (assumption 17).
+- *Why is Min always one stack?* – Lead-time demand + safety stock is ~10 pcs, one stack holds 64–299 pcs; rounding up to full stacks dominates (assumption 17).
 - *How did you get the AMR fleet?* – trips/h × loop time 420 s / 3600 / 85 % utilisation, rounded up.
 - *Why 99.5 %?* – required material availability from the assignment, z = 2.576.
 - *What is not solved?* – concrete AMR type, sensors, ERP/WMS/MES integration (out of scope by the assignment); tier-2 distance assumed 200 m.
