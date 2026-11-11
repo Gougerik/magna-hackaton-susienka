@@ -281,6 +281,10 @@
     "multi_critical": {
       "name": "Viac kritických materiálov",
       "description": "Riešte viacero urgentných materiálov naraz."
+    },
+    "long_changeover": {
+      "name": "Dlhšia prestavba",
+      "description": "Predĺžte každú prestavbu z 20 na 30 min."
     }
   },
   "planUpload": {

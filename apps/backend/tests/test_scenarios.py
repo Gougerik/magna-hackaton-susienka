@@ -1,4 +1,4 @@
-"""The 6 mandatory test scenarios run end-to-end through the API (MAG-54)."""
+"""The 6 mandatory test scenarios (MAG-54) and the longer changeover (MAG-74) run end-to-end."""
 
 import pytest
 from fastapi.testclient import TestClient
@@ -73,3 +73,20 @@ def test_multi_critical_prioritises_several_materials(client):
     assert by_dispatch[0]["priority"] == 1
     assert body["kpis"]["line_stop_risks"] >= 4
     assert body["kpis"]["stockouts"] > 0
+
+
+def test_long_changeover_lengthens_windows_but_keeps_the_week(client):
+    body = simulate(client, "long_changeover")
+    standard = simulate(client, "standard")
+    assert all(w["end_s"] - w["start_s"] == 1800 for w in body["changeovers"])
+    requests = {r["id"]: r for r in body["requests"]}
+    for w in body["changeovers"]:
+        staged = [requests[i] for i in w["request_ids"] if "-IN-" in i]
+        assert all(r["delivered_s"] <= w["start_s"] for r in staged)
+
+    def production_end(result: dict) -> float:
+        return max(s["end_s"] for s in result["timeline"] if s["kind"] == "production")
+
+    # 12 changeovers x 10 min more, absorbed by spare shift time: ends ~10 min later
+    assert 0 < production_end(body) - production_end(standard) <= 15 * 60
+    assert body["kpis"]["stockouts"] == 0

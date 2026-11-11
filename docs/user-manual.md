@@ -19,7 +19,7 @@ Open http://localhost:5173 (how to start the app: [system-manual.md](system-manu
 
 ![Dashboard with plan upload and stock KPIs](img/dashboard.jpg)
 
-The dashboard shows Min/Max and safety stock per material. Min is the trigger for an AMR request from the existing supermarket. **Line trigger** is the second trigger: when only this many pieces are left at the point of use on the line, the next stack is brought from the Line 2 supermarket. Its KPI cards show the number of material-family positions at the line and the changeover zone capacity separately. The critical materials card runs the week simulation with the same parameters and shows how many materials get a line-stop risk (negative slack) and the lowest slack of the week. The Simulation, Changeover and AMR pages use the selected scenario, not these parameters. Edit the recalculation parameters to update the results. If you leave a field blank, the dashboard keeps its last valid value and restores it when you leave the field.
+The dashboard shows Min/Max and safety stock per material. Min is the trigger for an AMR request from the existing supermarket. **Line trigger** is the second trigger: when only this many pieces are left at the point of use on the line, the next stack is brought from the Line 2 supermarket. Its KPI cards show the number of material-family positions at the line and the changeover zone capacity separately. The critical materials card runs the week simulation with the same parameters and shows how many materials get a line-stop risk (negative slack) and the lowest slack of the week. The Simulation, Changeover and AMR pages run the selected scenario with the parameters you changed here: a changed field overrides the scenario value, untouched fields keep it (e.g. *Several critical materials* stays at 60 JPH until you change JPH). Reloading the page resets the parameters. Edit the recalculation parameters to update the results. If you leave a field blank, the dashboard keeps its last valid value and restores it when you leave the field.
 
 ## 3. Supermarket layout and material flow
 
@@ -63,7 +63,7 @@ Open **Changeover** to see the week as a timeline with one row per day (same sce
 
 ## 6. Scenarios
 
-Pick a scenario in the scenario select on the Simulation, Changeover or AMR page. The choice is kept in the URL as `?scenario=<id>`, and the navigation keeps it when you move between these three pages. Each scenario is simulated once; switching pages shows the result at once. Each one shows one of the required test cases with the bundled plan:
+Pick a scenario in the scenario select on the Simulation, Changeover or AMR page. The choice is kept in the URL as `?scenario=<id>`, and the navigation keeps it when you move between these three pages. Each scenario is simulated once; switching pages shows the result at once. The first six are the required test cases; the last one shows a known change of the changeover time. All use the bundled plan:
 
 | Scenario                                      | What changes                                         | What to look at                                                                     |
 | --------------------------------------------- | ---------------------------------------------------- | ----------------------------------------------------------------------------------- |
@@ -73,6 +73,7 @@ Pick a scenario in the scenario select on the Simulation, Changeover or AMR page
 | Stock below trigger (`below_trigger`)         | G4 (2_56) at 2 % of Min when the line first needs it | priority-1 request with negative slack (red), one short stock-out                   |
 | AMR delay (`amr_delay`)                       | +5 min on every AMR trip                             | longer lead time and larger safety stock, still 0 stock-outs                        |
 | Several critical materials (`multi_critical`) | 60 JPH and G3–G6 (2_56) at 2 % of Min at once        | four red requests served in slack order one AMR loop apart, the last ones stock out |
+| Longer changeover (`long_changeover`) | every changeover 30 min instead of 20 | 30-min red marks on the changeover timeline, staging still in time, 0 stock-outs |
 
 ## 7. Logistics copilot
 

@@ -54,5 +54,13 @@
       "G6 (2_56)"
     ],
     "low_stock_ratio": 0.02
+  },
+  {
+    "id": "long_changeover",
+    "name": "Longer changeover",
+    "description": "Every changeover takes 30 min instead of 20 (known change of the changeover parameter): 2 h more changeover time in the week, staging still in time, production ends only 10 min later because the shifts have spare time.",
+    "params": {
+      "changeover_s": 1800
+    }
   }
 ]

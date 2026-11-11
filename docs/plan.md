@@ -20,7 +20,7 @@ Live task tracking: Linear team **MAG** (workspace "magna-hackaton-susienka"). T
 | M2 Simulation & AMR | ~10 | week simulation, AMR requests + priority, changeover, 6 scenarios = full MVP | `development → main` | released 2026-11-11 (smoke test: `docs/smoke-test-m2.md`) |
 | – Sleep | 10–14 | | | |
 | M3 AI copilot | ~17 | chat with tool calling, polish, demo material (risk summary dropped – out of scope) | `development → main` | released 2026-11-11 (smoke test: `docs/smoke-test-m3.md`) |
-| Freeze | 18 | bug fixes, docs, manuals, CHANGELOG | | |
+| Freeze | 18 | bug fixes, docs, manuals, CHANGELOG | `development → main` | released 2026-11-11 as *Final – Demo* (MAG-72–76) |
 | Demo | 19–20 | demo script, slides, backup video, zip submission | final | |
 
 ## Projects and branches

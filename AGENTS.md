@@ -91,7 +91,7 @@ pnpm nx lint frontend / backend                # ESLint / ruff check + format ch
 pnpm nx format backend                         # ruff fix + format
 pnpm typecheck                                 # tsc for frontend + libs
 pnpm definitions                               # openapi.json + libs/queries (run after API changes, commit both)
-pnpm nx run-many -t lint typecheck test        # what CI runs
+pnpm nx run-many -t lint typecheck test build  # what CI runs (build = vite build)
 npx gitnexus analyze --skip-agents-md --skip-skills   # refresh GitNexus index (.gitnexus/, ignored)
 ```
 

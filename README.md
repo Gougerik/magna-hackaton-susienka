@@ -34,7 +34,7 @@ A local AI copilot answers what-if questions on top of the calculation engine.
 - Line-side slots per material family + changeover zone; changeover timeline (remove old → deliver new → reserve).
 - Auto-generated AMR transport requests prioritised by time-to-stockout; computed minimum AMR fleet.
 - Week simulation with timeline: stock levels, time-to-stockout, open AMR requests.
-- Six mandatory test scenarios, switchable in the UI.
+- Six mandatory test scenarios plus a longer-changeover scenario, switchable in the UI.
 - **Logistics copilot** – chat backed by a local LLM that calls engine functions and explains results.
 
 ## Tech stack
@@ -86,7 +86,7 @@ cp .env.example .env             # LLM_BASE_URL=http://localhost:11434/v1, LLM_M
 pnpm dev                         # frontend http://localhost:5173, API docs http://localhost:8000/docs
 ```
 
-Tests: `pnpm nx test backend` · `pnpm nx test frontend` · everything CI runs: `pnpm nx run-many -t lint typecheck test` · after API changes: `pnpm definitions`. Full command list: [AGENTS.md](AGENTS.md#commands), troubleshooting: [system manual](docs/system-manual.md).
+Tests: `pnpm nx test backend` · `pnpm nx test frontend` · everything CI runs: `pnpm nx run-many -t lint typecheck test build` · after API changes: `pnpm definitions`. Full command list: [AGENTS.md](AGENTS.md#commands), troubleshooting: [system manual](docs/system-manual.md).
 
 ## Workflow
 - SCRUM board in Linear (team `MAG`): one **project** = one branch `feat/<project>` from `development`; issues = commits (`Refs: MAG-x`).

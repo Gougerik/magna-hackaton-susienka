@@ -12,6 +12,7 @@ import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { useSearchParams } from 'react-router'
 import { useTranslations } from 'use-intl'
 
+import { changedParams, useDashboardParams } from '@/lib/dashboard-params'
 import { DAY_S, durationParts } from '@/lib/formatters'
 
 export const DEFAULT_SCENARIO_ID = 'standard'
@@ -54,11 +55,16 @@ export const useSimulationQuery = (
     meta: { skipErrorToast },
   })
 
-/** Runs the week simulation for the scenario in `?scenario=`. */
+/**
+ * Runs the week simulation for the scenario in `?scenario=`. Dashboard fields the user
+ * changed override the scenario params; untouched ones leave the scenario as it is.
+ */
 export const useSimulationRun = () => {
   const [scenarioId] = useScenarioId()
+  const params = changedParams(useDashboardParams().params)
   const { data, error, isError, isPending, refetch } = useSimulationQuery({
     scenario_id: scenarioId,
+    ...(Object.keys(params).length ? { params } : {}),
   })
 
   return {
