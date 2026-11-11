@@ -144,7 +144,8 @@
     "lineSide": "Pozície pri linke",
     "changeoverZone": "Prestavbová zóna",
     "changeoverCapacity": "{stacks, plural, one {# štapeľ} few {# štaple} other {# štapľov}}",
-    "critical": "Kritické materiály"
+    "critical": "Kritické materiály",
+    "criticalValue": "{count} v riziku · rezerva {slack}"
   },
   "duration": {
     "minutes": "{minutes} min",

@@ -13,6 +13,7 @@ import App from '@/app/app'
 import { routes } from '@/app/routes'
 import { LOCALE_STORAGE_KEY } from '@/lib/locale'
 import { createQueryClient } from '@/lib/query-client'
+import { simulationFixture } from '@/test-fixtures/simulation'
 
 const materials = [
   {
@@ -125,6 +126,7 @@ describe('App', () => {
             warnings: ['Sample warning'],
           },
           '/api/line-side': slots,
+          '/api/simulate': simulationFixture,
           '/api/materials': materials,
           '/api/supermarket': supermarket,
         }
@@ -183,7 +185,7 @@ describe('App', () => {
     expect(screen.getByText('Sample warning')).toBeTruthy()
   })
 
-  it('shows family positions, changeover capacity and unavailable criticality separately', async () => {
+  it('shows family positions, changeover capacity and critical materials separately', async () => {
     renderApp()
 
     const kpis = within(
@@ -196,9 +198,9 @@ describe('App', () => {
     expect(
       kpis.getByText('Prestavbová zóna').nextElementSibling?.textContent,
     ).toBe('8 štapľov')
-    expect(
-      kpis.getByText('Kritické materiály').nextElementSibling?.textContent,
-    ).toBe('—')
+    expect((await kpis.findByText(/v riziku/)).textContent).toBe(
+      '1 v riziku · rezerva −2 min',
+    )
     expect(fetch).toHaveBeenCalledWith(
       expect.stringContaining(`amr_speed_mps=${4 / 3.6}`),
       expect.objectContaining({ method: 'GET' }),

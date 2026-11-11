@@ -144,7 +144,8 @@
     "lineSide": "Line-side positions",
     "changeoverZone": "Changeover zone",
     "changeoverCapacity": "{stacks, plural, one {# stack} other {# stacks}}",
-    "critical": "Critical materials"
+    "critical": "Critical materials",
+    "criticalValue": "{count} at risk · slack {slack}"
   },
   "duration": {
     "minutes": "{minutes} min",
