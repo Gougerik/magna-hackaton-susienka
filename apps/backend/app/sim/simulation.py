@@ -37,6 +37,7 @@ from app.engine.lead_time import (
     amr_cycle_s,
     amr_lead_time_s,
     amr_travel_s,
+    tier2_delivery_s,
     tier2_hop_s,
 )
 from app.engine.line_side import changed_families, materials_of
@@ -77,14 +78,9 @@ def delivery_s(params: ScenarioParams) -> float:
     )
 
 
-def hop_delivery_s(params: ScenarioParams) -> float:
-    """Line-2 SM → changeover zone at the line: load, tier-2 hop, unload (no AMR-loop delay)."""
-    return params.amr_load_s + tier2_hop_s(params) + params.amr_unload_s
-
-
 def hop_cycle_s(params: ScenarioParams) -> float:
     """AMR busy time for one tier-2 move: delivery leg plus the drive back."""
-    return hop_delivery_s(params) + tier2_hop_s(params)
+    return tier2_delivery_s(params) + tier2_hop_s(params)
 
 
 def changeover_requests(
@@ -92,7 +88,7 @@ def changeover_requests(
 ) -> tuple[list[AmrRequest], list[AmrRequest]]:
     """Stage-in requests (created at prep start) and take-out requests (after the end)."""
     new, old = materials_of(w.to_variant, bom), materials_of(w.from_variant, bom)
-    hop = hop_delivery_s(params)
+    hop = tier2_delivery_s(params)
     stage, clear = [], []
     for family in w.changed_families:
         if family in new:
@@ -223,7 +219,7 @@ def simulate(
         stage, clear = changeover_requests(w, bom, params, n)
         scheduled += stage + clear
     scheduled.sort(key=lambda r: r.created_s)
-    hop, hop_cycle = hop_delivery_s(params), hop_cycle_s(params)
+    hop, hop_cycle = tier2_delivery_s(params), hop_cycle_s(params)
 
     requests: list[AmrRequest] = []
     queue: list[AmrRequest] = []  # open replenishments, waiting for an AMR

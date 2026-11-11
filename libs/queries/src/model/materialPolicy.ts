@@ -30,4 +30,6 @@ export interface MaterialPolicy {
   stacks_full: number;
   /** Positions for returning empty stacks */
   stacks_empty: number;
+  /** Pieces left at the point of use when the next stack is requested from the Line-2 SM (tier-2 replenishment trigger) */
+  line_trigger: number;
 }

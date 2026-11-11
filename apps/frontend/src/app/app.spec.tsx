@@ -28,6 +28,7 @@ const materials = [
     pcs_per_stack: 24,
     stacks_full: 3,
     stacks_empty: 3,
+    line_trigger: 5,
   },
   {
     id: 'G4 (M2)',
@@ -41,6 +42,7 @@ const materials = [
     pcs_per_stack: 96,
     stacks_full: 3,
     stacks_empty: 2,
+    line_trigger: 5,
   },
 ]
 
@@ -152,6 +154,9 @@ describe('App', () => {
       await screen.findByRole('heading', { name: 'Zásoby materiálu' }),
     ).toBeTruthy()
     expect(await screen.findByRole('cell', { name: 'IS2 (2_56)' })).toBeTruthy()
+    expect(
+      screen.getByRole('button', { name: 'Trigger linky' }).title,
+    ).toContain('SM linky 2')
     expect(fetch).toHaveBeenCalledWith(
       expect.stringContaining('/api/materials'),
       expect.objectContaining({ method: 'GET' }),

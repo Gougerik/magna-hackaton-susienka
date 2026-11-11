@@ -1,14 +1,19 @@
 """Safety stock, Min/Max, stacks and request time (mandatory calculations 3, 4, 6).
 
 Formulas (D18): SS = z × σ_LT × d with σ_LT = ratio × LT, Min = d × LT + SS, Max = Min + Q,
-Q = one AMR batch; Min and Max rounded up to full stacks.
+Q = one AMR batch; Min and Max rounded up to full stacks. The point-of-use trigger uses the
+same formula with the tier-2 delivery time instead of the AMR lead time.
 """
 
 import math
 from statistics import NormalDist
 
 from app.domain.models import MaterialPolicy, ScenarioParams
-from app.engine.lead_time import amr_lead_time_s, consumption_during_lt
+from app.engine.lead_time import (
+    amr_lead_time_s,
+    consumption_during_lt,
+    tier2_delivery_s,
+)
 
 
 def service_z(availability: float) -> float:
@@ -33,6 +38,23 @@ def request_after_s(max_qty: float, min_qty: float, demand_per_h: float) -> floa
     if demand_per_h <= 0:
         return math.inf
     return (max_qty - min_qty) / demand_per_h * 3600
+
+
+def line_trigger(
+    demand_per_h: float, pcs_per_stack: int, params: ScenarioParams
+) -> int:
+    """Pieces left at the point of use when the next stack is requested from the Line-2 SM.
+
+    Covers consumption during one tier-2 delivery (load + hop + unload) plus safety stock with
+    the same z and σ ratio as Min (decisions.md assumption 22); at most the slot capacity.
+    """
+    if demand_per_h <= 0:
+        return 0
+    delivery = tier2_delivery_s(params)
+    pieces = consumption_during_lt(demand_per_h, delivery) + safety_stock(
+        demand_per_h, delivery, params
+    )
+    return min(math.ceil(pieces), params.line_slot_stacks * pcs_per_stack)
 
 
 def material_policy(
@@ -72,4 +94,5 @@ def material_policy(
         pcs_per_stack=pcs_per_stack,
         stacks_full=stacks_full,
         stacks_empty=stacks_empty,
+        line_trigger=line_trigger(demand_per_h, pcs_per_stack, params),
     )

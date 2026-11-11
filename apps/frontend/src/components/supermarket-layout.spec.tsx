@@ -61,6 +61,7 @@ describe('SupermarketLayoutSvg', () => {
               pcs_per_stack: 64,
               stacks_full: 3,
               stacks_empty: 2,
+              line_trigger: 5,
             },
           ]}
           summary={summary}

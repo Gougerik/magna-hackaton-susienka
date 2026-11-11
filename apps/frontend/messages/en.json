@@ -73,7 +73,8 @@
       "max": "Max",
       "piecesPerStack": "Pieces/stack",
       "fullStacks": "Full stacks",
-      "emptyStacks": "Empty stacks"
+      "emptyStacks": "Empty stacks",
+      "lineTrigger": "Line trigger"
     },
     "formulas": {
       "material": "Mapped material identifier.",
@@ -86,7 +87,8 @@
       "max": "Max = Min + replenishment batch, rounded up to full stacks.",
       "piecesPerStack": "Pieces that fit in one stack from the existing supermarket source.",
       "fullStacks": "ceil(Max / pieces per stack).",
-      "emptyStacks": "Reserved returning empty-stack positions."
+      "emptyStacks": "Reserved returning empty-stack positions.",
+      "lineTrigger": "Pieces left at the point of use when the next stack is ordered from the Line-2 SM: d × T + z × 0.25 × T × d, T = tier-2 delivery (load + hop + unload)."
     }
   },
   "layout": {

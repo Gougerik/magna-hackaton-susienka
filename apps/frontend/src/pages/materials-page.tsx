@@ -122,6 +122,12 @@ export const MaterialsPage = ({ params }: { params?: ListMaterialsParams }) => {
       label: t('columns.emptyStacks'),
       tooltip: t('formulas.emptyStacks'),
     },
+    {
+      id: 'line_trigger',
+      format: (value) => formatInteger(Number(value), locale),
+      label: t('columns.lineTrigger'),
+      tooltip: t('formulas.lineTrigger'),
+    },
   ]
 
   const families = useMemo(

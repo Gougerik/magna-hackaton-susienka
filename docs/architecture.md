@@ -173,6 +173,7 @@ erDiagram
     int max
     int stacks_full
     int stacks_empty
+    int line_trigger
   }
   AmrRequest {
     string id
