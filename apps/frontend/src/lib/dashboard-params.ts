@@ -19,3 +19,12 @@ export const useDashboardParams = () =>
     values: typeof dashboardDefaults
     setValues: Dispatch<SetStateAction<typeof dashboardDefaults>>
   }>()
+
+/** Dashboard fields the user changed – sent to the simulation over the scenario params. */
+export const changedParams = (params: typeof dashboardDefaults) =>
+  Object.fromEntries(
+    Object.entries(params).filter(
+      ([key, value]) =>
+        value !== dashboardDefaults[key as keyof typeof dashboardDefaults],
+    ),
+  ) as Partial<typeof dashboardDefaults>
