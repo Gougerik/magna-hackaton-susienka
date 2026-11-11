@@ -114,6 +114,13 @@ def test_locale_defaults_to_english():
         assert scenario in system_prompt("en")
 
 
+def test_slovak_prompt_names_the_plant_terms():
+    prompt = system_prompt("sk")
+    assert "stack = štapeľ" in prompt
+    assert "slack = rezerva" in prompt
+    assert "štapeľ" not in system_prompt("en")
+
+
 def test_stops_after_max_tool_rounds_and_asks_for_an_answer():
     rounds = [
         tool_turn("what_if", {"jph": 55 + i}, f"call-{i}")

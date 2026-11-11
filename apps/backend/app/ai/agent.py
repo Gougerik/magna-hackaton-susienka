@@ -15,6 +15,14 @@ logger = logging.getLogger(__name__)
 
 MAX_TOOL_ROUNDS = 4
 LANGUAGES = {"sk": "Slovak (not Czech)", "en": "English"}
+# Plant terms the answer must use; 8B models otherwise echo field names or translate
+# "stack" literally as "stĺpec" (column).
+GLOSSARY = {
+    "sk": "stack = štapeľ (plural štaple, never stĺpec), slack = rezerva, \
+safety stock = poistná zásoba, lead time = čas doplnenia, line-stop risk = riziko zastavenia \
+linky, changeover = prestavba, request = požiadavka",
+    "en": "stack, slack, safety stock, lead time, line-stop risk, changeover, request",
+}
 FALLBACK_ANSWER = {
     "sk": "Nepodarilo sa mi pripraviť odpoveď. Skúste otázku preformulovať.",
     "en": "I could not produce an answer. Please rephrase the question.",
@@ -44,8 +52,9 @@ call it again with the fitting id (or each of them) instead of asking the user.
 critical?" → call get_material_policy and simulate_scenario with below_trigger in the same \
 turn, then say its Min, safety stock and lead time and, from the simulation, its lowest slack \
 and request priority when it is found low.
-- Write plain words for the user ("safety stock", "lowest slack"), not field names like \
-min_slack_s, and give times in minutes.
+- Never write field names from tool results (nothing with an underscore such as min_slack_s, \
+lead_time_s or stacks_full). Use these terms: {GLOSSARY.get(locale, GLOSSARY["en"])}.
+- Give times in minutes, never in seconds.
 - Answer in at most 5 short sentences and name the numbers you used.
 
 Test scenarios:
