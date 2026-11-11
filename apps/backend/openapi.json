@@ -1645,6 +1645,11 @@
             "type": "integer",
             "title": "Stacks Empty",
             "description": "Positions for returning empty stacks"
+          },
+          "line_trigger": {
+            "type": "integer",
+            "title": "Line Trigger",
+            "description": "Pieces left at the point of use when the next stack is requested from the Line-2 SM (tier-2 replenishment trigger)"
           }
         },
         "type": "object",
@@ -1659,7 +1664,8 @@
           "max",
           "pcs_per_stack",
           "stacks_full",
-          "stacks_empty"
+          "stacks_empty",
+          "line_trigger"
         ],
         "title": "MaterialPolicy",
         "description": "Stock policy of one material in the Line-2 supermarket (mandatory calculations 1–4)."

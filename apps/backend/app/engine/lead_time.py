@@ -33,6 +33,11 @@ def tier2_hop_s(params: ScenarioParams) -> float:
     return params.tier2_distance_m / params.amr_speed_mps
 
 
+def tier2_delivery_s(params: ScenarioParams) -> float:
+    """Line-2 SM → point of use: load, tier-2 hop, unload (no AMR-loop delay)."""
+    return params.amr_load_s + tier2_hop_s(params) + params.amr_unload_s
+
+
 def consumption_during_lt(demand_per_h: float, lead_time_s: float) -> float:
     """Pieces consumed while a replenishment is under way."""
     return demand_per_h * lead_time_s / 3600

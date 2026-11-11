@@ -129,6 +129,10 @@ class MaterialPolicy(BaseModel):
     pcs_per_stack: int
     stacks_full: int = Field(description="Full stacks needed at Max")
     stacks_empty: int = Field(description="Positions for returning empty stacks")
+    line_trigger: int = Field(
+        description="Pieces left at the point of use when the next stack is requested "
+        "from the Line-2 SM (tier-2 replenishment trigger)"
+    )
 
 
 class SupermarketPosition(BaseModel):
