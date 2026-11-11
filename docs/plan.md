@@ -19,7 +19,7 @@ Live task tracking: Linear team **MAG** (workspace "magna-hackaton-susienka"). T
 | M1 Core calculations | ~6 | import, consumption, Min/Max, SS, stacks, area, AMR fleet, line-side; dashboard, layout, flow | `development → main` | released 2026-11-10 (smoke test: `docs/smoke-test-m1.md`) |
 | M2 Simulation & AMR | ~10 | week simulation, AMR requests + priority, changeover, 6 scenarios = full MVP | `development → main` | released 2026-11-11 (smoke test: `docs/smoke-test-m2.md`) |
 | – Sleep | 10–14 | | | |
-| M3 AI copilot | ~17 | chat with tool calling, risk summary, polish | `development → main` | planned |
+| M3 AI copilot | ~17 | chat with tool calling, polish, demo material (risk summary dropped – out of scope) | `development → main` | planned |
 | Freeze | 18 | bug fixes, docs, manuals, CHANGELOG | | |
 | Demo | 19–20 | demo script, slides, backup video, zip submission | final | |
 
@@ -48,12 +48,12 @@ Sleep 03:00–07:00. Done = merged to `development`; M3 release after the freeze
 | before sleep | Bring the copilot agent loop back (revert of #22 on `feat/ai-copilot`), PR → development | Hubert (review Jakub) | MAG-51 |
 | before sleep | Pull `qwen3:8b`, ask the three suggested questions, note answer time and wrong tool choices | Jakub | MAG-51 |
 | before sleep | Demo plan `docs/demo/demo-plan-mix.xlsx` + demo script `docs/demo-script.md` | Jakub | – |
-| 07:00 | Copilot fixes from the real-model test (prompt, tool errors as results, G4 ambiguity) | Jakub | new |
+| 07:00 | Copilot fixes from the real-model test (prompt, tool errors as results, G4 ambiguity) | Jakub | MAG-61 |
 | 07:00 | User manual §7 copilot (real model, limits of the 8B model) + system manual (Ollama) | Táňa | MAG-39 |
-| 07:00 | Slides (problem, solution, numbers, architecture, assumptions) – max 6 | Hubert + Táňa | new |
+| 07:00 | Slides (problem, solution, numbers, architecture, assumptions) – max 6 | Hubert + Táňa | MAG-62 |
 | 08:30 | Freeze: only bug fixes; README, docs checklist, Slovak docx final numbers | all | – |
 | 09:00 | Smoke test M3 (M2 checklist + copilot), release `development → main` | Jakub + Hubert | – |
-| 09:30 | Backup video of the demo script, two rehearsals with a timer | Jakub + Hubert | new |
+| 09:30 | Backup video of the demo script, two rehearsals with a timer | Jakub + Hubert | MAG-63 |
 | end | Repository `.zip` via the organizers' form | Jakub | MAG-41 |
 
 Open question for the mentors (Jakub): tier-2 distance – extra 200 m hop or the same 200 m as the AMR loop.
