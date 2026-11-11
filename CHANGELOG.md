@@ -4,6 +4,25 @@ All notable changes, grouped by milestone release (`development → main`). Form
 
 ## [Unreleased]
 
+## [Final – Demo] – 2026-11-11
+
+Fixes from the M3 smoke test and the last assignment gap (changing conditions known in advance), plus the 3-minute presentation script. Checked on `development` @ 62fec6c: lint, typecheck, tests (BE 142, FE 68), build, all seven scenarios via API with the M3 values.
+
+### Added
+- Scenario *Longer changeover* (`long_changeover`, 30 instead of 20 min): 2 h more changeover time, staging in time, production ends only 10 min later – finding 9 (#41).
+- Simulation, changeover and AMR pages use the parameters changed on the dashboard; untouched fields keep the scenario values (#43).
+- CI builds the frontend on every PR (#42).
+- Demo script for the 3-minute final presentation with a 4-slide outline (#44).
+
+### Fixed
+- Copilot answers use plant terms (štapeľ, rezerva, …) instead of field names such as `min_slack_s` (#39).
+- Plan upload button no longer moves with a long file name (#40).
+
+### Known limitations
+- `qwen3:8b` can still misquote a number in the answer text; the engine calls under it are exact.
+- Line rate and changeover time apply to the whole week (no per-day values).
+- Tier-2 distance (200 m) still to be clarified with the mentors.
+
 ## [M3 – AI copilot] – 2026-11-11
 
 The copilot answers what-if questions with the local `qwen3:8b` model and calls the calculation engine. Every number it shows comes from a tool result. The point-of-use trigger closes the last gap in the assignment flow. Constraints, risks, diagrams and manuals are final. Smoke test: [`docs/smoke-test-m3.md`](docs/smoke-test-m3.md).
