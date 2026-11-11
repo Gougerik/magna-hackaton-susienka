@@ -48,7 +48,7 @@ export type ListMaterialsParams = {
    */
   amr_distance_m?: number;
   /**
-   * Line-2 SM to point of use, one way (to clarify)
+   * Line-2 SM to point of use, one way (mentors: SM at the line)
    * @minimum 0
    */
   tier2_distance_m?: number;
