@@ -34,9 +34,9 @@ jobs:
           pnpm install --frozen-lockfile
           uv sync --frozen --directory apps/backend
 
-      # test target also gates app/engine coverage at 80 %
-      - name: Lint, typecheck, test
-        run: pnpm nx run-many -t lint typecheck test --output-style=static
+      # test target also gates app/engine coverage at 80 %; build = vite build of the frontend
+      - name: Lint, typecheck, test, build
+        run: pnpm nx run-many -t lint typecheck test build --output-style=static
 
       - name: OpenAPI and generated client are up to date
         run: |
