@@ -25,9 +25,9 @@ Each decision lists: decision · alternatives considered · why · how it was ve
 
 ## D2 – Backend: Python 3.12 + FastAPI + pydantic v2
 
-- **Decision:** FastAPI app in `apps/backend`, typed request/response models with pydantic, Excel import with pandas + openpyxl.
+- **Decision:** FastAPI app in `apps/backend`, typed request/response models with pydantic, Excel import with openpyxl. pandas was planned but dropped: the stdlib `csv` module and plain Python cover the few hundred rows.
 - **Alternatives:** Rust/Axum (as in navia), Node/NestJS.
-- **Why:** calculations and Excel parsing are the core – Python + pandas is the fastest way to write and read them; FastAPI produces OpenAPI automatically (needed for D6). Rust would cost too much time for a 16 h build.
+- **Why:** calculations and Excel parsing are the core – Python is the fastest way to write and read them; FastAPI produces OpenAPI automatically (needed for D6). Rust would cost too much time for a 16 h build.
 - **Verified:** uv docs have an official FastAPI integration guide (`uv run fastapi dev`).
 - **Risk:** low.
 
@@ -49,9 +49,9 @@ Each decision lists: decision · alternatives considered · why · how it was ve
 
 ## D5 – No database; normalised CSV + JSON files
 
-- **Decision:** the importer converts the provided xlsx once into normalised **CSV** files committed in `apps/backend/data/` (`plan_line2.csv`, `variant_materials.csv`, `materials.csv`, `params_*.json`). Tabular data = CSV, nested scenario parameters = JSON. Joins (plan × converter × stack capacity) and aggregations (consumption per hour/shift) run in pandas in memory – the data has only tens to hundreds of rows.
+- **Decision:** the importer converts the provided xlsx once into normalised **CSV** files committed in `apps/backend/data/` (`plan_line2.csv`, `variant_materials.csv`, `materials.csv`, `params_*.json`). Tabular data = CSV, nested scenario parameters = JSON. Joins (plan × converter × stack capacity) and aggregations (consumption per hour/shift) run in plain Python in memory – the data has only tens to hundreds of rows.
 - **Alternatives:** SQLite, PostgreSQL, XML.
-- **Why:** no query load, no concurrent writes, nothing must persist between runs – a DB would add migrations and ORM without benefit. CSV is diffable in Git, opens in Excel (mentors can check inputs) and pandas reads it in one line. XML rejected: verbose, no schema benefit here, harder to edit.
+- **Why:** no query load, no concurrent writes, nothing must persist between runs – a DB would add migrations and ORM without benefit. CSV is diffable in Git, opens in Excel (mentors can check inputs) and the stdlib `csv` module reads it in one line. XML rejected: verbose, no schema benefit here, harder to edit.
 - **Re-evaluated 2026-11-10:** DB only if we need saved scenarios or multi-user state; then **SQLite** (single file, no server, nothing to install – no "works on my machine" risk).
 - **Risk:** CSV schema drift between importer and engine. **Mitigation:** pydantic models validate every row on load; test loads every committed CSV.
 
@@ -137,7 +137,7 @@ Each decision lists: decision · alternatives considered · why · how it was ve
   - CI on Ubuntu = reference environment; a change that only works locally fails the PR.
   - Ollama + `qwen3:8b` installed natively (Docker on macOS has no GPU/Metal access anyway).
 - **Alternatives:** Docker Compose for BE + FE (considered, dropped), Dev Containers.
-- **Why:** Python and TypeScript need no compiled native toolchain here (pandas/numpy ship prebuilt wheels for macOS, Windows, Linux), so lockfiles + pinned interpreters remove the "works on my machine" class of problems at a fraction of Docker's setup cost and without slow volume file-watching on macOS.
+- **Why:** Python and TypeScript need no compiled native toolchain here (all backend dependencies are pure Python or ship prebuilt wheels for macOS, Windows, Linux), so lockfiles + pinned interpreters remove the "works on my machine" class of problems at a fraction of Docker's setup cost and without slow volume file-watching on macOS.
 - **Risk:** a teammate on Windows hits path/shell differences. **Mitigation:** Nx targets use cross-platform commands only; README lists the 4 setup commands (`uv`, `nvm`, `corepack enable`, `ollama pull`).
 
 ---
@@ -200,7 +200,7 @@ Each decision lists: decision · alternatives considered · why · how it was ve
 | Monorepo | Nx, pnpm, husky, lint-staged, GitHub Actions | Nx Cloud (not needed) |
 | Environment | pinned toolchain: `uv.lock`, `.python-version`, `pnpm-lock.yaml`, `.nvmrc`, `packageManager`, `.gitattributes` | Docker (D14) |
 | Data | normalised CSV (tables) + JSON (scenario params), validated by pydantic | DB (D5), XML |
-| Backend | Python 3.12 (via `uv python install`), FastAPI, uvicorn, pydantic v2, pydantic-settings, pandas, openpyxl, python-multipart, openai (client for Ollama) | ORM/DB (D5), SimPy (D4), Celery/Redis |
+| Backend | Python 3.12 (via `uv python install`), FastAPI, uvicorn, pydantic v2, pydantic-settings, openpyxl, python-multipart, openai (client for Ollama) | ORM/DB (D5), SimPy (D4), Celery/Redis |
 | Backend QA | pytest, pytest-cov, httpx (TestClient), ruff | mypy (D11) |
 | Frontend | React, Vite, TypeScript, Tailwind CSS, bare shadcn/ui (Radix) incl. `Chart` (Recharts), TanStack Query, orval, use-intl, React Router, lucide-react | Zustand, TanStack Form (few inputs, server state lives in Query), custom design system |
 | Observability | `logging`, exception handler, `/health`, React error boundary | Sentry, Prometheus, PostHog (D21b) |
