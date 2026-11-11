@@ -179,7 +179,13 @@ export const mostCriticalMaterials = (
   result.series
     .map((series) => ({
       material: series.material,
-      lowest: Math.min(...series.time_to_stockout_s),
+      // Samples whose stock lasts to the end of the week say nothing about urgency
+      // (the last sample is 0 for every material, at the horizon).
+      lowest: Math.min(
+        ...series.time_to_stockout_s.filter(
+          (ttso, index) => (result.t_s[index] ?? 0) + ttso < result.horizon_s,
+        ),
+      ),
     }))
     .sort((a, b) => a.lowest - b.lowest)
     .slice(0, count)
