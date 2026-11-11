@@ -8,7 +8,7 @@ export const NotFoundPage = () => {
   return (
     <div className="flex flex-col items-start gap-4">
       <h2 className="text-2xl font-semibold">{t('title')}</h2>
-      <Button asChild variant="solid">
+      <Button asChild variant="secondary">
         <Link to="/">{t('backHome')}</Link>
       </Button>
     </div>
