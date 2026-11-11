@@ -66,7 +66,7 @@ const slots = [
     next_material: 'IS2 (2_34)',
     variant: '56 N2',
     stacks: 1,
-    distance_m: 200,
+    distance_m: 0,
   },
   {
     id: 'slot-G4',
@@ -74,7 +74,7 @@ const slots = [
     family: 'G4',
     material: 'G4 (M2)',
     stacks: 1,
-    distance_m: 200,
+    distance_m: 0,
   },
   ...[
     'IS1',
@@ -94,14 +94,14 @@ const slots = [
     family,
     material: null,
     stacks: 0,
-    distance_m: 200,
+    distance_m: 0,
   })),
   {
     id: 'changeover',
     kind: 'changeover',
     next_variant: '34 M2',
     stacks: 8,
-    distance_m: 200,
+    distance_m: 0,
   },
 ]
 
@@ -304,8 +304,8 @@ describe('App', () => {
     expect(flow.getByText('Aktívny: 56 N2')).toBeTruthy()
     expect(flow.queryByText('IS2 (2_34)')).toBeNull()
     expect(flow.getAllByText('Bez aktívneho materiálu')).toHaveLength(11)
-    expect(flow.getAllByText('200 m · 0 štapľov/h')).toHaveLength(11)
-    expect(flow.getByText('200 m · 2,29 štapľov/h')).toBeTruthy()
+    expect(flow.getAllByText('0 m · 0 štapľov/h')).toHaveLength(11)
+    expect(flow.getByText('0 m · 2,29 štapľov/h')).toBeTruthy()
     expect(flow.getByText('Kapacita: 8 štapľov')).toBeTruthy()
     expect(flow.getByText('Nasleduje: 34 M2')).toBeTruthy()
     // long SVG labels are split into two <tspan> lines

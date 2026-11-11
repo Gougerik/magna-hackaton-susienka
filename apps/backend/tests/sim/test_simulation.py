@@ -168,10 +168,13 @@ def test_prep_window_grows_with_families_and_shrinks_with_vehicles():
         return next(w for w in run(params).changeovers if len(w.changed_families) == 8)
 
     one = window(DEFAULT)
-    # 8 tier-2 moves × (30 + 180 + 30 + 180 s) + 300 s reserve
-    assert one.start_s - one.prep_start_s == pytest.approx(8 * 420 + 300)
+    # 8 tier-2 moves × (30 + 0 + 30 + 0 s) + 300 s reserve (Line-2 SM at the line)
+    assert one.start_s - one.prep_start_s == pytest.approx(8 * 60 + 300)
     two = window(ScenarioParams(tier2_fleet=2))
-    assert two.start_s - two.prep_start_s == pytest.approx(4 * 420 + 300)
+    assert two.start_s - two.prep_start_s == pytest.approx(4 * 60 + 300)
+    far = window(ScenarioParams(tier2_distance_m=200))
+    # with a 200 m hop: 8 × (30 + 180 + 30 + 180 s) + 300 s
+    assert far.start_s - far.prep_start_s == pytest.approx(8 * 420 + 300)
 
 
 def test_changeovers_do_not_take_amrs_off_the_loop():

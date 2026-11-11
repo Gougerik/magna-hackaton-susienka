@@ -92,15 +92,17 @@ def test_max_is_min_plus_one_amr_batch():
 
 
 def test_line_trigger_covers_one_tier2_delivery_plus_safety_stock():
-    # hand check: T = 30 + 200 / (4 / 3.6) + 30 = 240 s
-    # IS2: 44.5 × 240/3600 = 2.97 + 2.576 × 0.25 × 240/3600 × 44.5 = 1.91 → 4.88 → 5
-    # G1:  55 × 240/3600 = 3.67 + 2.576 × 0.25 × 240/3600 × 55 = 2.36 → 6.03 → 7
-    assert material_policy("IS2 (2_56)", "IS2", 44.5, 64, DEFAULT).line_trigger == 5
-    assert line_trigger(55, 108, DEFAULT) == 7
+    # hand check: T = 30 + 0 / (4 / 3.6) + 30 = 60 s (Line-2 SM at the line)
+    # IS2: 44.5 × 60/3600 = 0.74 + 2.576 × 0.25 × 60/3600 × 44.5 = 0.48 → 1.22 → 2
+    # G1:  55 × 60/3600 = 0.92 + 2.576 × 0.25 × 60/3600 × 55 = 0.59 → 1.51 → 2
+    assert material_policy("IS2 (2_56)", "IS2", 44.5, 64, DEFAULT).line_trigger == 2
+    assert line_trigger(55, 108, DEFAULT) == 2
+    # with a 200 m hop: T = 240 s → G1 6.03 → 7
+    assert line_trigger(55, 108, ScenarioParams(tier2_distance_m=200)) == 7
 
 
 def test_line_trigger_grows_with_the_hop_and_stays_within_the_slot():
-    near = line_trigger(55, 108, ScenarioParams(tier2_distance_m=0))
+    near = line_trigger(55, 108, DEFAULT)
     far = line_trigger(55, 108, ScenarioParams(tier2_distance_m=1000))
     assert near < 7 < far
     assert line_trigger(5000, 10, DEFAULT) == 10

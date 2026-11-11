@@ -146,11 +146,11 @@
             "schema": {
               "type": "number",
               "minimum": 0,
-              "description": "Line-2 SM to point of use, one way (to clarify)",
-              "default": 200,
+              "description": "Line-2 SM to point of use, one way (mentors: SM at the line)",
+              "default": 0,
               "title": "Tier2 Distance M"
             },
-            "description": "Line-2 SM to point of use, one way (to clarify)"
+            "description": "Line-2 SM to point of use, one way (mentors: SM at the line)"
           },
           {
             "name": "tier2_fleet",
@@ -477,11 +477,11 @@
             "schema": {
               "type": "number",
               "minimum": 0,
-              "description": "Line-2 SM to point of use, one way (to clarify)",
-              "default": 200,
+              "description": "Line-2 SM to point of use, one way (mentors: SM at the line)",
+              "default": 0,
               "title": "Tier2 Distance M"
             },
-            "description": "Line-2 SM to point of use, one way (to clarify)"
+            "description": "Line-2 SM to point of use, one way (mentors: SM at the line)"
           },
           {
             "name": "tier2_fleet",
@@ -804,11 +804,11 @@
             "schema": {
               "type": "number",
               "minimum": 0,
-              "description": "Line-2 SM to point of use, one way (to clarify)",
-              "default": 200,
+              "description": "Line-2 SM to point of use, one way (mentors: SM at the line)",
+              "default": 0,
               "title": "Tier2 Distance M"
             },
-            "description": "Line-2 SM to point of use, one way (to clarify)"
+            "description": "Line-2 SM to point of use, one way (mentors: SM at the line)"
           },
           {
             "name": "tier2_fleet",
@@ -1896,8 +1896,8 @@
             "type": "number",
             "minimum": 0.0,
             "title": "Tier2 Distance M",
-            "description": "Line-2 SM to point of use, one way (to clarify)",
-            "default": 200
+            "description": "Line-2 SM to point of use, one way (mentors: SM at the line)",
+            "default": 0
           },
           "tier2_fleet": {
             "type": "integer",

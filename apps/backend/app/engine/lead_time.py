@@ -29,7 +29,7 @@ def amr_lead_time_s(params: ScenarioParams) -> float:
 
 
 def tier2_hop_s(params: ScenarioParams) -> float:
-    """Short hop Line-2 SM → point of use (default 200 m, mentors), handled separately from the AMR loop."""
+    """Short hop Line-2 SM → point of use (default 0 m: SM at the line, mentors), separate from the AMR loop."""
     return params.tier2_distance_m / params.amr_speed_mps
 
 

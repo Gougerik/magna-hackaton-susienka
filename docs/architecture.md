@@ -48,7 +48,7 @@ flowchart LR
 ## Material flow model (two tiers)
 
 ```
-Existing SM ──AMR (200 m, 4 km/h, 30 s load/unload, ≤ 2 stacks)──► Line-2 SM ─tier-2 hop (200 m)─► point of use
+Existing SM ──AMR (200 m, 4 km/h, 30 s load/unload, ≤ 2 stacks)──► Line-2 SM ─tier-2 hop (0 m, SM at the line)─► point of use
                                                                                  (13 family slots + changeover zone)
           ◄────────────────────────── empty stacks return ──────────────────────────
 ```
