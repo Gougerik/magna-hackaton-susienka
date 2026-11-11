@@ -14,7 +14,7 @@ ollama run qwen3:8b "ok" # warm the model up – the first answer is slow
 pnpm dev
 ```
 
-- [ ] http://localhost:8000/health → `"ollama": "ok"`
+- [ ] http://localhost:8000/health → `"ollama": "reachable"`
 - [ ] Ask the copilot one warm-up question, then reload the page (empty chat)
 - [ ] Tabs open: `/` (dashboard), `docs/demo/demo-plan-mix.xlsx` ready in Finder
 - [ ] Backup video on the desktop, slides open in the second window
