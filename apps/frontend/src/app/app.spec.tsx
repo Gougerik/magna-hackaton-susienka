@@ -175,6 +175,18 @@ describe('App', () => {
     expect(screen.queryByRole('cell', { name: 'IS2 (2_56)' })).toBeNull()
   })
 
+  it('truncates a long file name and keeps it in the tooltip', () => {
+    const name = '7DCT_HDT - production plan weekly example.xlsx'
+    renderApp()
+    fireEvent.change(screen.getByLabelText('Týždenný plán (.xlsx)'), {
+      target: { files: [new File(['test'], name)] },
+    })
+
+    const label = screen.getByText(name)
+    expect(label.className).toContain('truncate')
+    expect(label.getAttribute('title')).toBe(name)
+  })
+
   it('shows the uploaded plan summary and warnings', async () => {
     renderApp()
     fireEvent.change(screen.getByLabelText('Týždenný plán (.xlsx)'), {

@@ -61,7 +61,11 @@ export const PlanUpload = () => {
           >
             {t('choose')}
           </Button>
-          <span className="text-muted-foreground">
+          {/* Fixed width so a long file name does not move the upload button. */}
+          <span
+            className="w-48 truncate text-muted-foreground"
+            title={file?.name}
+          >
             {file?.name ?? t('noFile')}
           </span>
         </div>
