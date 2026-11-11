@@ -61,6 +61,7 @@ The logistics pages work while Ollama is offline. Visit `/health` on port 8000 t
 pnpm nx test backend    # pytest + coverage (engine ≥ 80 %)
 pnpm nx test frontend   # vitest
 pnpm nx run-many -t lint typecheck
+pnpm nx build frontend  # vite build into apps/frontend/dist (CI runs it on every PR)
 pnpm definitions        # regenerate openapi.json + libs/queries after API changes
 pnpm exec prettier --write <files>   # format TS/JSON/CSS (config in .prettierrc)
 ```

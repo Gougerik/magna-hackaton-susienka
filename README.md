@@ -86,7 +86,7 @@ cp .env.example .env             # LLM_BASE_URL=http://localhost:11434/v1, LLM_M
 pnpm dev                         # frontend http://localhost:5173, API docs http://localhost:8000/docs
 ```
 
-Tests: `pnpm nx test backend` · `pnpm nx test frontend` · everything CI runs: `pnpm nx run-many -t lint typecheck test` · after API changes: `pnpm definitions`. Full command list: [AGENTS.md](AGENTS.md#commands), troubleshooting: [system manual](docs/system-manual.md).
+Tests: `pnpm nx test backend` · `pnpm nx test frontend` · everything CI runs: `pnpm nx run-many -t lint typecheck test build` · after API changes: `pnpm definitions`. Full command list: [AGENTS.md](AGENTS.md#commands), troubleshooting: [system manual](docs/system-manual.md).
 
 ## Workflow
 - SCRUM board in Linear (team `MAG`): one **project** = one branch `feat/<project>` from `development`; issues = commits (`Refs: MAG-x`).
