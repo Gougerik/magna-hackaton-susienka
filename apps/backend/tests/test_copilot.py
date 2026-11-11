@@ -95,7 +95,7 @@ def test_prompt_has_history_and_answers_in_the_ui_language():
 
     messages, _ = llm.calls[0]
     assert messages[0]["role"] == "system"
-    assert "Answer in Slovak." in messages[0]["content"]
+    assert "Answer in Slovak (not Czech)." in messages[0]["content"]
     assert [m["content"] for m in messages[1:]] == [
         "Ahoj",
         "Ahoj, ako pomôžem?",
@@ -342,3 +342,19 @@ def test_openai_client_maps_tool_calls(monkeypatch):
     )
     assert sent["model"] == Settings().llm_model
     assert len(sent["tools"]) == 3
+    assert sent["extra_body"] == {"reasoning_effort": "none"}
+
+
+def test_openai_client_omits_empty_reasoning_effort(monkeypatch):
+    llm = OpenAiLlm(Settings(llm_reasoning_effort=""))
+    sent: dict[str, Any] = {}
+    message = SimpleNamespace(content="ok", tool_calls=None)
+
+    def create(**kwargs):
+        sent.update(kwargs)
+        return SimpleNamespace(choices=[SimpleNamespace(message=message)])
+
+    monkeypatch.setattr(llm._client.chat.completions, "create", create)
+
+    assert llm.complete([{"role": "user", "content": "Hi"}], None).content == "ok"
+    assert sent["extra_body"] is None

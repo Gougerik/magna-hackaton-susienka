@@ -14,7 +14,7 @@ from app.scenarios import load_scenarios
 logger = logging.getLogger(__name__)
 
 MAX_TOOL_ROUNDS = 4
-LANGUAGES = {"sk": "Slovak", "en": "English"}
+LANGUAGES = {"sk": "Slovak (not Czech)", "en": "English"}
 FALLBACK_ANSWER = {
     "sk": "Nepodarilo sa mi pripraviť odpoveď. Skúste otázku preformulovať.",
     "en": "I could not produce an answer. Please rephrase the question.",
@@ -40,13 +40,18 @@ area is m². slack_s < 0 means a line-stop risk.
 - If a tool returns an error, fix the arguments or explain the problem.
 - A material family such as G4 has one material per variant: if a tool returns `candidates`, \
 call it again with the fitting id (or each of them) instead of asking the user.
+- Explain only with facts from tool results; never guess causes such as demand surges. "Why is X \
+critical?" → compare its Min, safety stock and lead time, and use simulate_scenario \
+(below_trigger, multi_critical) to show when it gets a negative slack.
+- Write plain words for the user ("safety stock", "lowest slack"), not field names like \
+min_slack_s, and give times in minutes.
 - Answer in at most 5 short sentences and name the numbers you used.
 
 Test scenarios:
 {scenarios}
 
 Answer in {LANGUAGES.get(locale, "English")}.
-/no_think"""  # `/no_think`: qwen3 skips its reasoning block – much faster answers
+/no_think"""  # thinking is switched off via `reasoning_effort`; kept for other qwen3 hosts
 
 
 def _clean(content: str | None) -> str:
