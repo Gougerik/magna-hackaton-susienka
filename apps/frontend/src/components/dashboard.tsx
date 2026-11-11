@@ -134,7 +134,7 @@ export const Dashboard = () => {
               setValues(dashboardDefaults)
             }}
             type="button"
-            variant="outline"
+            variant="solid"
           >
             {t('reset')}
           </Button>

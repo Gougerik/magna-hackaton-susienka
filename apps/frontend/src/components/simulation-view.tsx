@@ -263,7 +263,7 @@ export const SimulationView = ({ result }: { result: SimulationResult }) => {
                 setPlaying(!playing)
               }}
               type="button"
-              variant="outline"
+              variant="solid"
             >
               {playing ? t('pause') : t('play')}
             </Button>

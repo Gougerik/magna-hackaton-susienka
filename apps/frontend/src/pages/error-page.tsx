@@ -31,7 +31,7 @@ export const ErrorPage = () => {
           <Button onClick={() => window.location.reload()}>
             {t('errors.reload')}
           </Button>
-          <Button asChild variant="outline">
+          <Button asChild variant="solid">
             <Link reloadDocument to="/">
               {t('notFound.backHome')}
             </Link>

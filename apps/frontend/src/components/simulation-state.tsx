@@ -24,7 +24,7 @@ export const SimulationState = ({ run, children }: SimulationStateProps) => {
         {run.isError ? (
           <>
             <p role="alert">{t('error')}</p>
-            <Button onClick={run.retry} type="button" variant="outline">
+            <Button onClick={run.retry} type="button" variant="solid">
               {t('retry')}
             </Button>
           </>

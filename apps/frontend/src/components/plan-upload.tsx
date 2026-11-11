@@ -57,7 +57,7 @@ export const PlanUpload = () => {
             disabled={upload.isPending}
             onClick={() => input.current?.click()}
             type="button"
-            variant="outline"
+            variant="solid"
           >
             {t('choose')}
           </Button>

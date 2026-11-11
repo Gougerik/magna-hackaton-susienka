@@ -132,7 +132,7 @@ export const CopilotChat = () => {
                 key={key}
                 onClick={() => send(t(`suggestions.${key}`))}
                 size="sm"
-                variant="outline"
+                variant="solid"
               >
                 {t(`suggestions.${key}`)}
               </Button>
