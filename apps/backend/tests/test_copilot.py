@@ -80,8 +80,12 @@ def test_tool_call_result_and_final_answer():
     assert messages[-1] == {
         "role": "tool",
         "tool_call_id": "call-1",
-        "content": json.dumps(expected.model_dump()),
+        "content": json.dumps(agent._rounded(expected.model_dump())),
     }
+    # The model sees one decimal; the record keeps the exact engine value.
+    assert json.loads(messages[-1]["content"])["safety_stock"] == round(
+        expected.safety_stock, 1
+    )
 
 
 def test_prompt_has_history_and_answers_in_the_ui_language():
