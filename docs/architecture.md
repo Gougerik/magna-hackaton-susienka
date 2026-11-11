@@ -112,7 +112,7 @@ Replenishment rides the AMR loop (existing SM → Line-2 SM); changeover and emp
 
 ## API contract (MAG-10)
 
-Models: `apps/backend/app/domain/models.py`. Schema: `apps/backend/openapi.json` (regenerate with `pnpm definitions`). Engine endpoints run `app/engine/pipeline.py` over the dataset loaded from `apps/backend/data/*.csv` (replaced by `POST /api/plan/upload`). Endpoints marked *stub* return fake data from `app/api/stub_data.py` until batch 2.
+Models: `apps/backend/app/domain/models.py`. Schema: `apps/backend/openapi.json` (regenerate with `pnpm definitions`). Engine endpoints run `app/engine/pipeline.py` over the dataset loaded from `apps/backend/data/*.csv` (replaced by `POST /api/plan/upload`).
 
 | Method | Path | operationId | Returns |
 |---|---|---|---|
