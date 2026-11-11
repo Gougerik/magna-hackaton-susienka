@@ -134,3 +134,12 @@ def test_simulate_mix_change_runs_on_shifted_plan(client):
     body = client.post("/api/simulate", json={"scenario_id": "mix_change"}).json()
     assert "46 N2" not in {s["variant"] for s in body["timeline"]}
     assert body["kpis"]["stockouts"] == 0
+
+
+def test_simulate_rejects_params_the_shifts_cannot_run(client):
+    too_slow = client.post("/api/simulate", json={"params": {"jph": 5}})
+    assert too_slow.status_code == 422
+    assert "shift time" in too_slow.json()["detail"]
+
+    long_break = client.post("/api/simulate", json={"params": {"break_s": 50000}})
+    assert long_break.status_code == 422

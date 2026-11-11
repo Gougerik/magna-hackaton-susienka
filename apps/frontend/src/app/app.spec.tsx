@@ -13,6 +13,7 @@ import App from '@/app/app'
 import { routes } from '@/app/routes'
 import { LOCALE_STORAGE_KEY } from '@/lib/locale'
 import { createQueryClient } from '@/lib/query-client'
+import { simulationFixture } from '@/test-fixtures/simulation'
 
 const materials = [
   {
@@ -27,6 +28,7 @@ const materials = [
     pcs_per_stack: 24,
     stacks_full: 3,
     stacks_empty: 3,
+    line_trigger: 5,
   },
   {
     id: 'G4 (M2)',
@@ -40,6 +42,7 @@ const materials = [
     pcs_per_stack: 96,
     stacks_full: 3,
     stacks_empty: 2,
+    line_trigger: 5,
   },
 ]
 
@@ -125,6 +128,7 @@ describe('App', () => {
             warnings: ['Sample warning'],
           },
           '/api/line-side': slots,
+          '/api/simulate': simulationFixture,
           '/api/materials': materials,
           '/api/supermarket': supermarket,
         }
@@ -150,6 +154,9 @@ describe('App', () => {
       await screen.findByRole('heading', { name: 'Zásoby materiálu' }),
     ).toBeTruthy()
     expect(await screen.findByRole('cell', { name: 'IS2 (2_56)' })).toBeTruthy()
+    expect(
+      screen.getByRole('button', { name: 'Trigger linky' }).title,
+    ).toContain('SM linky 2')
     expect(fetch).toHaveBeenCalledWith(
       expect.stringContaining('/api/materials'),
       expect.objectContaining({ method: 'GET' }),
@@ -183,7 +190,7 @@ describe('App', () => {
     expect(screen.getByText('Sample warning')).toBeTruthy()
   })
 
-  it('shows family positions, changeover capacity and unavailable criticality separately', async () => {
+  it('shows family positions, changeover capacity and critical materials separately', async () => {
     renderApp()
 
     const kpis = within(
@@ -196,9 +203,9 @@ describe('App', () => {
     expect(
       kpis.getByText('Prestavbová zóna').nextElementSibling?.textContent,
     ).toBe('8 štapľov')
-    expect(
-      kpis.getByText('Kritické materiály').nextElementSibling?.textContent,
-    ).toBe('—')
+    expect((await kpis.findByText(/v riziku/)).textContent).toBe(
+      '1 v riziku · rezerva −2 min',
+    )
     expect(fetch).toHaveBeenCalledWith(
       expect.stringContaining(`amr_speed_mps=${4 / 3.6}`),
       expect.objectContaining({ method: 'GET' }),
@@ -289,6 +296,13 @@ describe('App', () => {
     expect(flow.getByText('200 m · 2,29 štapľov/h')).toBeTruthy()
     expect(flow.getByText('Kapacita: 8 štapľov')).toBeTruthy()
     expect(flow.getByText('Nasleduje: 34 M2')).toBeTruthy()
-    expect(flow.getByText('Návrat prázdnych štapľov')).toBeTruthy()
+    // long SVG labels are split into two <tspan> lines
+    expect(
+      flow.getByText(
+        (_, element) =>
+          element?.tagName === 'text' &&
+          element.textContent === 'Návrat prázdnych štapľov',
+      ),
+    ).toBeTruthy()
   })
 })

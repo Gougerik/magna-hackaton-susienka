@@ -1,20 +1,20 @@
-"""`/api` routes. Engine and simulation endpoints use the loaded dataset; chat is a stub."""
+"""`/api` routes. Engine, simulation and copilot endpoints use the loaded dataset."""
 
-import json
 from dataclasses import replace
-from functools import lru_cache
 from typing import Annotated
 from xml.etree.ElementTree import ParseError
 from zipfile import BadZipFile
 
-from fastapi import APIRouter, HTTPException, Query, Request, UploadFile
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, UploadFile
 from openpyxl.utils.exceptions import InvalidFileException
 
-from app.api import stub_data
-from app.data import DATA_DIR, Dataset, load_data
+from app.ai.agent import run_chat
+from app.ai.client import LlmClient, LlmError, LlmUnavailableError, OpenAiLlm
+from app.data import Dataset, load_data
 from app.domain.models import (
     ChatRequest,
     ChatResponse,
+    ErrorDetail,
     LineSideSlot,
     MaterialPolicy,
     PlanSlot,
@@ -27,10 +27,9 @@ from app.domain.models import (
 )
 from app.engine import pipeline
 from app.engine.consumption import unmapped_variants
-from app.engine.mix import shift_mix
 from app.importers.plan import parse_plan
-
-SCENARIOS_FILE = DATA_DIR / "scenarios.json"
+from app.scenarios import UnknownScenarioError, apply_scenario, load_scenarios
+from app.settings import get_settings
 
 router = APIRouter(prefix="/api")
 Params = Annotated[ScenarioParams, Query()]
@@ -43,11 +42,6 @@ def get_dataset(request: Request) -> Dataset:
     return request.app.state.dataset
 
 
-@lru_cache
-def load_scenarios() -> list[Scenario]:
-    return [Scenario.model_validate(s) for s in json.loads(SCENARIOS_FILE.read_text())]
-
-
 ScenarioId = Annotated[
     str | None, Query(description="Predefined scenario applied before `params`")
 ]
@@ -57,24 +51,12 @@ def resolve(
     scenario_id: str | None, params: ScenarioParams, data: Dataset
 ) -> tuple[ScenarioParams, list[PlanSlot], Scenario | None]:
     """Scenario params first, then fields the client sent; mix change applied to the plan."""
-    if scenario_id is None:
-        return params, data.plan, None
-    scenario = next((s for s in load_scenarios() if s.id == scenario_id), None)
-    if scenario is None:
-        raise HTTPException(status_code=404, detail=f"Unknown scenario '{scenario_id}'")
-    merged = scenario.params.model_copy(update=params.model_dump(exclude_unset=True))
-    plan = data.plan
-    if scenario.mix_from_variant and scenario.mix_to_variant:
-        try:
-            plan = shift_mix(
-                plan,
-                scenario.mix_from_variant,
-                scenario.mix_to_variant,
-                scenario.mix_share,
-            )
-        except ValueError as exc:
-            raise HTTPException(status_code=422, detail=str(exc)) from exc
-    return merged, plan, scenario
+    try:
+        return apply_scenario(scenario_id, params, data.plan)
+    except UnknownScenarioError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
 
 
 @router.get("/materials", operation_id="listMaterials", tags=["engine"])
@@ -108,14 +90,17 @@ def list_line_side_slots(
 def simulate(body: SimulateRequest, request: Request) -> SimulationResult:
     data = get_dataset(request)
     params, plan, scenario = resolve(body.scenario_id, body.params, data)
-    return pipeline.simulation(
-        plan,
-        data.bom,
-        data.materials,
-        params,
-        low_stock_materials=scenario.low_stock_materials if scenario else None,
-        low_stock_ratio=scenario.low_stock_ratio if scenario else 1.0,
-    )
+    try:
+        return pipeline.simulation(
+            plan,
+            data.bom,
+            data.materials,
+            params,
+            low_stock_materials=scenario.low_stock_materials if scenario else None,
+            low_stock_ratio=scenario.low_stock_ratio if scenario else 1.0,
+        )
+    except ValueError as exc:  # e.g. the plan does not fit the shifts at this JPH
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
 
 
 @router.get("/scenarios", operation_id="listScenarios", tags=["simulation"])
@@ -162,6 +147,31 @@ def upload_plan(file: UploadFile, request: Request) -> PlanUploadResult:
     )
 
 
-@router.post("/chat", operation_id="chat", tags=["copilot"])
-def chat(body: ChatRequest) -> ChatResponse:
-    return stub_data.chat(body.message)
+def get_llm() -> LlmClient:
+    """Overridden with a fake client in tests (`app.dependency_overrides`)."""
+    return OpenAiLlm(get_settings())
+
+
+@router.post(
+    "/chat",
+    operation_id="chat",
+    tags=["copilot"],
+    responses={
+        502: {"model": ErrorDetail, "description": "LLM answered with an error"},
+        503: {
+            "model": ErrorDetail,
+            "description": "LLM unreachable or model missing – copilot offline",
+        },
+    },
+)
+def chat(
+    body: ChatRequest,
+    request: Request,
+    llm: Annotated[LlmClient, Depends(get_llm)],
+) -> ChatResponse:
+    try:
+        return run_chat(body, llm, get_dataset(request))
+    except LlmUnavailableError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    except LlmError as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc

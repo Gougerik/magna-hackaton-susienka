@@ -80,6 +80,28 @@ describe('simulation helpers', () => {
     expect(mostCriticalMaterials(result, 1)).toEqual(['G4 (2_56)'])
   })
 
+  it('ignores the end-of-week samples when picking critical materials', () => {
+    const atHorizon = (material: string, ttso: number[]) => ({
+      material,
+      family: material,
+      min: 1,
+      max: 3,
+      stock: ttso.map(() => 1),
+      time_to_stockout_s: ttso,
+    })
+    const week = {
+      ...result,
+      horizon_s: 300,
+      t_s: [0, 100, 300],
+      series: [
+        atHorizon('Safe', [300, 200, 0]),
+        atHorizon('Urgent', [300, 50, 0]),
+      ],
+    }
+
+    expect(mostCriticalMaterials(week, 1)).toEqual(['Urgent'])
+  })
+
   it('splits a slot at midnight into one segment per day', () => {
     expect(splitByDay(80_000, 90_000)).toEqual([
       { day: 0, from_s: 80_000, to_s: 86_400 },

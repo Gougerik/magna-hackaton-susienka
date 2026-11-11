@@ -14,6 +14,7 @@ import { useTranslations } from 'use-intl'
 import { dashboardDefaults, useDashboardParams } from '@/lib/dashboard-params'
 import { formatDecimal, formatInteger } from '@/lib/formatters'
 import { useCopilotLocale } from '@/lib/locale'
+import { useFormatDuration, useSimulationQuery } from '@/lib/simulation'
 import { MaterialsPage } from '@/pages/materials-page'
 
 type Parameter = keyof typeof dashboardDefaults
@@ -32,8 +33,21 @@ const Kpis = ({ params }: { params: ListMaterialsParams }) => {
   const { data: materials = [] } = useListMaterials(params)
   const { data: supermarket } = useGetSupermarket(params)
   const { data: slots } = useListLineSideSlots(params)
+  // Week simulation with the same parameters: materials that would risk a line stop.
+  const { data: simulation } = useSimulationQuery(
+    { params },
+    { keepPrevious: true, skipErrorToast: true },
+  )
   const { locale } = useCopilotLocale()
+  const formatDuration = useFormatDuration()
   const t = useTranslations('dashboard')
+  const atRisk = new Set(
+    simulation?.requests
+      .filter(
+        ({ reason, slack_s }) => reason === 'replenishment' && slack_s < 0,
+      )
+      .map(({ material }) => material),
+  ).size
   const full = materials.reduce(
     (sum, material) => sum + material.stacks_full,
     0,
@@ -64,7 +78,15 @@ const Kpis = ({ params }: { params: ListMaterialsParams }) => {
       t('changeoverZone'),
       changeover ? t('changeoverCapacity', { stacks: changeover.stacks }) : '—',
     ],
-    [t('critical'), '—'],
+    [
+      t('critical'),
+      simulation
+        ? t('criticalValue', {
+            count: atRisk,
+            slack: formatDuration(simulation.kpis.min_slack_s),
+          })
+        : '—',
+    ],
   ]
 
   return (

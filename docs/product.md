@@ -36,7 +36,7 @@ Source: assignment in `Zadanie 6 - Inteligentný logistický supermarket/`.
 3. Change JPH or mix → stacks, area and layout update.
 4. Run the week simulation: timeline, stock levels, time-to-stockout, AMR queue, changeover.
 5. Switch scenarios: AMR delay, several critical materials.
-6. Ask the copilot: "Why is G4 critical?", "What if 60 JPH on Tuesday?", "Summarise line-stop risks."
+6. Ask the copilot: "Why is G4 critical?", "What if 60 JPH?", "What if the AMR is 5 min late?" (it can change the line rate, availability and AMR delay; one value for the whole week).
 
 ## Out of scope
 

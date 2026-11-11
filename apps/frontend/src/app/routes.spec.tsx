@@ -49,7 +49,7 @@ describe('routes', () => {
 
     const badge = await screen.findByText('Riziko zastavenia linky')
     expect(badge.closest('tr')?.className).toContain('bg-destructive/10')
-    expect(badge.closest('tr')?.textContent).toContain('−02:00')
+    expect(badge.closest('tr')?.textContent).toContain('−2 min')
   })
   beforeEach(() => {
     window.localStorage.clear()

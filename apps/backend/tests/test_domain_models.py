@@ -28,6 +28,15 @@ def test_scenario_params_use_assignment_defaults():
     )
 
 
+@pytest.mark.parametrize(
+    "values",
+    [{"break_s": 12 * 3600}, {"shift_s": 13 * 3600}, {"shift_s": 600, "break_s": 900}],
+)
+def test_scenario_params_reject_shifts_that_do_not_fit_the_day(values):
+    with pytest.raises(ValidationError):
+        ScenarioParams(**values)
+
+
 def test_import_models_connect_variant_material_bom_and_plan_slot():
     variant = Variant(type="56 H2", drive="FWD")
     material = Material(

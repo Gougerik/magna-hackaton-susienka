@@ -64,3 +64,6 @@ temp/
 vite.config.*.timestamp*
 vitest.config.*.timestamp*
 .vitest
+
+.nx/polygraph
+.claude/worktrees

@@ -1,12 +1,14 @@
-import { useCallback, useEffect } from 'react'
+import { useCallback } from 'react'
 
 import {
   type AmrRequest,
   type ChangeoverWindow,
   type SimEvent,
+  simulate,
+  type SimulateRequest,
   type SimulationResult,
-  useSimulate,
 } from '@magna/queries'
+import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { useSearchParams } from 'react-router'
 import { useTranslations } from 'use-intl'
 
@@ -14,27 +16,57 @@ import { DAY_S, durationParts } from '@/lib/formatters'
 
 export const DEFAULT_SCENARIO_ID = 'standard'
 
-/**
- * Runs the week simulation for the scenario in `?scenario=` (default: standard plan).
- * The scenario select (separate issue) only has to set that search param.
- */
-export const useSimulationRun = () => {
-  const [searchParams] = useSearchParams()
-  const scenarioId = searchParams.get('scenario') ?? DEFAULT_SCENARIO_ID
-  const { data, error, isError, mutate } = useSimulate()
-  const run = useCallback(
-    () => mutate({ data: { scenario_id: scenarioId } }),
-    [mutate, scenarioId],
+export const SCENARIO_PARAM = 'scenario'
+
+/** Scenario in `?scenario=` (default: standard plan) and a setter that keeps other params. */
+export const useScenarioId = () => {
+  const [searchParams, setSearchParams] = useSearchParams()
+  const scenarioId = searchParams.get(SCENARIO_PARAM) ?? DEFAULT_SCENARIO_ID
+  const setScenarioId = useCallback(
+    (id: string) =>
+      setSearchParams((current) => {
+        const next = new URLSearchParams(current)
+
+        next.set(SCENARIO_PARAM, id)
+
+        return next
+      }),
+    [setSearchParams],
   )
 
-  useEffect(run, [run])
+  return [scenarioId, setScenarioId] as const
+}
+
+/**
+ * Week simulation as a cached query: the same request is computed once and shared by
+ * every page (POST, so orval generated only a mutation). A plan upload invalidates it.
+ */
+export const useSimulationQuery = (
+  body: SimulateRequest,
+  { keepPrevious = false, skipErrorToast = false } = {},
+) =>
+  useQuery({
+    queryKey: ['/api/simulate', body],
+    queryFn: ({ signal }) => simulate(body, { signal }),
+    staleTime: Infinity,
+    // Dashboard KPI keeps the last value while a parameter edit recalculates.
+    placeholderData: keepPrevious ? keepPreviousData : undefined,
+    meta: { skipErrorToast },
+  })
+
+/** Runs the week simulation for the scenario in `?scenario=`. */
+export const useSimulationRun = () => {
+  const [scenarioId] = useScenarioId()
+  const { data, error, isError, isPending, refetch } = useSimulationQuery({
+    scenario_id: scenarioId,
+  })
 
   return {
     data,
     error,
     isError,
-    isLoading: !data && !isError,
-    retry: run,
+    isLoading: isPending,
+    retry: () => void refetch(),
     scenarioId,
   }
 }
@@ -147,7 +179,13 @@ export const mostCriticalMaterials = (
   result.series
     .map((series) => ({
       material: series.material,
-      lowest: Math.min(...series.time_to_stockout_s),
+      // Samples whose stock lasts to the end of the week say nothing about urgency
+      // (the last sample is 0 for every material, at the horizon).
+      lowest: Math.min(
+        ...series.time_to_stockout_s.filter(
+          (ttso, index) => (result.t_s[index] ?? 0) + ttso < result.horizon_s,
+        ),
+      ),
     }))
     .sort((a, b) => a.lowest - b.lowest)
     .slice(0, count)
@@ -203,6 +241,24 @@ export const useFormatDuration = () => {
 
       return seconds < 0 && Math.round(-seconds / 60) > 0 ? `−${text}` : text
     },
+    [t],
+  )
+}
+
+const LOCATION_KEYS: Record<string, string> = {
+  'Existing SM': 'existingSm',
+  'Line-2 SM': 'line2Sm',
+  'Changeover zone': 'changeoverZone',
+  'Line side': 'lineSide',
+}
+
+/** Engine location id ("Line-2 SM") → UI name; unknown ids are shown as they are. */
+export const useLocationName = () => {
+  const t = useTranslations('locations')
+
+  return useCallback(
+    (location: string) =>
+      location in LOCATION_KEYS ? t(LOCATION_KEYS[location]) : location,
     [t],
   )
 }

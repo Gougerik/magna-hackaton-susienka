@@ -6,6 +6,7 @@ import pytest
 
 from app.domain.models import ScenarioParams
 from app.engine.policy import (
+    line_trigger,
     material_policy,
     request_after_s,
     round_up_to_stacks,
@@ -88,3 +89,19 @@ def test_max_is_min_plus_one_amr_batch():
         "IS2 (2_56)", "IS2", 44.5, 64, ScenarioParams(amr_capacity_stacks=1)
     )
     assert p.max - p.min == 64
+
+
+def test_line_trigger_covers_one_tier2_delivery_plus_safety_stock():
+    # hand check: T = 30 + 200 / (4 / 3.6) + 30 = 240 s
+    # IS2: 44.5 × 240/3600 = 2.97 + 2.576 × 0.25 × 240/3600 × 44.5 = 1.91 → 4.88 → 5
+    # G1:  55 × 240/3600 = 3.67 + 2.576 × 0.25 × 240/3600 × 55 = 2.36 → 6.03 → 7
+    assert material_policy("IS2 (2_56)", "IS2", 44.5, 64, DEFAULT).line_trigger == 5
+    assert line_trigger(55, 108, DEFAULT) == 7
+
+
+def test_line_trigger_grows_with_the_hop_and_stays_within_the_slot():
+    near = line_trigger(55, 108, ScenarioParams(tier2_distance_m=0))
+    far = line_trigger(55, 108, ScenarioParams(tier2_distance_m=1000))
+    assert near < 7 < far
+    assert line_trigger(5000, 10, DEFAULT) == 10
+    assert line_trigger(0, 64, DEFAULT) == 0

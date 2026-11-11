@@ -3,6 +3,7 @@ import { IntlProvider } from 'use-intl'
 import { describe, expect, it } from 'vitest'
 
 import enMessages from '../../messages/en.json'
+import skMessages from '../../messages/sk.json'
 
 import { ChangeoverView } from '@/components/changeover-view'
 import { simulationFixture } from '@/test-fixtures/simulation'
@@ -61,6 +62,17 @@ describe('ChangeoverView', () => {
     expect(
       rows.map((row) => (row as HTMLTableRowElement).cells[1]?.textContent),
     ).toEqual(['Reason', 'New material', 'Old material / empties'])
+  })
+
+  it('names the request route in the UI language', () => {
+    render(
+      <IntlProvider locale="sk" messages={skMessages} timeZone="UTC">
+        <ChangeoverView result={simulationFixture} />
+      </IntlProvider>,
+    )
+
+    expect(screen.getByText('Existujúci SM → Prestavbová zóna')).toBeTruthy()
+    expect(screen.getByText('SM linky 2 → Existujúci SM')).toBeTruthy()
   })
 
   it('says when the plan has no changeover', () => {

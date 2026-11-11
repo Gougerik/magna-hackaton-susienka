@@ -6,7 +6,7 @@ become the JSON keys consumed by the orval-generated client in `libs/queries`.
 
 from typing import Any, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 
 class Variant(BaseModel):
@@ -101,6 +101,15 @@ class ScenarioParams(BaseModel):
     basket_depth_m: float = Field(0.430, gt=0, description="Basket outer depth")
     basket_height_m: float = Field(0.135, gt=0, description="Basket outer height")
 
+    @model_validator(mode="after")
+    def _shifts_fit_the_day(self) -> "ScenarioParams":
+        """Day + night shift must fit in 24 h and keep productive time after the break."""
+        if self.break_s >= self.shift_s:
+            raise ValueError("break_s must be shorter than shift_s")
+        if 2 * self.shift_s > 24 * 3600:
+            raise ValueError("two shifts (shift_s) must fit in 24 hours")
+        return self
+
 
 class MaterialPolicy(BaseModel):
     """Stock policy of one material in the Line-2 supermarket (mandatory calculations 1–4)."""
@@ -120,6 +129,10 @@ class MaterialPolicy(BaseModel):
     pcs_per_stack: int
     stacks_full: int = Field(description="Full stacks needed at Max")
     stacks_empty: int = Field(description="Positions for returning empty stacks")
+    line_trigger: int = Field(
+        description="Pieces left at the point of use when the next stack is requested "
+        "from the Line-2 SM (tier-2 replenishment trigger)"
+    )
 
 
 class SupermarketPosition(BaseModel):
@@ -334,6 +347,9 @@ class ChatMessage(BaseModel):
 class ChatRequest(BaseModel):
     message: str = Field(min_length=1)
     history: list[ChatMessage] = Field(default_factory=list)
+    locale: Literal["sk", "en"] = Field(
+        default="en", description="UI language the copilot answers in (D7a)"
+    )
 
 
 class ToolCallRecord(BaseModel):
@@ -347,3 +363,9 @@ class ToolCallRecord(BaseModel):
 class ChatResponse(BaseModel):
     answer: str
     tool_calls: list[ToolCallRecord]
+
+
+class ErrorDetail(BaseModel):
+    """Body of an HTTP error raised by the API (FastAPI `HTTPException`)."""
+
+    detail: str

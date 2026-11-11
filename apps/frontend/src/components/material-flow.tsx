@@ -17,6 +17,35 @@ type FlowSlot = LineSideSlot & {
 }
 
 const SLOT_SPACING = 76
+const LINE_HEIGHT = 16
+
+/** Splits a label at the space nearest its middle so it fits a 140 px box. */
+const twoLines = (text: string) => {
+  const spaces = [...text.matchAll(/ /g)].map((match) => match.index)
+  if (!spaces.length) return [text]
+  const cut = spaces.reduce((best, index) =>
+    Math.abs(index - text.length / 2) < Math.abs(best - text.length / 2)
+      ? index
+      : best,
+  )
+
+  return [text.slice(0, cut), text.slice(cut + 1)]
+}
+
+const Label = ({ text, x, y }: { text: string; x: number; y: number }) => {
+  const lines = twoLines(text)
+
+  return (
+    <text x={x} y={y - ((lines.length - 1) * LINE_HEIGHT) / 2}>
+      {lines.map((line, index) => (
+        <tspan dy={index ? LINE_HEIGHT : 0} key={line} x={x}>
+          {/* trailing space keeps the label one sentence for screen readers */}
+          {index < lines.length - 1 ? `${line} ` : line}
+        </tspan>
+      ))}
+    </text>
+  )
+}
 
 export const MaterialFlow = ({ params }: { params: FlowParams }) => {
   const slots = useListLineSideSlots(params)
@@ -77,20 +106,14 @@ export const MaterialFlow = ({ params }: { params: FlowParams }) => {
             />
           </g>
           <g fill="currentColor" fontSize="13" textAnchor="middle">
-            <text x="86" y="104">
-              {t('existing')}
-            </text>
-            <text x="376" y="104">
-              {t('lineSupermarket')}
-            </text>
+            <Label text={t('existing')} x={86} y={104} />
+            <Label text={t('lineSupermarket')} x={376} y={104} />
             <text x="232" y="76">
               {t('route', {
                 distance: format.number(params.amr_distance_m),
               })}
             </text>
-            <text x="232" y="137">
-              {t('return')}
-            </text>
+            <Label text={t('return')} x={231} y={146} />
             <text x="665" y="35">
               {t('pointsOfUse')}
             </text>

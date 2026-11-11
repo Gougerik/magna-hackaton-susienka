@@ -112,11 +112,6 @@ def test_upload_replaces_only_the_active_plan():
         assert app.state.dataset is active
 
 
-def test_chat_returns_tool_calls():
-    body = client.post("/api/chat", json={"message": "Why is G4 critical?"}).json()
-    assert body["tool_calls"][0]["name"] == "get_material_policy"
-
-
 def test_every_route_has_explicit_operation_id():
     for path in app.openapi()["paths"].values():
         for op in path.values():

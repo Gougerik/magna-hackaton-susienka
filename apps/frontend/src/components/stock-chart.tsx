@@ -37,7 +37,7 @@ export const StockChart = ({
   const t = useTranslations('simulation.chart')
   const { locale } = useCopilotLocale()
   const config = {
-    stock: { label: t('stock'), color: 'var(--primary)' },
+    stock: { label: t('stock'), color: 'var(--chart-3)' },
   } satisfies ChartConfig
   const data = useMemo(
     () => t_s.map((time, index) => ({ t: time, stock: series.stock[index] })),
