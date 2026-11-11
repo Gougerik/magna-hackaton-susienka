@@ -26,7 +26,7 @@ The backend accepts `.xlsx` files in the same weekly `Plan` sheet format as the 
 
 ## 5. Week simulation, AMR requests, changeover
 
-Open **AMR** to see the requests sorted by priority. A red row marks negative slack and a risk of stopping the line. The queue on the simulation page shows only requests open at the selected time.
+Open **AMR** to see all requests of the week, sorted by slack (lowest first, i.e. closest to a line stop). A red row marks negative slack and a risk of stopping the line. The summary above the table counts the requests and the line-stop risks. **Risks only** hides the other rows. The priority column is the rank among the requests open at the same moment. The queue on the simulation page shows only requests open at the selected time.
 
 Open **Simulation** in the navigation. The week is simulated for the standard plan (`?scenario=<id>` in the URL selects another scenario until the scenario select lands). Drag the timeline slider or press **Play** to move through the week hour by hour; the selected day and time are shown next to the button.
 
@@ -41,8 +41,6 @@ Open **Changeover** to see the week as a timeline with one row per day (same sce
 - **During** – the changeover window, the material families that change and the reserve.
 - **After** – when the old material and empty stacks were taken back, and which variant the line runs next.
 - **Related AMR requests** – the requests that deliver new material and remove old material for this changeover, with their times, slack and status.
-
-_AMR queue: batch 2._
 
 ## 6. Scenarios
 
