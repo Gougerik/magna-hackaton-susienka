@@ -144,7 +144,8 @@
     "lineSide": "Line-side positions",
     "changeoverZone": "Changeover zone",
     "changeoverCapacity": "{stacks, plural, one {# stack} other {# stacks}}",
-    "critical": "Critical materials"
+    "critical": "Critical materials",
+    "criticalValue": "{count} at risk · slack {slack}"
   },
   "duration": {
     "minutes": "{minutes} min",
@@ -282,6 +283,8 @@
   },
   "planUpload": {
     "label": "Weekly plan (.xlsx)",
+    "choose": "Choose file",
+    "noFile": "No file chosen",
     "submit": "Upload plan",
     "pending": "Uploading…",
     "success": "Plan uploaded. Variants: {variants}. Slots: {slots, number}. Total pieces: {quantity, number}."
@@ -307,7 +310,10 @@
       "open": "Open",
       "in_transit": "In transit",
       "delivered": "Delivered"
-    }
+    },
+    "summary": "{total, number} requests this week · {risks, number} with line-stop risk",
+    "showAll": "All",
+    "showRisks": "Risks only"
   },
   "copilot": {
     "emptyTitle": "Ask the logistics copilot",
@@ -329,5 +335,11 @@
     "offlineDescription": "The local language model is not running. Start Ollama and try again – the calculations on the other pages still work.",
     "errorTitle": "The copilot could not answer",
     "errorDescription": "Please try again in a moment."
+  },
+  "locations": {
+    "existingSm": "Existing SM",
+    "line2Sm": "Line-2 SM",
+    "changeoverZone": "Changeover zone",
+    "lineSide": "Line side"
   }
 }

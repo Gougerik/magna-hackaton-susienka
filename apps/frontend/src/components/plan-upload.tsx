@@ -1,14 +1,15 @@
-import { useState } from 'react'
+import { useId, useRef, useState } from 'react'
 
 import { useUploadPlan } from '@magna/queries'
 import { Button } from '@magna/ui/components/button'
-import { Input } from '@magna/ui/components/input'
 import { useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
 import { useTranslations } from 'use-intl'
 
 export const PlanUpload = () => {
   const [file, setFile] = useState<File>()
+  const input = useRef<HTMLInputElement>(null)
+  const inputId = useId()
   const queryClient = useQueryClient()
   const t = useTranslations('planUpload')
   const upload = useUploadPlan({
@@ -39,15 +40,32 @@ export const PlanUpload = () => {
 
   return (
     <div className="flex flex-wrap items-end gap-2">
-      <label className="space-y-1 text-sm">
-        <span>{t('label')}</span>
-        <Input
+      <div className="space-y-1 text-sm">
+        {/* Native file input text follows the browser language – hidden, own button. */}
+        <label htmlFor={inputId}>{t('label')}</label>
+        <input
           accept=".xlsx"
+          className="sr-only"
           disabled={upload.isPending}
+          id={inputId}
           onChange={(event) => setFile(event.currentTarget.files?.[0])}
+          ref={input}
           type="file"
         />
-      </label>
+        <div className="flex items-center gap-2">
+          <Button
+            disabled={upload.isPending}
+            onClick={() => input.current?.click()}
+            type="button"
+            variant="outline"
+          >
+            {t('choose')}
+          </Button>
+          <span className="text-muted-foreground">
+            {file?.name ?? t('noFile')}
+          </span>
+        </div>
+      </div>
       <Button
         disabled={!file || upload.isPending}
         onClick={() => file && upload.mutate({ data: { file } })}

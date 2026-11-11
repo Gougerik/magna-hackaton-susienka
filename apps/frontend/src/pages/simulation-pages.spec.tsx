@@ -126,6 +126,33 @@ describe('simulation pages', () => {
     expect(simulateBodies).toEqual([{ scenario_id: 'amr_delay' }])
   })
 
+  it.each(pages)('$path offers the scenario select', async ({ path, data }) => {
+    renderAt(path)
+
+    await data()
+
+    expect(screen.getByRole('combobox', { name: 'Scenár' })).toBeTruthy()
+  })
+
+  it('keeps the scenario between pages and simulates it only once', async () => {
+    renderAt('/simulation?scenario=amr_delay')
+
+    await screen.findByText(formatWeekTime(0, 'sk', 'long'))
+
+    const nav = screen.getByRole('navigation')
+    const amr = within(nav).getByRole('link', { name: 'AMR' })
+
+    expect(amr.getAttribute('href')).toBe('/amr?scenario=amr_delay')
+    expect(
+      within(nav).getByRole('link', { name: 'Prehľad' }).getAttribute('href'),
+    ).toBe('/')
+
+    fireEvent.click(amr)
+
+    expect(await screen.findByText('Riziko zastavenia linky')).toBeTruthy()
+    expect(simulateBodies).toEqual([{ scenario_id: 'amr_delay' }])
+  })
+
   it('moving the slider changes the shown time and KPIs', async () => {
     renderAt('/simulation')
 

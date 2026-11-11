@@ -25,6 +25,7 @@ import {
   changeoverRequests,
   lastDelivery,
   useFormatDuration,
+  useLocationName,
 } from '@/lib/simulation'
 
 const Phase = ({ title, children }: { title: string; children: ReactNode }) => (
@@ -62,6 +63,7 @@ export const ChangeoverDetail = ({
   const t = useTranslations('changeover.detail')
   const { locale } = useCopilotLocale()
   const formatDuration = useFormatDuration()
+  const locationName = useLocationName()
   const time = (seconds: number) => formatWeekTime(seconds, locale)
   const requests = changeoverRequests(result, changeover)
   const deliveries = requests.filter(
@@ -184,8 +186,8 @@ export const ChangeoverDetail = ({
                   <TableCell>{request.material}</TableCell>
                   <TableCell>
                     {t('route', {
-                      from: request.source,
-                      to: request.destination,
+                      from: locationName(request.source),
+                      to: locationName(request.destination),
                     })}
                   </TableCell>
                   <TableCell>{time(request.created_s)}</TableCell>

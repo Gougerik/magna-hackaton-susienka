@@ -144,7 +144,8 @@
     "lineSide": "Pozície pri linke",
     "changeoverZone": "Prestavbová zóna",
     "changeoverCapacity": "{stacks, plural, one {# štapeľ} few {# štaple} other {# štapľov}}",
-    "critical": "Kritické materiály"
+    "critical": "Kritické materiály",
+    "criticalValue": "{count} v riziku · rezerva {slack}"
   },
   "duration": {
     "minutes": "{minutes} min",
@@ -282,6 +283,8 @@
   },
   "planUpload": {
     "label": "Týždenný plán (.xlsx)",
+    "choose": "Vybrať súbor",
+    "noFile": "Nie je vybraný žiadny súbor",
     "submit": "Nahrať plán",
     "pending": "Nahrávam…",
     "success": "Plán nahratý. Varianty: {variants}. Intervaly: {slots, number}. Spolu kusov: {quantity, number}."
@@ -307,7 +310,10 @@
       "open": "Otvorená",
       "in_transit": "Na ceste",
       "delivered": "Doručená"
-    }
+    },
+    "summary": "{total, number} požiadaviek za týždeň · {risks, number} s rizikom zastavenia linky",
+    "showAll": "Všetky",
+    "showRisks": "Len riziká"
   },
   "copilot": {
     "emptyTitle": "Opýtajte sa logistického copilota",
@@ -329,5 +335,11 @@
     "offlineDescription": "Lokálny jazykový model nebeží. Spustite Ollamu a skúste znova – výpočty na ostatných stránkach fungujú.",
     "errorTitle": "Copilot nevedel odpovedať",
     "errorDescription": "Skúste to o chvíľu znova."
+  },
+  "locations": {
+    "existingSm": "Existujúci SM",
+    "line2Sm": "SM linky 2",
+    "changeoverZone": "Prestavbová zóna",
+    "lineSide": "Pri linke"
   }
 }

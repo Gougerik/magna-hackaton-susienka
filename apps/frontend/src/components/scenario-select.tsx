@@ -8,6 +8,8 @@ import {
 } from '@magna/ui/components/select'
 import { useTranslations } from 'use-intl'
 
+import { useScenarioId } from '@/lib/simulation'
+
 export const ScenarioSelect = ({
   value,
   onChange,
@@ -44,6 +46,17 @@ export const ScenarioSelect = ({
             : selected.description}
         </p>
       )}
+    </div>
+  )
+}
+
+/** Scenario select bound to `?scenario=` – shared by the simulation, changeover and AMR pages. */
+export const PageScenarioSelect = () => {
+  const [scenarioId, setScenarioId] = useScenarioId()
+
+  return (
+    <div className="mb-4">
+      <ScenarioSelect onChange={setScenarioId} value={scenarioId} />
     </div>
   )
 }
