@@ -22,6 +22,8 @@ On the dashboard, choose an `.xlsx` file and select **Upload plan**. The confirm
 
 The backend accepts `.xlsx` files in the same weekly `Plan` sheet format as the bundled workbook. Only the Line 2 block is imported. The upload result lists variants, slot and piece counts, and warnings for excluded rows or variants missing from the converter. Invalid or empty workbooks leave the current plan in place. Restarting the backend reloads the bundled plan.
 
+`docs/demo/demo-plan-mix.xlsx` is the bundled plan with variant 46 N2 produced as 56 N2 – uploading it shows the effect of a smaller variant set (138 → 92 positions, 104 → 65 m², 8 instead of 12 changeovers).
+
 ## 5. Week simulation, AMR requests, changeover
 
 Open **AMR** to see the requests sorted by priority. A red row marks negative slack and a risk of stopping the line. The queue on the simulation page shows only requests open at the selected time.
