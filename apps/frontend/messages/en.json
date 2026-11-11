@@ -281,6 +281,10 @@
     "multi_critical": {
       "name": "Multiple critical materials",
       "description": "Handle several urgent materials at once."
+    },
+    "long_changeover": {
+      "name": "Longer changeover",
+      "description": "Make every changeover 30 min instead of 20."
     }
   },
   "planUpload": {

@@ -14,6 +14,7 @@ What the calculation engine and the week simulation showed for the bundled Line 
 | 6 | **The real risk is several materials running low at once, not normal consumption.** The regular Min trigger always leaves a positive slack. A sudden shortage of several materials exceeds what one AMR can serve. | standard: lowest slack **3 min**, 0 stock-outs · 1 material low: 1 stock-out ≈ 28 s · 4 materials low at 60 JPH: **4 stock-outs**, served one loop (7 min) apart | Scenarios *Stock below trigger*, *Several critical materials*, AMR page |
 | 7 | **The largest changeover needs an hour of preparation.** With one tier-2 vehicle, the 8-family changeover 46 N2 ↔ 56 N2 must start staging 61 min before the line stops. All 12 changeovers of the week are staged in time. | 8 × 7 min + 5 min reserve = **61 min** | Changeover page, assumption 18 |
 | 8 | **A local 8B model works when it only chooses tools.** Answers take 8–15 s once thinking is switched off (was 42–68 s). The text sometimes misquotes a number, so the UI shows the exact engine results under every answer. | 6 of 6 demo questions used the right tools | Copilot page, assumption 21 |
+| 9 | **Longer changeovers cost little line time in this plan.** 30 instead of 20 min per changeover adds 2 h of changeover time in the week, but the shifts have spare time, so production ends only 10 min later. Staging and preparation do not change. | 12 changeovers: 240 → 360 min, end of production +10 min, 0 stock-outs | Scenario *Longer changeover* |
 
 ## Data issues found in the inputs
 
@@ -35,7 +36,7 @@ Assumptions with their reasons are numbered in [`decisions.md`](decisions.md). T
 
 | Constraint | Effect | Reference |
 |---|---|---|
-| One line rate and one changeover time for the whole week | Changes known in advance (e.g. 60 JPH only on Tuesday) need a separate run with other parameters (API or scenario). They cannot be set per day. | `ScenarioParams` |
+| One line rate and one changeover time for the whole week | Changes known in advance (e.g. 60 JPH only on Tuesday) need a separate run with other parameters (API or scenario, e.g. *Longer changeover*). They cannot be set per day. | `ScenarioParams` |
 | Demand is the week average while the line runs, not the peak of a shift | Peak demand gives the same stack counts, because rounding to full stacks dominates. | assumptions 9, 17 |
 | σ of the lead time is assumed to be 25 % of the mean | There is no measured data. Safety stock scales linearly with it. | D18 |
 | The existing supermarket is assumed to always have stock | Shortages upstream of the AMR are not modelled. | D17 |
