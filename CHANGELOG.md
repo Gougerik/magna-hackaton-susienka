@@ -4,6 +4,22 @@ All notable changes, grouped by milestone release (`development → main`). Form
 
 ## [Unreleased]
 
+## [Final – Mentor answers] – 2026-11-11
+
+Mentor answers from the final morning applied. Checked on `development` @ f98f0f2: lint, typecheck, tests (BE 142, FE 68), build, all seven scenarios via API (request counts, stock-outs and risks unchanged).
+
+### Changed
+- Tier-2 hop defaults to 0 m: the mentors confirmed that their "200 m" is the AMR leg and the Line-2 SM sits at the line. A tier-2 move takes 60 s instead of 240 s, the 8-family changeover preparation 13 min instead of 61 min, the line trigger 1–2 instead of 1–7 pcs; Min/Max, 138 positions, 104 m² and 1 AMR unchanged (#49).
+- Demo script: the 60 s "code" part is a live demo of the app (mentors: a working-app demo is enough) (#49).
+- Light grey page background (`#f3f3f3`) so white cards stand out on a projector (#48).
+
+### Documentation
+- Mentor answers recorded in `decisions.md`: no σ_LT data (25 % assumption stays), one stack per floor position, tier-2 hop 0 m; findings 6 and 7 updated (lowest slack 6 min, preparation 13 min) (#49).
+
+### Known limitations
+- `qwen3:8b` can still misquote a number in the answer text; the engine calls under it are exact.
+- Line rate and changeover time apply to the whole week (no per-day values).
+
 ## [Final – Demo] – 2026-11-11
 
 Fixes from the M3 smoke test and the last assignment gap (changing conditions known in advance), plus the 3-minute presentation script. Checked on `development` @ 62fec6c: lint, typecheck, tests (BE 142, FE 68), build, all seven scenarios via API with the M3 values.
