@@ -39,6 +39,25 @@ Live task tracking: Linear team **MAG** (workspace "magna-hackaton-susienka"). T
 
 Batch 1 hour plan: [`KICKOFF.md`](KICKOFF.md).
 
+## Batch 3 – M3 and demo
+
+Sleep 03:00–07:00. Done = merged to `development`; M3 release after the freeze.
+
+| When | Task | Owner | Linear |
+|---|---|---|---|
+| before sleep | Bring the copilot agent loop back (revert of #22 on `feat/ai-copilot`), PR → development | Hubert (review Jakub) | MAG-51 |
+| before sleep | Pull `qwen3:8b`, ask the three suggested questions, note answer time and wrong tool choices | Jakub | MAG-51 |
+| before sleep | Demo plan `docs/demo/demo-plan-mix.xlsx` + demo script `docs/demo-script.md` | Jakub | – |
+| 07:00 | Copilot fixes from the real-model test (prompt, tool errors as results, G4 ambiguity) | Jakub | new |
+| 07:00 | User manual §7 copilot (real model, limits of the 8B model) + system manual (Ollama) | Táňa | MAG-39 |
+| 07:00 | Slides (problem, solution, numbers, architecture, assumptions) – max 6 | Hubert + Táňa | new |
+| 08:30 | Freeze: only bug fixes; README, docs checklist, Slovak docx final numbers | all | – |
+| 09:00 | Smoke test M3 (M2 checklist + copilot), release `development → main` | Jakub + Hubert | – |
+| 09:30 | Backup video of the demo script, two rehearsals with a timer | Jakub + Hubert | new |
+| end | Repository `.zip` via the organizers' form | Jakub | MAG-41 |
+
+Open question for the mentors (Jakub): tier-2 distance – extra 200 m hop or the same 200 m as the AMR loop.
+
 ## Organizer requirements checklist
 
 - [x] private GitHub repo, organizers invited (erik.kajati, dominik.chovanec, samuel.madaras)
