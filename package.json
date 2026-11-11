@@ -9,7 +9,7 @@
     "pnpm": ">=12"
   },
   "scripts": {
-    "dev": "nx run-many -t dev --parallel --outputStyle=stream",
+    "dev": "nx run-many -t dev --parallel --outputStyle=tui",
     "lint": "nx run-many -t lint",
     "typecheck": "nx run-many -t typecheck",
     "test": "nx run-many -t test",
