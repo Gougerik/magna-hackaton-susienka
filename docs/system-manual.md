@@ -32,6 +32,7 @@ cp .env.example .env
 | `LLM_BASE_URL` | `http://localhost:11434/v1` | OpenAI-compatible endpoint (Ollama) |
 | `LLM_MODEL` | `qwen3:8b` | model name |
 | `LLM_API_KEY` | `ollama` | any value for Ollama; real key for a hosted endpoint |
+| `LLM_TIMEOUT_S` | `120` | seconds per LLM call; a timeout answers 503 (copilot offline) |
 | `LOG_LEVEL` | `INFO` | Python `logging` level of the backend |
 
 The backend reads `.env` from the repo root (`apps/backend/app/settings.py`); missing variables fall back to the defaults above.
@@ -85,6 +86,7 @@ uv run python -m app.importers.supermarket "../../Zadanie 6 - Inteligentný logi
 | Symptom | Fix |
 |---|---|
 | `/health` shows `ollama: unreachable` | start `ollama serve`, check `LLM_BASE_URL` |
+| Copilot page says "Copilot is offline" | `POST /api/chat` answered 503: start `ollama serve`, `ollama pull qwen3:8b`, check `LLM_BASE_URL` / `LLM_MODEL`; the `detail` in the response says which |
 | Copilot slow | use smaller model or a free hosted OpenAI-compatible endpoint via `.env` |
 | Frontend types out of date | `pnpm definitions` |
 | `uv sync` fails | `uv python install` then retry |
