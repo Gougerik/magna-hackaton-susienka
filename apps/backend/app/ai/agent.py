@@ -41,8 +41,9 @@ area is m². slack_s < 0 means a line-stop risk.
 - A material family such as G4 has one material per variant: if a tool returns `candidates`, \
 call it again with the fitting id (or each of them) instead of asking the user.
 - Explain only with facts from tool results; never guess causes such as demand surges. "Why is X \
-critical?" → compare its Min, safety stock and lead time, and use simulate_scenario \
-(below_trigger, multi_critical) to show when it gets a negative slack.
+critical?" → call get_material_policy and simulate_scenario with below_trigger in the same \
+turn, then say its Min, safety stock and lead time and, from the simulation, its lowest slack \
+and request priority when it is found low.
 - Write plain words for the user ("safety stock", "lowest slack"), not field names like \
 min_slack_s, and give times in minutes.
 - Answer in at most 5 short sentences and name the numbers you used.
@@ -56,6 +57,17 @@ Answer in {LANGUAGES.get(locale, "English")}.
 
 def _clean(content: str | None) -> str:
     return THINK_BLOCK.sub("", content or "").strip()
+
+
+def _rounded(value: Any) -> Any:
+    """Floats to one decimal for the model – an 8B model misreads long fractions."""
+    if isinstance(value, float):
+        return round(value, 1)
+    if isinstance(value, dict):
+        return {key: _rounded(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [_rounded(item) for item in value]
+    return value
 
 
 def _parse_arguments(raw: str) -> dict[str, Any] | None:
@@ -113,7 +125,11 @@ def run_chat(request: ChatRequest, llm: LlmClient, data: Dataset) -> ChatRespons
                 ToolCallRecord(name=call.name, arguments=arguments or {}, result=result)
             )
             messages.append(
-                {"role": "tool", "tool_call_id": call.id, "content": json.dumps(result)}
+                {
+                    "role": "tool",
+                    "tool_call_id": call.id,
+                    "content": json.dumps(_rounded(result)),
+                }
             )
 
     # Tool budget spent: ask for the answer from the results gathered so far.
