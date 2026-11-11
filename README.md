@@ -34,7 +34,7 @@ A local AI copilot answers what-if questions on top of the calculation engine.
 - Line-side slots per material family + changeover zone; changeover timeline (remove old → deliver new → reserve).
 - Auto-generated AMR transport requests prioritised by time-to-stockout; computed minimum AMR fleet.
 - Week simulation with timeline: stock levels, time-to-stockout, open AMR requests.
-- Six mandatory test scenarios, switchable in the UI.
+- Six mandatory test scenarios plus a longer-changeover scenario, switchable in the UI.
 - **Logistics copilot** – chat backed by a local LLM that calls engine functions and explains results.
 
 ## Tech stack

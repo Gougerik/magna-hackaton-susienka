@@ -121,7 +121,7 @@ Models: `apps/backend/app/domain/models.py`. Schema: `apps/backend/openapi.json`
 | GET | `/api/supermarket` | `getSupermarket` | `SupermarketSummary` – positions, area, AMR fleet, layout positions incl. changeover staging |
 | GET | `/api/line-side` | `listLineSideSlots` | `LineSideSlot[]` – 13 family slots + changeover zone at plan start (first variant running, second prepared) |
 | POST | `/api/simulate` | `simulate` | `SimulationResult` – sampled stock / time-to-stockout series (with Min/Max), events, AMR requests, production + changeover timeline, changeover windows, KPIs – fixed 60 s step simulation (`app/sim/simulation.py`), sampled every 15 min |
-| GET | `/api/scenarios` | `listScenarios` | `Scenario[]` – six mandatory test scenarios from `data/scenarios.json` (params + optional mix shift and low start stock) |
+| GET | `/api/scenarios` | `listScenarios` | `Scenario[]` – six mandatory test scenarios plus `long_changeover` from `data/scenarios.json` (params + optional mix shift and low start stock) |
 | POST | `/api/plan/upload` | `uploadPlan` | `PlanUploadResult` – multipart `file` (.xlsx only), imported variants, counts and warnings |
 | POST | `/api/chat` | `chat` | `ChatResponse` – answer + executed tool calls (name, arguments, engine result). Body `{message, history, locale: sk\|en}`; agent loop in `app/ai/` (≤ 4 tool rounds, tools `get_material_policy`, `simulate_scenario`, `what_if`); **503** when the LLM is unreachable or the model is missing, 502 on other LLM errors |
 

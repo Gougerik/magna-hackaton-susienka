@@ -63,7 +63,7 @@ Open **Changeover** to see the week as a timeline with one row per day (same sce
 
 ## 6. Scenarios
 
-Pick a scenario in the scenario select on the Simulation, Changeover or AMR page. The choice is kept in the URL as `?scenario=<id>`, and the navigation keeps it when you move between these three pages. Each scenario is simulated once; switching pages shows the result at once. Each one shows one of the required test cases with the bundled plan:
+Pick a scenario in the scenario select on the Simulation, Changeover or AMR page. The choice is kept in the URL as `?scenario=<id>`, and the navigation keeps it when you move between these three pages. Each scenario is simulated once; switching pages shows the result at once. The first six are the required test cases; the last one shows a known change of the changeover time. All use the bundled plan:
 
 | Scenario                                      | What changes                                         | What to look at                                                                     |
 | --------------------------------------------- | ---------------------------------------------------- | ----------------------------------------------------------------------------------- |
@@ -73,6 +73,7 @@ Pick a scenario in the scenario select on the Simulation, Changeover or AMR page
 | Stock below trigger (`below_trigger`)         | G4 (2_56) at 2 % of Min when the line first needs it | priority-1 request with negative slack (red), one short stock-out                   |
 | AMR delay (`amr_delay`)                       | +5 min on every AMR trip                             | longer lead time and larger safety stock, still 0 stock-outs                        |
 | Several critical materials (`multi_critical`) | 60 JPH and G3–G6 (2_56) at 2 % of Min at once        | four red requests served in slack order one AMR loop apart, the last ones stock out |
+| Longer changeover (`long_changeover`) | every changeover 30 min instead of 20 | 30-min red marks on the changeover timeline, staging still in time, 0 stock-outs |
 
 ## 7. Logistics copilot
 

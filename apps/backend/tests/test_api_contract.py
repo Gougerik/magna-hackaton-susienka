@@ -35,7 +35,7 @@ def test_line_side_has_changeover_zone():
     assert kinds.count("changeover") == 1
 
 
-def test_scenarios_list_six_mandatory_cases():
+def test_scenarios_list_mandatory_cases_and_long_changeover():
     ids = [s["id"] for s in client.get("/api/scenarios").json()]
     assert ids == [
         "standard",
@@ -44,6 +44,7 @@ def test_scenarios_list_six_mandatory_cases():
         "below_trigger",
         "amr_delay",
         "multi_critical",
+        "long_changeover",
     ]
 
 
