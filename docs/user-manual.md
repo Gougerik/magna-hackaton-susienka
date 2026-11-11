@@ -8,7 +8,7 @@ Open http://localhost:5173 (how to start the app: [system-manual.md](system-manu
 
 ## 2. Dashboard
 
-The dashboard shows Min/Max and safety stock per material. Its KPI cards show the number of material-family positions at the line and the changeover zone capacity separately. The critical materials card shows `—` until simulation data is available. Edit the recalculation parameters to update the results. If you leave a field blank, the dashboard keeps its last valid value and restores it when you leave the field.
+The dashboard shows Min/Max and safety stock per material. Its KPI cards show the number of material-family positions at the line and the changeover zone capacity separately. The critical materials card runs the week simulation with the same parameters and shows how many materials get a line-stop risk (negative slack) and the lowest slack of the week. The Simulation, Changeover and AMR pages use the selected scenario, not these parameters. Edit the recalculation parameters to update the results. If you leave a field blank, the dashboard keeps its last valid value and restores it when you leave the field.
 
 ## 3. Supermarket layout and material flow
 
@@ -28,7 +28,7 @@ The backend accepts `.xlsx` files in the same weekly `Plan` sheet format as the 
 
 Open **AMR** to see all requests of the week, sorted by slack (lowest first, i.e. closest to a line stop). A red row marks negative slack and a risk of stopping the line. The summary above the table counts the requests and the line-stop risks. **Risks only** hides the other rows. The priority column is the rank among the requests open at the same moment. The queue on the simulation page shows only requests open at the selected time.
 
-Open **Simulation** in the navigation. The week is simulated for the standard plan (`?scenario=<id>` in the URL selects another scenario until the scenario select lands). Drag the timeline slider or press **Play** to move through the week hour by hour; the selected day and time are shown next to the button.
+Open **Simulation** in the navigation. The week is simulated for the scenario chosen in the scenario select (standard plan by default, see section 6). Drag the timeline slider or press **Play** to move through the week hour by hour; the selected day and time are shown next to the button.
 
 - **KPI cards** show the value up to the selected time (stock-outs so far, lowest request slack so far, open AMR requests, AMRs in transit) and the week total below it. Negative slack (line-stop risk) and stock-outs are shown in red.
 - **Stock charts** show the stock of each ticked material over the week, its Min trigger (dashed line) and the selected time (vertical line). The three materials with the lowest time to stock-out are ticked by default.
@@ -44,7 +44,7 @@ Open **Changeover** to see the week as a timeline with one row per day (same sce
 
 ## 6. Scenarios
 
-Pick a scenario in the scenario select on the simulation page (the choice is kept in the URL as `?scenario=<id>`). Each one shows one of the required test cases with the bundled plan:
+Pick a scenario in the scenario select on the Simulation, Changeover or AMR page. The choice is kept in the URL as `?scenario=<id>`, and the navigation keeps it when you move between these three pages. Each scenario is simulated once; switching pages shows the result at once. Each one shows one of the required test cases with the bundled plan:
 
 | Scenario | What changes | What to look at |
 | --- | --- | --- |
@@ -57,13 +57,13 @@ Pick a scenario in the scenario select on the simulation page (the choice is kep
 
 ## 7. Logistics copilot
 
-Page **Copilot** (`/copilot`). Ask a what-if question in your own words or click one of the suggested questions ("Why is G4 critical?", "What if 60 JPH?", "What if AMR delay 5 min?"). The whole conversation is sent with every question, so follow-ups like "and with 2 AMRs?" work.
+Page **Copilot** (`/copilot`). Ask a what-if question in your own words or click one of the suggested questions ("Why is G4 critical?", "What if 60 JPH?", "What if AMR delay 5 min?"). The whole conversation is sent with every question, so follow-ups like "and at 70 JPH?" work. The copilot can change the line rate, availability and AMR delay, not the number of AMRs.
 
 Under each answer, **"N engine calls"** expands the calculation-engine functions the copilot ran: the function name and the key numbers from its result. Those numbers come straight from the engine – trust them over numbers written in the answer text.
 
 If the local language model (Ollama) is not running, the page shows **"Copilot is offline"**; all other pages keep working.
 
-_Batch 3:_ answers from the real local model (until then the page uses a stub answer), limits of the 8B model.
+Answers come from the local model (qwen3:8b) and take about 8–15 s. The answer text can occasionally misquote a number; the engine calls under it are exact.
 
 ## 8. Glossary
 
