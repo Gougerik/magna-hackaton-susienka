@@ -90,14 +90,17 @@ def list_line_side_slots(
 def simulate(body: SimulateRequest, request: Request) -> SimulationResult:
     data = get_dataset(request)
     params, plan, scenario = resolve(body.scenario_id, body.params, data)
-    return pipeline.simulation(
-        plan,
-        data.bom,
-        data.materials,
-        params,
-        low_stock_materials=scenario.low_stock_materials if scenario else None,
-        low_stock_ratio=scenario.low_stock_ratio if scenario else 1.0,
-    )
+    try:
+        return pipeline.simulation(
+            plan,
+            data.bom,
+            data.materials,
+            params,
+            low_stock_materials=scenario.low_stock_materials if scenario else None,
+            low_stock_ratio=scenario.low_stock_ratio if scenario else 1.0,
+        )
+    except ValueError as exc:  # e.g. the plan does not fit the shifts at this JPH
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
 
 
 @router.get("/scenarios", operation_id="listScenarios", tags=["simulation"])

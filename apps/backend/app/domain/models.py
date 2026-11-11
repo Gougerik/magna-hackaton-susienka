@@ -6,7 +6,7 @@ become the JSON keys consumed by the orval-generated client in `libs/queries`.
 
 from typing import Any, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 
 class Variant(BaseModel):
@@ -100,6 +100,15 @@ class ScenarioParams(BaseModel):
     basket_width_m: float = Field(0.630, gt=0, description="Basket outer width")
     basket_depth_m: float = Field(0.430, gt=0, description="Basket outer depth")
     basket_height_m: float = Field(0.135, gt=0, description="Basket outer height")
+
+    @model_validator(mode="after")
+    def _shifts_fit_the_day(self) -> "ScenarioParams":
+        """Day + night shift must fit in 24 h and keep productive time after the break."""
+        if self.break_s >= self.shift_s:
+            raise ValueError("break_s must be shorter than shift_s")
+        if 2 * self.shift_s > 24 * 3600:
+            raise ValueError("two shifts (shift_s) must fit in 24 hours")
+        return self
 
 
 class MaterialPolicy(BaseModel):
