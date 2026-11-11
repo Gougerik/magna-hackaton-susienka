@@ -39,7 +39,7 @@ def test_changeover_stages_all_new_material_in_time(client):
     staged = [requests[i] for i in big["request_ids"] if "-IN-" in i]
     assert staged
     assert all(r["delivered_s"] <= big["start_s"] for r in staged)
-    assert big["start_s"] - big["prep_start_s"] == pytest.approx(600 + 8 * 420)
+    assert big["start_s"] - big["prep_start_s"] == pytest.approx(600 + 8 * 60)
     assert body["kpis"]["stockouts"] == 0
 
 

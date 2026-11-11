@@ -11,8 +11,8 @@ What the calculation engine and the week simulation showed for the bundled Line 
 | 3 | **A compact layout saves more than half of the floor area.** One block per family with two rows facing an aisle, packed close to a square. | one row per material: 5 × 51 m = 255 m² → **10.1 × 10.3 m = 104 m²** | Layout page, assumption 20 |
 | 4 | **One AMR is enough with a large reserve.** The AMR fleet only grows at a much higher line rate. | 55 JPH: 2.9 trips/h, **11 % utilisation**, fleet 1 · fleet 2 from **140 JPH**, fleet 3 from 280 JPH | Dashboard JPH field, AMR fleet KPI |
 | 5 | **The supply loop tolerates long AMR delays.** Dispatching by lowest slack instead of FIFO avoids the stock-out that FIFO causes at +10 min. | 0 stock-outs up to **+40 min** delay per trip · first stock-outs at +45 min | Scenario *AMR delay*, assumption 16 |
-| 6 | **The real risk is several materials running low at once, not normal consumption.** The regular Min trigger always leaves a positive slack. A sudden shortage of several materials exceeds what one AMR can serve. | standard: lowest slack **3 min**, 0 stock-outs · 1 material low: 1 stock-out ≈ 28 s · 4 materials low at 60 JPH: **4 stock-outs**, served one loop (7 min) apart | Scenarios *Stock below trigger*, *Several critical materials*, AMR page |
-| 7 | **The largest changeover needs an hour of preparation.** With one tier-2 vehicle, the 8-family changeover 46 N2 ↔ 56 N2 must start staging 61 min before the line stops. All 12 changeovers of the week are staged in time. | 8 × 7 min + 5 min reserve = **61 min** | Changeover page, assumption 18 |
+| 6 | **The real risk is several materials running low at once, not normal consumption.** The regular Min trigger always leaves a positive slack. A sudden shortage of several materials exceeds what one AMR can serve. | standard: lowest slack **6 min**, 0 stock-outs · 1 material low: 1 stock-out ≈ 28 s · 4 materials low at 60 JPH: **4 stock-outs**, served one loop (7 min) apart | Scenarios *Stock below trigger*, *Several critical materials*, AMR page |
+| 7 | **The largest changeover needs a quarter of an hour of preparation.** The Line-2 SM sits at the line, so with one tier-2 vehicle the 8-family changeover 46 N2 ↔ 56 N2 starts staging 13 min before the line stops. All 12 changeovers of the week are staged in time. A separate 200 m hop would need 61 min. | 8 × 1 min + 5 min reserve = **13 min** | Changeover page, assumption 18 |
 | 8 | **A local 8B model works when it only chooses tools.** Answers take 8–15 s once thinking is switched off (was 42–68 s). The text sometimes misquotes a number, so the UI shows the exact engine results under every answer. | 6 of 6 demo questions used the right tools | Copilot page, assumption 21 |
 | 9 | **Longer changeovers cost little line time in this plan.** 30 instead of 20 min per changeover adds 2 h of changeover time in the week, but the shifts have spare time, so production ends only 10 min later. Staging and preparation do not change. | 12 changeovers: 240 → 360 min, end of production +10 min, 0 stock-outs | Scenario *Longer changeover* |
 
@@ -54,13 +54,12 @@ Assumptions with their reasons are numbered in [`decisions.md`](decisions.md). T
 |---|---|---|
 | Several materials run low at once | 4 materials low at 60 JPH → 4 stock-outs, one AMR loop (7 min) apart | Dispatch by lowest slack (already done). Keep a second AMR on standby for exceptions. |
 | AMR breakdown or long delay with a fleet of 1 | No stock-outs up to +40 min delay per trip, first ones at +45 min | React within ~40 min. Do a manual tugger run as a fallback. |
-| Tier-2 distance not confirmed | Changeover preparation of 61 min for 8 families is based on 200 m | Confirm with Magna. The parameter is configurable (`tier2_distance_m`). |
 | Overstock compared with the real need | Min + safety stock need at most 10.5 pcs, but one stack holds 64–299 pcs | Smaller containers or half stacks would cut area and stock. |
 | Input data quality | Inconsistent names and missing families were found in the workbooks | Importer normalises and logs, never silently. Tests cover the bundled files. |
 | Copilot misquotes a number | 8B model, text not always exact | UI shows the engine results under every answer. Treat the text as an explanation only. |
 
 ## Open questions
 
-- **Tier-2 distance:** mentors said "200 m", but it is unclear whether this is an extra hop from the Line-2 SM to the line or the same 200 m as the AMR leg. It only affects changeover preparation, not Min/Max (assumption 5).
-- **Lead-time variability:** no real data, so σ_LT is assumed to be 25 % of the mean lead time (D18).
-- **Stacking height:** one stack per floor position until a safe height is confirmed (assumption 4).
+- **Tier-2 distance:** confirmed by the mentors – the Line-2 SM sits at the line, so the hop is 0 m. It only affects changeover preparation and the line trigger, not Min/Max (assumption 5).
+- **Lead-time variability:** Magna has no real data (confirmed by the mentors), so σ_LT is assumed to be 25 % of the mean lead time (D18).
+- **Stacking height:** one stack per floor position, confirmed by the mentors (assumption 4).

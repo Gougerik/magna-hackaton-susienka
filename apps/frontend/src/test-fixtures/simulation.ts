@@ -29,7 +29,7 @@ export const simulationFixture: SimulationResult = {
     amr_unload_s: 30,
     amr_capacity_stacks: 2,
     amr_distance_m: 200,
-    tier2_distance_m: 200,
+    tier2_distance_m: 0,
     amr_utilisation: 0.85,
     amr_delay_s: 0,
     changeover_s: 1200,

@@ -56,7 +56,7 @@ Sleep 03:00–07:00. Done = merged to `development`; M3 release after the freeze
 | 09:30 | Backup video of the demo script, two rehearsals with a timer | Jakub + Hubert | MAG-63 |
 | end | Repository `.zip` via the organizers' form | Jakub | MAG-41 |
 
-Open question for the mentors (Jakub): tier-2 distance – extra 200 m hop or the same 200 m as the AMR loop.
+Mentor answer (2026-11-11): tier-2 distance is the same 200 m as the AMR loop, so the hop is 0 m (MAG-79).
 
 ## Organizer requirements checklist
 

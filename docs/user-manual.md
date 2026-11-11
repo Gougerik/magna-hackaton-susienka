@@ -67,7 +67,7 @@ Pick a scenario in the scenario select on the Simulation, Changeover or AMR page
 
 | Scenario                                      | What changes                                         | What to look at                                                                     |
 | --------------------------------------------- | ---------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Standard plan (`standard`)                    | defaults, 55 JPH                                     | 0 stock-outs, lowest slack 3 min, 12 changeovers staged in time                     |
+| Standard plan (`standard`)                    | defaults, 55 JPH                                     | 0 stock-outs, lowest slack 6 min, 12 changeovers staged in time                     |
 | Mix change (`mix_change`)                     | all of variant 46 N2 is produced as 56 N2            | fewer stacks and positions (138 → 92), area 104 → 65 m²                             |
 | Changeover (`changeover`)                     | 10 min reserve before each changeover                | longer preparation band, every stack in the changeover zone before the start        |
 | Stock below trigger (`below_trigger`)         | G4 (2_56) at 2 % of Min when the line first needs it | priority-1 request with negative slack (red), one short stock-out                   |

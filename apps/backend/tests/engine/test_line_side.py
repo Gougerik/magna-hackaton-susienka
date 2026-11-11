@@ -85,7 +85,7 @@ def test_slots_for_running_and_next_variant():
     assert by_family["G2/Rev"].next_material == "G2/Rev (2_46)"
     zone = slots[-1]
     assert (zone.kind, zone.stacks, zone.variant) == ("changeover", 8, "56 N2")
-    assert all(s.distance_m == 200 for s in slots)
+    assert all(s.distance_m == 0 for s in slots)  # Line-2 SM at the line
 
 
 def test_slot_capacity_param_scales_stacks():
