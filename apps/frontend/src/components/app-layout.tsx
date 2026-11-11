@@ -1,25 +1,32 @@
 import { useEffect, useState } from 'react'
 
 import { cn } from '@magna/ui/lib/utils'
-import { NavLink, Outlet } from 'react-router'
+import { NavLink, Outlet, useSearchParams } from 'react-router'
 import { useTranslations } from 'use-intl'
 
 import { LanguageSwitcher } from '@/components/language-switcher'
 import { dashboardDefaults } from '@/lib/dashboard-params'
+import { SCENARIO_PARAM } from '@/lib/simulation'
 
 export const NAV_ITEMS = [
-  { to: '/', key: 'dashboard' },
-  { to: '/layout', key: 'layout' },
-  { to: '/simulation', key: 'simulation' },
-  { to: '/changeover', key: 'changeover' },
-  { to: '/amr', key: 'amr' },
-  { to: '/copilot', key: 'copilot' },
+  // Simulation pages share `?scenario=`; moving between them keeps it.
+  { to: '/', key: 'dashboard', keepsScenario: false },
+  { to: '/layout', key: 'layout', keepsScenario: false },
+  { to: '/simulation', key: 'simulation', keepsScenario: true },
+  { to: '/changeover', key: 'changeover', keepsScenario: true },
+  { to: '/amr', key: 'amr', keepsScenario: true },
+  { to: '/copilot', key: 'copilot', keepsScenario: false },
 ] as const
 
 export const AppLayout = () => {
   const t = useTranslations()
   const [params, setParams] = useState(dashboardDefaults)
   const [values, setValues] = useState(dashboardDefaults)
+  const [searchParams] = useSearchParams()
+  const scenario = searchParams.get(SCENARIO_PARAM)
+  const scenarioSearch = scenario
+    ? `?${new URLSearchParams({ [SCENARIO_PARAM]: scenario })}`
+    : ''
 
   useEffect(() => {
     const timeout = window.setTimeout(() => setParams(values), 300)
@@ -36,7 +43,7 @@ export const AppLayout = () => {
             aria-label={t('header.navLabel')}
             className="order-last -mx-1 flex w-full gap-1 overflow-x-auto md:order-none md:w-auto"
           >
-            {NAV_ITEMS.map(({ to, key }) => (
+            {NAV_ITEMS.map(({ to, key, keepsScenario }) => (
               <NavLink
                 className={({ isActive }) =>
                   cn(
@@ -47,7 +54,10 @@ export const AppLayout = () => {
                 }
                 end={to === '/'}
                 key={to}
-                to={to}
+                to={{
+                  pathname: to,
+                  search: keepsScenario ? scenarioSearch : '',
+                }}
               >
                 {t(`nav.${key}`)}
               </NavLink>
