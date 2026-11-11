@@ -41,7 +41,7 @@ A local AI copilot answers what-if questions on top of the calculation engine.
 | Layer | Choice |
 |---|---|
 | Monorepo | Nx + pnpm (Python wired via `nx:run-commands` + uv) |
-| Backend | Python 3.12, FastAPI, pydantic v2, pandas, openpyxl |
+| Backend | Python 3.12, FastAPI, pydantic v2, openpyxl |
 | Data | Normalised CSV + JSON files, no database |
 | Frontend | React, TypeScript, Vite, Tailwind, shadcn/ui, TanStack Query (orval), React Router, Recharts, use-intl (sk/en) |
 | AI | Ollama + `qwen3:8b` (local, free), OpenAI-compatible client, tool calling |
