@@ -13,7 +13,7 @@ A local AI copilot answers what-if questions on top of the calculation engine.
 | Document | For whom |
 |---|---|
 | [`docs/Navrh_riesenia_Tim9.docx`](docs/Navrh_riesenia_Tim9.docx) | **Start here** – Slovak summary: what, how, why, time plan, assumptions |
-| [`docs/findings.md`](docs/findings.md) | **What we found** – key findings with numbers, data issues in the inputs, open questions |
+| [`docs/findings.md`](docs/findings.md) | **What we found** – key findings with numbers, data issues in the inputs, constraints and risks, open questions |
 | [`docs/decisions.md`](docs/decisions.md) | Detailed architecture & technology decisions D1–D21 with alternatives, verification and risks |
 | [`AGENTS.md`](AGENTS.md) | Rules and domain knowledge for AI coding agents (and humans) |
 | [`docs/KICKOFF.md`](docs/KICKOFF.md) | Prompt each team member gives their AI agent to start working |

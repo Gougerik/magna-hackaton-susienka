@@ -26,7 +26,7 @@ Primary demo flow:
 1. User opens the app at `/` – the bundled Line 2 weekly plan is loaded (or user uploads another xlsx in the same format).
 2. User sees consumption, Min/Max, safety stock, stack counts, supermarket area and the generated SVG layout with material flow to the line.
 3. User runs the week simulation and scrubs the timeline: stock levels, time-to-stockout, changeovers, prioritised AMR request queue.
-4. User switches test scenarios (mix change, AMR delay, …) or asks the copilot ("Why is G4 critical?", "What if 60 JPH on Tuesday?").
+4. User switches test scenarios (mix change, AMR delay, …) or asks the copilot ("Why is G4 critical?", "What if 60 JPH?").
 
 ## Tech stack
 
